@@ -73,6 +73,14 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 ## Adımlar
 - [x] V1: Kaynak okuyucuları, test örnekleri, testler, kapsam raporu (1 Aralık 2026)
 - [x] V2: Karşılaştırma motoru, arşiv, planlayıcı, `data/` çıktıları, "kötüyse yayımlama" (1 Aralık 2026). Kasım arşivi V1 taramasından (`--onbellek`) yüklendi. 14 il (Afyonkarahisar, Amasya, Bartın, Bilecik, Bingöl, Edirne, Elazığ, Hatay, Kastamonu, Kırıkkale, Kilis, Tunceli, Yozgat, Zonguldak) sadece kykyurtmenu/kykyemekliste'de var; planlayıcı bunları öne alıyor.
-- [ ] V3: `.github/workflows/topla.yml` (günde 4 kez + elle çalıştırma). Kullanıcı depoyu herkese açık yayınlar. Not: GitHub sunucularından gelen istekleri bazı Cloudflare siteleri engelleyebilir; `status.json`'da görülür.
+- [ ] V3: `.github/workflows/topla.yml` yazıldı (1 Aralık 2026); kullanıcı depoyu herkese açık yayınlayıp ilk çalışmayı başlatacak. Ayrıntılar aşağıda "Otomatik çalışma" bölümünde. Not: GitHub sunucularından gelen istekleri bazı Cloudflare siteleri engelleyebilir; `status.json`'da görülür.
 - [ ] V4: Uygulamayı bağla (`menuSource.ts` yeni adres/biçim, doğrulayan kaynak sayısı, boş gün mesajı, Hakkında'da bütün kaynaklar ve kepce atfı).
 - [ ] V5: Mobil uygulama geliştiricilerinden erişim gelirse okuyucu; isteğe bağlı OCR (il müdürlüğü görselleri).
+
+## Otomatik çalışma (GitHub Actions)
+- `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `0 3,9,15,21 * * *` = Türkiye 06/12/18/24) ve elle ("Run workflow"). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
+- `permissions: contents: write`, `concurrency: topla` (aynı anda tek çalışma), 30 dk sınır. Testler geçmezse toplama hiç çalışmaz.
+- Kaydetme adımı bilgisayarda sahte bir uzak depoyla denendi: aynı anda gelen başka commit'in üstüne doğru ekleniyor, değişiklik yoksa commit atılmıyor.
+- `.gitattributes`: bütün metin dosyaları LF; Windows'taki elle çalıştırma ile GitHub'daki çalışma aynı dosyaları "değişmiş" göstermez.
+- **Bot her çalışmada commit atar** (`menus.json`/`status.json`/`kapsam.md` içinde zaman var). Bilgisayarda çalışmadan önce GitHub Desktop'ta **"Fetch origin" / "Pull origin"** yapılmalı; yoksa yerel depo geride kalır ve push çakışır. Bilgisayarda `npm run topla` çalıştırmak çoğu zaman gereksiz; GitHub zaten çalıştırıyor (deneme için `--kuru`).
+- Uygulamanın indireceği adres: `https://raw.githubusercontent.com/farukonomist/yurt-menum-veri/main/data/menus.json` (depo herkese açık olmalı).

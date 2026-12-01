@@ -1,0 +1,3 @@
+# Bütün metin dosyaları her bilgisayarda aynı satır sonuyla (LF) tutulur.
+# Böylece Windows'ta elle çalıştırma ile GitHub'daki otomatik çalışma aynı dosyaları "değişmiş" göstermez.
+* text=auto eol=lf

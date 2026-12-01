@@ -46,6 +46,10 @@ npm run kapsam -- --tam     (sayfa sınırı olmadan)
 
 `npm run kapsam` sadece kaynakları okur ve kaynak başına kapsam tablosu yazar: hangi kaynak kaç il ve kaç gün veriyor, hangi illerde hiçbir kaynakta menü yok. Ham sonuçlar `cache/` klasörüne kaydedilir (git'e girmez).
 
+## Otomatik çalışma
+
+GitHub Actions günde 4 kez (Türkiye saatiyle 06:00, 12:00, 18:00, 24:00) `npm run topla` çalıştırır ve `data/` klasörü değiştiyse kaydeder (`.github/workflows/topla.yml`). Elle başlatmak için: **Actions → Menüleri topla → Run workflow**. Toplama hata verirse çalışma kırmızı biter ve depo sahibine e-posta gelir; ayrıntı `data/status.json`'dadır.
+
 ## Klasörler
 
 - `lib/`: ortak parçalar (saygılı istek, robots.txt, 81 il, tarih, kayıt kontrolü)
