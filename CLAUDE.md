@@ -54,7 +54,7 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde or
 - `scripts/kapsam.mjs`: kaynak başına kapsam raporu; ham sonuç `cache/` (git'e girmez).
 
 ## Çıktılar (`data/`)
-- `menus.json` (uygulama bunu indirir, tek satır): `{ version: 1, generatedAt, from, to, cities: [81 × {slug, name}], sources: { id: { name, url, attribution? } }, menus: { tarih: { il: { breakfast?, dinner? } } } }`. Öğün: `{ items, calories, source, url, confirmedBy: [kaynak kimlikleri] }`. Aralık: bugün−3 → bugün+10. Başka siteden aktarılan veri asıl siteyle gösterilir (kyk-yemek-api → `kykyemek`/`kykyurtmenu`). Alternatifler tek satırda `" / "` ile (uygulama V4'te bunu göstermeyi öğrenmeli; `splitDishName` şu an ilk `+`'dan bölüyor).
+- `menus.json` (uygulama bunu indirir, tek satır): `{ version: 1, generatedAt, from, to, cities: [81 × {slug, name}], sources: { id: { name, url, attribution? } }, menus: { tarih: { il: { breakfast?, dinner? } } } }`. Öğün: `{ items, calories, source, url, confirmedBy: [kaynak kimlikleri] }`. Aralık: bugün−3 → bugün+10. Başka siteden aktarılan veri asıl siteyle gösterilir (kyk-yemek-api → `kykyemek`/`kykyurtmenu`). Alternatifler tek satırda `" / "` ile (uygulama V4'ten beri `splitAlternatives` ile bölüp "ya da" satırlarıyla gösteriyor; sadece boşluklu `" / "` bölünür, "Siyah / Yeşil Zeytin" gibi ortak adlı satırlar bölünmez).
 - `months/YYYY-MM.json`: arşiv. `status.json`: kaynak durumları, güven puanları, uyuşmazlıklar, site başına istekler. `kapsam.md`: 81 illik tablo. `state.json`: planlayıcının durumu.
 
 ## Komutlar
