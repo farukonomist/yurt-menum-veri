@@ -1,6 +1,6 @@
 # Yurt Menüm — Menü Toplayıcı (Proje Rehberi)
 
-Yurt Menüm uygulamasının (`C:\Users\MSI\projeler\kykyemek`) menü verisini üreten ayrı proje. İnternetteki menü kaynaklarını okur, karşılaştırır ve 81 il için tek bir veri dosyası hazırlar. Uygulama bu dosyayı GitHub'dan indirecek.
+Yurt Menüm uygulamasının (bilgisayarda bu klasörün yanındaki `kykyemek` projesi) menü verisini üreten ayrı proje. İnternetteki menü kaynaklarını okur, karşılaştırır ve 81 il için tek bir veri dosyası hazırlar. Uygulama bu dosyayı GitHub'dan indirecek.
 
 ## Kullanıcıyla çalışma şekli
 Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit Türkçeyle** anlatılır; önce plan ve onay, sonra küçük adımlar; her adımdan sonra durulur, kullanıcı "tamam" deyince Türkçe commit atılır. GitHub'a gönderme (push) kullanıcının işidir (GitHub Desktop → "Push origin").
