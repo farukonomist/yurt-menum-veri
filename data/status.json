@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-01T15:09:56.484Z",
+ "generatedAt": "2026-12-01T15:36:34.088Z",
  "today": "2026-12-01",
  "window": {
   "from": "2026-11-28",
@@ -7,13 +7,13 @@
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 19,
-  "citiesWithMenuInWindow": 58,
-  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kırıkkale","Kırşehir","Kilis","Mardin","Muş","Ordu","Şırnak","Tunceli","Van","Yalova","Yozgat","Zonguldak"],
+  "citiesWithMenuToday": 21,
+  "citiesWithMenuInWindow": 62,
+  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kırşehir","Kilis","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 0,
+   "added": 41,
    "changed": 0,
-   "unchanged": 494
+   "unchanged": 502
   }
  },
  "sources": {
@@ -24,16 +24,16 @@
    "cities": 25,
    "notes": [],
    "trust": 0.997,
-   "seconds": 44
+   "seconds": 45
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
    "status": "blocked",
    "records": 0,
    "cities": 0,
-   "notes": ["Siteyi yormamak için bu çalışmada 126 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda.","https://www.kykyurtmenu.com/kilis/arsiv/kasim-2026: site isteklerimizi kabul etmiyor (HTTP 403)"],
+   "notes": ["https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403)"],
    "trust": 0.997,
-   "seconds": 24
+   "seconds": 12
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
@@ -42,7 +42,7 @@
    "cities": 0,
    "notes": ["83 hafta yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.96,
-   "seconds": 98
+   "seconds": 97
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
@@ -51,7 +51,7 @@
    "cities": 15,
    "notes": ["15 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.991,
-   "seconds": 91
+   "seconds": 85
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
@@ -71,7 +71,7 @@
    "cities": 1,
    "notes": [],
    "trust": 0.979,
-   "seconds": 6
+   "seconds": 5
   },
   "kykyemekmenu": {
    "name": "kykyemekmenu.com",
@@ -84,12 +84,12 @@
   },
   "kykyemekliste": {
    "name": "kykyemekliste.com",
-   "status": "blocked",
-   "records": 0,
-   "cities": 0,
-   "notes": ["https://kykyemekliste.com/istanbul/kahvalti: site isteklerimizi kabul etmiyor (HTTP 403)"],
+   "status": "ok",
+   "records": 49,
+   "cities": 5,
+   "notes": ["Siteyi yormamak için bu çalışmada 121 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.986,
-   "seconds": 11
+   "seconds": 82
   },
   "kykyemek": {
    "name": "kykyemek.com",
@@ -98,7 +98,7 @@
    "cities": 0,
    "notes": ["https://kykyemek.com/Menu/GetDailyMenu/Ankara?city=Ankara&mealType=false&hidePast=false&monthShift=0: site isteklerimizi kabul etmiyor (HTTP 401)","Bu sitenin verisi kepce.org ve kyk-yemek-api üzerinden alınıyor."],
    "trust": 0.996,
-   "seconds": 3
+   "seconds": 5
   },
   "yurtmenu": {
    "name": "yurtmenu.net",
@@ -157,8 +157,8 @@
    "blocked": null
   },
   "www.kykyurtmenu.com": {
-   "requests": 3,
-   "ok": 1,
+   "requests": 2,
+   "ok": 0,
    "notFound": 0,
    "failed": 1,
    "disallowed": 0,
@@ -205,12 +205,12 @@
    "blocked": null
   },
   "kykyemekliste.com": {
-   "requests": 2,
-   "ok": 0,
+   "requests": 9,
+   "ok": 8,
    "notFound": 0,
-   "failed": 1,
+   "failed": 0,
    "disallowed": 0,
-   "blocked": "site isteklerimizi kabul etmiyor (HTTP 403)"
+   "blocked": null
   },
   "kykyemek.com": {
    "requests": 2,
