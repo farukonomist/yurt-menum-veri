@@ -1,30 +1,30 @@
 {
- "generatedAt": "2026-12-01T15:36:34.088Z",
- "today": "2026-12-01",
+ "generatedAt": "2026-12-01T21:59:31.531Z",
+ "today": "2026-12-02",
  "window": {
-  "from": "2026-11-28",
-  "to": "2026-12-11"
+  "from": "2026-11-29",
+  "to": "2026-12-12"
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 21,
-  "citiesWithMenuInWindow": 62,
-  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kırşehir","Kilis","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
+  "citiesWithMenuToday": 23,
+  "citiesWithMenuInWindow": 63,
+  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kırşehir","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 41,
+   "added": 173,
    "changed": 0,
-   "unchanged": 502
+   "unchanged": 457
   }
  },
  "sources": {
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 369,
+   "records": 339,
    "cities": 25,
    "notes": [],
    "trust": 0.997,
-   "seconds": 45
+   "seconds": 43
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -41,37 +41,37 @@
    "records": 0,
    "cities": 0,
    "notes": ["83 hafta yakın zamanda okunduğu için tekrar istenmedi."],
-   "trust": 0.96,
-   "seconds": 97
+   "trust": 0.961,
+   "seconds": 98
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
    "status": "ok",
-   "records": 30,
-   "cities": 15,
+   "records": 154,
+   "cities": 41,
    "notes": ["15 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
-   "trust": 0.991,
-   "seconds": 85
+   "trust": 0.994,
+   "seconds": 83
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 89,
+   "records": 97,
    "cities": 5,
    "notes": ["Kaynağın son güncellemesi: 2026-12-01T08:25:16.055119+03:00"],
    "rejected": 15,
    "problems": ["bursa 2026-12-01 breakfast: \"menü yok\" yazısı","bursa 2026-12-01 dinner: \"menü yok\" yazısı","samsun 2026-12-01 breakfast: \"menü yok\" yazısı","samsun 2026-12-01 dinner: \"menü yok\" yazısı","kayseri 2026-12-01 breakfast: \"menü yok\" yazısı"],
    "trust": 0.996,
-   "seconds": 4
+   "seconds": 3
   },
   "tokat": {
    "name": "Tokat KYK Menü (GitHub)",
    "status": "ok",
-   "records": 6,
+   "records": 4,
    "cities": 1,
    "notes": [],
    "trust": 0.979,
-   "seconds": 5
+   "seconds": 4
   },
   "kykyemekmenu": {
    "name": "kykyemekmenu.com",
@@ -85,7 +85,7 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 49,
+   "records": 36,
    "cities": 5,
    "notes": ["Siteyi yormamak için bu çalışmada 121 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.986,
@@ -113,28 +113,28 @@
  "trust": {
   "kykyurtmenu": {
    "score": 0.997,
-   "agree": 462,
-   "total": 462
+   "agree": 466,
+   "total": 466
   },
   "kykyemekliste": {
    "score": 0.986,
-   "agree": 480,
-   "total": 485
+   "agree": 484,
+   "total": 489
   },
   "kykmenu": {
-   "score": 0.96,
-   "agree": 1300,
-   "total": 1352
+   "score": 0.961,
+   "agree": 1334,
+   "total": 1386
   },
   "kykyemek": {
    "score": 0.996,
-   "agree": 1522,
-   "total": 1527
+   "agree": 1530,
+   "total": 1535
   },
   "kepce": {
    "score": 0.997,
-   "agree": 1714,
-   "total": 1719
+   "agree": 1722,
+   "total": 1727
   },
   "tokat": {
    "score": 0.979,
@@ -142,9 +142,9 @@
    "total": 60
   },
   "kykyemekNet": {
-   "score": 0.991,
-   "agree": 220,
-   "total": 220
+   "score": 0.994,
+   "agree": 327,
+   "total": 327
   }
  },
  "hosts": {
@@ -223,22 +223,6 @@
  },
  "conflicts": [
   {
-   "date": "2026-11-28",
-   "city": "sakarya",
-   "meal": "dinner",
-   "chosen": ["kepce","kykyemek"],
-   "outvoted": ["kykmenu"],
-   "tie": false
-  },
-  {
-   "date": "2026-11-28",
-   "city": "sivas",
-   "meal": "dinner",
-   "chosen": ["kepce","kykyemek"],
-   "outvoted": ["kykmenu"],
-   "tie": false
-  },
-  {
    "date": "2026-11-29",
    "city": "sakarya",
    "meal": "dinner",
@@ -271,5 +255,5 @@
    "tie": false
   }
  ],
- "conflictCount": 6
+ "conflictCount": 4
 }
