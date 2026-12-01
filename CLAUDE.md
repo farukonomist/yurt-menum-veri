@@ -78,7 +78,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 - [ ] V5: Mobil uygulama geliştiricilerinden erişim gelirse okuyucu; isteğe bağlı OCR (il müdürlüğü görselleri).
 
 ## Otomatik çalışma (GitHub Actions)
-- `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `0 3,9,15,21 * * *` = Türkiye 06/12/18/24) ve elle ("Run workflow"). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
+- `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `0 3,9,15,21 * * *` = Türkiye 06/12/18/24), elle ("Run workflow") ve kod değişince (`push`, sadece kod dosyaları; botun `data/` kayıtları tetiklemez). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
 - `permissions: contents: write`, `concurrency: topla` (aynı anda tek çalışma), 30 dk sınır. Testler geçmezse toplama hiç çalışmaz.
 - Kaydetme adımı bilgisayarda sahte bir uzak depoyla denendi: aynı anda gelen başka commit'in üstüne doğru ekleniyor, değişiklik yoksa commit atılmıyor.
 - `.gitattributes`: bütün metin dosyaları LF; Windows'taki elle çalıştırma ile GitHub'daki çalışma aynı dosyaları "değişmiş" göstermez.

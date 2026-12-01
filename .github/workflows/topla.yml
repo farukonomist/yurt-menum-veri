@@ -1,5 +1,5 @@
 # Menüleri toplayıp data/ klasörünü güncelleyen otomatik çalışma.
-# Günde 4 kez kendiliğinden çalışır; GitHub'da Actions → "Menüleri topla" → "Run workflow" ile elle de başlatılabilir.
+# Günde 4 kez kendiliğinden ve kod değişince bir kez çalışır; GitHub'da Actions → "Menüleri topla" → "Run workflow" ile elle de başlatılabilir.
 # Toplama hata verirse ya da yeni dosya yayımlanmazsa ("kötüyse yayımlama" kuralı) çalışma kırmızı biter
 # ve GitHub depo sahibine e-posta atar; o çalışmanın durum dosyası (data/status.json) yine kaydedilir.
 name: Menüleri topla
@@ -9,6 +9,16 @@ on:
     # Türkiye saatiyle 06:00, 12:00, 18:00 ve 24:00 (GitHub saatleri UTC'dir; çalışma birkaç dakika gecikebilir).
     - cron: '0 3,9,15,21 * * *'
   workflow_dispatch: {}
+  # Kod değişince (ilk yayın dahil) bir kez çalışır. Botun data/ kayıtları bunu tetiklemez.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/topla.yml'
+      - 'index.mjs'
+      - 'lib/**'
+      - 'sources/**'
+      - 'package.json'
+      - 'package-lock.json'
 
 # data/ klasöründeki değişiklikleri depoya yazabilmek için.
 permissions:
