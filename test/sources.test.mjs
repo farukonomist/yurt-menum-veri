@@ -130,7 +130,7 @@ describe('kykyurtmenu.com', () => {
     assert.ok(result.records.every((r) => r.citySlug === 'ankara' && r.url === `${base}/ankara`));
   });
 
-  it('bir çalışmada en fazla 12 arşiv sayfası okur, sonraki çalışma başka illeri okur', async () => {
+  it('bir çalışmada en fazla 8 arşiv sayfası okur, sonraki çalışma başka illeri okur', async () => {
     const pagesOf = async (runSlot) => {
       const http = fakeHttp({ 'https://www.kykyurtmenu.com/sehirler': { body: fixture('kykyurtmenu/sehirler.html') } });
       const result = await kykyurtmenu.collect({ ...ctxFor({ http, from: '2026-12-01', to: '2026-12-10' }), runSlot });
@@ -139,8 +139,8 @@ describe('kykyurtmenu.com', () => {
     };
     const first = await pagesOf(0);
     const second = await pagesOf(1);
-    assert.equal(first.length, 12);
-    assert.equal(second.length, 12);
+    assert.equal(first.length, 8);
+    assert.equal(second.length, 8);
     assert.ok(!first.some((url) => second.includes(url)));
   });
 
@@ -348,10 +348,10 @@ describe('kykyemekliste.com', () => {
     assert.equal(http.requested.length, 1 + 61 * 2 - 1); // ilk sayfa + 61 il × 2 öğün (ilk sayfa tekrar istenmez)
   });
 
-  it('sınırlı çalışmada en fazla 12 sayfa okur ve not düşer', async () => {
+  it('sınırlı çalışmada en fazla 8 sayfa okur ve not düşer', async () => {
     const http = fakeHttp({ 'https://kykyemekliste.com/istanbul/kahvalti': { body: fixture('kykyemekliste/istanbul-kahvalti.html') } });
     const result = await kykyemekliste.collect({ ...ctxFor({ http, from: '2026-11-01', to: '2026-11-30' }), runSlot: 7 });
-    assert.equal(http.requested.length, 1 + 12);
+    assert.equal(http.requested.length, 1 + 8);
     assert.match(result.notes.join(' '), /yormamak/);
   });
 });

@@ -22,7 +22,7 @@ const PATHS = { breakfast: 'kahvalti', dinner: 'aksam' };
 const MEAL_TYPES = { 0: 'breakfast', 1: 'dinner' };
 const SLOTS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth'];
 /** Bir çalışmada en fazla bu kadar sayfa (her il için 2 sayfa var). */
-const PAGES_PER_RUN = 12;
+const PAGES_PER_RUN = 8;
 
 export const source = {
   id: 'kykyemekliste',

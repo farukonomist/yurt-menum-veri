@@ -20,12 +20,12 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | Kimlik | Site | Okuma | Not |
 |---|---|---|---|
 | `kepce` | kepce.org | Açık API `/api/v1` (`/menus/days`, `/menus/range`, `/public/cities`) | 53 il, güncel 25 il. Alternatifler `order_index` ile gruplanır → "A / B". 1 sn bekleme. |
-| `kykyurtmenu` | kykyurtmenu.com | `/{il}/arsiv/{ay}-{yıl}` aylık arşiv | 63 il. 4 sn arayla ~15 sayfadan sonra 429 verdi → 10 sn bekleme, çalışma başına 12 sayfa. `?date=` ve `/api/` robots yasak. Arşivde "Zeytinli / Peynirli Açma" gibi yemekler kısaltılmış ("Zeytinli"). |
+| `kykyurtmenu` | kykyurtmenu.com | `/{il}/arsiv/{ay}-{yıl}` aylık arşiv | 63 il. 4 sn arayla ~15 sayfadan sonra 429 verdi; ceza uzun sürüyor (13 dk sonra yine 429) → 10 sn bekleme, çalışma başına 8 sayfa. `?date=` ve `/api/` robots yasak. Arşivde "Zeytinli / Peynirli Açma" gibi yemekler kısaltılmış ("Zeytinli"). |
 | `kykmenu` | kykmenu.com.tr | `/api/cities`, `/api/cities/{il}/dates`, `/api/menu-week?city=&date=` | 43 il. `/api/cities`'teki tarih özetleri eski, `dates` doğru. Virgüllü yemekleri bölüyor. 2 sn. |
 | `kykyemekNet` | kykyemek.net | `/today-menu/` (bütün iller) + `/{il}/` (içinde bulunulan ay) | 41 il. Aralık'ı ilk yayınlayan (1 Aralık: 4 il). 3 sn. |
 | `kykYemekApi` | GitHub BeratOrkun/kyk-yemek-api | `kyk_menus.json`, `kyk_today.json` | 32 il; `origin` = kykyemek/kykyurtmenu. |
 | `tokat` | GitHub cantsdlnn/tokat-kyk-menu (MIT) | `data/menus/YYYY-MM.json` | Tokat GSİM panosundan; bağımsız kaynak. |
-| `kykyemekliste` | kykyemekliste.com | `/{il}/kahvalti`, `/{il}/aksam` sayfalarındaki gömülü `initialMenus` | 61 il. Aynı güne iki satır olabiliyor → yemek yemek birleştirilir. Eskiden 403 veriyordu, 1 Aralık'ta açıldı. 4 sn arayla ~16 sayfadan sonra 429 → 10 sn, çalışma başına 12 sayfa. |
+| `kykyemekliste` | kykyemekliste.com | `/{il}/kahvalti`, `/{il}/aksam` sayfalarındaki gömülü `initialMenus` | 61 il. Aynı güne iki satır olabiliyor → yemek yemek birleştirilir. Eskiden 403 veriyordu, 1 Aralık'ta açıldı. 4 sn arayla ~16 sayfadan sonra 429 → 10 sn, çalışma başına 8 sayfa. |
 | `kykyemekmenu` | kykyemekmenu.com | `/menu/{il}/sabah|aksam/` | Eylül'den beri güncellenmiyor → tek sayfaya bakıp "stale". |
 | `kykyemek` | kykyemek.com | yoklama | 401 (giriş istiyor). Verisi kepce ve kyk-yemek-api'den geliyor. |
 | `yurtmenu` | yurtmenu.net | kullanılmıyor | Menüler `/api/`'den, robots yasak. |

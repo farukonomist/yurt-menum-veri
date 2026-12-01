@@ -3,7 +3,8 @@
 // robots.txt: "?date=" içeren adresler ve /api/ yasak; arşiv sayfaları serbest.
 // Site Cloudflare arkasında ve hızlı isteklere 429 ("çok fazla istek") veriyor (1 Aralık 2026: 4 sn arayla ~15 sayfadan sonra).
 // Bu yüzden istekler arasında 10 sn beklenir ve bir çalışmada en fazla PAGES_PER_RUN sayfa okunur;
-// iller çalışmalar arasında sırayla dolaşılır (günde 4 çalışmada bütün iller). Engel gelirse o çalışmada bırakılır.
+// iller çalışmalar arasında sırayla dolaşılır. Engel gelirse o çalışmada bırakılır.
+// 429 cezası uzun sürüyor: ilk 429'dan 13 dk sonra da ilk sayfada yine 429 geldi; bu yüzden sınır düşük tutuldu.
 import * as cheerio from 'cheerio';
 import { toCitySlug } from '../lib/cities.mjs';
 import { monthSlug } from '../lib/dates.mjs';
@@ -11,7 +12,7 @@ import { cleanText } from '../lib/record.mjs';
 import { failureNote, failureStatus, inRange, pickForThisRun, startCollecting } from '../lib/source.mjs';
 
 const BASE = 'https://www.kykyurtmenu.com';
-const PAGES_PER_RUN = 12;
+const PAGES_PER_RUN = 8;
 const NOT_CITY_PAGES = new Set(['sehirler', 'sss', 'hakkinda', 'gizlilik', 'iletisim', 'blog']);
 
 export const source = {
