@@ -1,0 +1,1114 @@
+[
+ {
+  "id": 26343,
+  "city_name": "İstanbul",
+  "city_slug": "istanbul",
+  "serve_date": "2026-11-29",
+  "meal_type": "breakfast",
+  "source_type": "kepce-anonim",
+  "status": "approved",
+  "items": [
+   {
+    "order_index": 0,
+    "name": "Menemen",
+    "is_alternative": false,
+    "amount": "150 g",
+    "price": 41,
+    "category": "MENEMEN"
+   },
+   {
+    "order_index": 1,
+    "name": "Patates Kızartması",
+    "is_alternative": false,
+    "amount": "150 g",
+    "price": 37,
+    "category": "PATATES KIZARTMASI-KAVURMASI-SALATASI-KÖFTESİ-YUMURTALI PATATES"
+   },
+   {
+    "order_index": 2,
+    "name": "Çikolatalı Milföy Börek",
+    "is_alternative": false,
+    "amount": "120 g",
+    "price": 35,
+    "category": "BÖREK ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 3,
+    "name": "Beyaz Peynir",
+    "is_alternative": false,
+    "amount": "40 g",
+    "price": 15,
+    "category": "BEYAZ PEYNİR"
+   },
+   {
+    "order_index": 4,
+    "name": "Siyah Zeytin",
+    "is_alternative": false,
+    "amount": "30 g",
+    "price": 11,
+    "category": "ZEYTİN"
+   },
+   {
+    "order_index": 4,
+    "name": "Yeşil Zeytin",
+    "is_alternative": true,
+    "amount": "30 g",
+    "price": 11,
+    "category": "ZEYTİN"
+   },
+   {
+    "order_index": 5,
+    "name": "Su",
+    "raw_name": "500 ml Su",
+    "is_alternative": false,
+    "amount": "500 ml",
+    "price": 5,
+    "category": "SU"
+   },
+   {
+    "order_index": 6,
+    "name": "Ekmek",
+    "raw_name": "Çeyrek Ekmek",
+    "is_alternative": false,
+    "amount": "1/4 Adet (80 g)",
+    "price": 4,
+    "category": "EKMEK"
+   }
+  ],
+  "takeaways": [
+   {
+    "name": "Al Götür Menü 3",
+    "items": [
+     {
+      "order_index": 0,
+      "name": "Simit/poğaça/açma",
+      "raw_name": "2 adet Simit/poğaça/açma",
+      "is_alternative": false,
+      "amount": "1 Adet (100 g)",
+      "price": 22,
+      "category": "SİMİT",
+      "master_data": {
+       "dish_id": 168794,
+       "name": "Simit/poğaça/açma",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 3,
+       "positive_votes": 2,
+       "negative_votes": 1,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Süt",
+      "raw_name": "1 Paket Süt",
+      "is_alternative": false,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "SÜT",
+      "master_data": {
+       "dish_id": 130353,
+       "name": "Süt",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Ayran",
+      "raw_name": "1 Paket Ayran",
+      "is_alternative": true,
+      "amount": "270-330 Ml",
+      "price": 10,
+      "category": "AYRAN",
+      "master_data": {
+       "dish_id": 7,
+       "name": "Ayran",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Meyve Suyu",
+      "raw_name": "1 Paket Meyve Suyu",
+      "is_alternative": true,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "MEYVE SUYU",
+      "master_data": {
+       "dish_id": 38228,
+       "name": "Meyve Suyu",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 2,
+      "name": "Paketkrem/labne Peynir",
+      "raw_name": "2 adet Paket(20 G)krem/labne Peynir",
+      "is_alternative": false,
+      "amount": "20 g",
+      "price": 10,
+      "category": "LABNE PEYNİR",
+      "master_data": {
+       "dish_id": 1303289,
+       "name": "Paketkrem/labne Peynir",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 3,
+       "positive_votes": 2,
+       "negative_votes": 1,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 3,
+      "name": "Meyve(150-200 g) ve 1 Paket Kek",
+      "raw_name": "1 adet Meyve(150-200 g) ve 1 Paket Kek",
+      "is_alternative": false,
+      "amount": "En Az 35 G",
+      "price": 17,
+      "category": "KEK",
+      "master_data": {
+       "dish_id": 1321986,
+       "name": "Meyve(150-200 g) ve 1 Paket Kek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 2,
+       "positive_votes": 2,
+       "negative_votes": 0,
+       "dislike_ratio": 0,
+       "like_ratio": 1
+      }
+     },
+     {
+      "order_index": 4,
+      "name": "Çay",
+      "raw_name": "1 adet Çay",
+      "is_alternative": false,
+      "amount": "1 Bardak",
+      "price": 3,
+      "category": "ÇAY",
+      "master_data": {
+       "dish_id": 129408,
+       "name": "Çay",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 5,
+      "name": "Su",
+      "raw_name": "1 adet 500 ml Su",
+      "is_alternative": false,
+      "amount": "500 ml",
+      "price": 5,
+      "category": "SU",
+      "master_data": {
+       "dish_id": 168793,
+       "name": "Su",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 14,
+       "positive_votes": 10,
+       "negative_votes": 4,
+       "dislike_ratio": 0.2857142857142857,
+       "like_ratio": 0.7142857142857143
+      }
+     }
+    ]
+   },
+   {
+    "name": "Al Götür Menü 4",
+    "items": [
+     {
+      "order_index": 0,
+      "name": "Kaşarlı Tost (Yarım Ekmek",
+      "is_alternative": false,
+      "amount": "100 g Kaşar",
+      "price": 65,
+      "category": "KAŞARLI TOST",
+      "master_data": {
+       "dish_id": 1255925,
+       "name": "Kaşarlı Tost (Yarım Ekmek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 2,
+       "positive_votes": 2,
+       "negative_votes": 0,
+       "dislike_ratio": 0,
+       "like_ratio": 1
+      }
+     },
+     {
+      "order_index": 0,
+      "name": "Sandviç Ekmeği + Kaşar + Sucuk + Ketçap + Mayonez)",
+      "raw_name": "Sandviç Ekmeği + 50 g Kaşar + 50 g Sucuk + Ketçap + Mayonez)",
+      "is_alternative": true,
+      "master_data": {
+       "dish_id": 1323239,
+       "name": "Sandviç Ekmeği + Kaşar + Sucuk + Ketçap + Mayonez)",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 2,
+       "positive_votes": 2,
+       "negative_votes": 0,
+       "dislike_ratio": 0,
+       "like_ratio": 1
+      }
+     },
+     {
+      "order_index": 0,
+      "name": "Karışık Tost (Yarım Ekmek",
+      "is_alternative": true,
+      "amount": "25 g Sucuk + 25 g Kaşar",
+      "price": 180,
+      "category": "DANA ETLİ KAŞARLI KARIŞIK TOST",
+      "master_data": {
+       "dish_id": 1255927,
+       "name": "Karışık Tost (Yarım Ekmek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 2,
+       "positive_votes": 2,
+       "negative_votes": 0,
+       "dislike_ratio": 0,
+       "like_ratio": 1
+      }
+     },
+     {
+      "order_index": 0,
+      "name": "Sandviç Ekmeği + Kaşar + Ketçap + Mayonez)",
+      "raw_name": "Sandviç Ekmeği + 100 g Kaşar + Ketçap + Mayonez)",
+      "is_alternative": true,
+      "master_data": {
+       "dish_id": 1323237,
+       "name": "Sandviç Ekmeği + Kaşar + Ketçap + Mayonez)",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 2,
+       "positive_votes": 2,
+       "negative_votes": 0,
+       "dislike_ratio": 0,
+       "like_ratio": 1
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Süt",
+      "raw_name": "1 Paket Süt",
+      "is_alternative": false,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "SÜT",
+      "master_data": {
+       "dish_id": 130353,
+       "name": "Süt",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Ayran",
+      "raw_name": "1 Paket Ayran",
+      "is_alternative": true,
+      "amount": "270-330 Ml",
+      "price": 10,
+      "category": "AYRAN",
+      "master_data": {
+       "dish_id": 7,
+       "name": "Ayran",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Meyve Suyu",
+      "raw_name": "1 Paket Meyve Suyu",
+      "is_alternative": true,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "MEYVE SUYU",
+      "master_data": {
+       "dish_id": 38228,
+       "name": "Meyve Suyu",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 2,
+      "name": "Meyve",
+      "raw_name": "1 adet Meyve",
+      "is_alternative": false,
+      "amount": "150-200 G",
+      "price": 17,
+      "category": "MEYVE ÇEŞİTLERİ",
+      "master_data": {
+       "dish_id": 703,
+       "name": "Meyve",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 3,
+      "name": "Kek",
+      "raw_name": "1 Paket Kek",
+      "is_alternative": false,
+      "amount": "En Az 35 G",
+      "price": 17,
+      "category": "KEK",
+      "master_data": {
+       "dish_id": 168791,
+       "name": "Kek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 4,
+      "name": "Çay",
+      "raw_name": "1 adet Çay",
+      "is_alternative": false,
+      "amount": "1 Bardak",
+      "price": 3,
+      "category": "ÇAY",
+      "master_data": {
+       "dish_id": 129408,
+       "name": "Çay",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 5,
+      "name": "Su",
+      "raw_name": "1 adet 500 ml Su",
+      "is_alternative": false,
+      "amount": "500 ml",
+      "price": 5,
+      "category": "SU",
+      "master_data": {
+       "dish_id": 168793,
+       "name": "Su",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 14,
+       "positive_votes": 10,
+       "negative_votes": 4,
+       "dislike_ratio": 0.2857142857142857,
+       "like_ratio": 0.7142857142857143
+      }
+     }
+    ]
+   }
+  ],
+  "calorie_range_min": 840,
+  "calorie_range_max": 840,
+  "attribution": "https://kepce.org - Veriler FSEK Ek Madde 8 ve TTK Madde 55 uyarınca kaynak belirtilerek kullanılabilir."
+ },
+ {
+  "id": 26133,
+  "city_name": "İstanbul",
+  "city_slug": "istanbul",
+  "serve_date": "2026-11-29",
+  "meal_type": "dinner",
+  "source_type": "kepce-anonim",
+  "status": "approved",
+  "items": [
+   {
+    "order_index": 0,
+    "name": "Toyga Çorbası",
+    "raw_name": "Toyga Çorba",
+    "is_alternative": true,
+    "amount": "250 g",
+    "price": 33,
+    "category": "ÇORBA ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 0,
+    "name": "Mercimek Çorbası",
+    "is_alternative": false,
+    "amount": "250 g",
+    "price": 33,
+    "category": "ÇORBA ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 1,
+    "name": "Et Sote",
+    "is_alternative": false,
+    "amount": "250 g",
+    "price": 125,
+    "category": "KEMİKSİZ ET YEMEKLERİ"
+   },
+   {
+    "order_index": 1,
+    "name": "Tavuk Kavurma + Haşlanmış Brokoli + Karnabahar + Havuç",
+    "is_alternative": true,
+    "amount": "250 g",
+    "price": 93,
+    "category": "KEMİKSİZ TAVUK YEMEKLERİ"
+   },
+   {
+    "order_index": 1,
+    "name": "Zeytinyağlı Havuçlu Kereviz Yemeği",
+    "is_alternative": true,
+    "amount": "200 g",
+    "price": 60,
+    "category": "ETSİZ SEBZE YEMEKLERİ"
+   },
+   {
+    "order_index": 2,
+    "name": "Makarna (Seçenekli Soslu)",
+    "is_alternative": false,
+    "amount": "200 g",
+    "price": 38,
+    "category": "MAKARNA ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 3,
+    "name": "Revani",
+    "is_alternative": false,
+    "amount": "100 g",
+    "price": 38,
+    "category": "HAMUR TATLILARI"
+   },
+   {
+    "order_index": 4,
+    "name": "Su",
+    "raw_name": "500 ml Su",
+    "is_alternative": false,
+    "amount": "500 ml",
+    "price": 5,
+    "category": "SU"
+   },
+   {
+    "order_index": 5,
+    "name": "Ekmek",
+    "raw_name": "Çeyrek Ekmek",
+    "is_alternative": false,
+    "amount": "1/4 Adet",
+    "price": 4,
+    "category": "EKMEK"
+   }
+  ],
+  "calorie_range_min": 1100,
+  "calorie_range_max": 1500,
+  "attribution": "https://kepce.org - Veriler FSEK Ek Madde 8 ve TTK Madde 55 uyarınca kaynak belirtilerek kullanılabilir."
+ },
+ {
+  "id": 26344,
+  "city_name": "İstanbul",
+  "city_slug": "istanbul",
+  "serve_date": "2026-11-30",
+  "meal_type": "breakfast",
+  "source_type": "kepce-anonim",
+  "status": "approved",
+  "items": [
+   {
+    "order_index": 0,
+    "name": "Haşlanmış Yumurta",
+    "is_alternative": false,
+    "amount": "1 Adet L Boyutunda",
+    "price": 13,
+    "category": "HAŞLANMIŞ YUMURTA"
+   },
+   {
+    "order_index": 1,
+    "name": "Patates Salatası",
+    "is_alternative": false,
+    "amount": "150 g",
+    "price": 37,
+    "category": "PATATES KIZARTMASI-KAVURMASI-SALATASI-KÖFTESİ-YUMURTALI PATATES"
+   },
+   {
+    "order_index": 2,
+    "name": "Sade Poğaça",
+    "is_alternative": false,
+    "amount": "1 Adet (80 g)",
+    "price": 22,
+    "category": "POĞAÇA"
+   },
+   {
+    "order_index": 3,
+    "name": "Kaşar Peyniri",
+    "is_alternative": false,
+    "amount": "40 g",
+    "price": 20,
+    "category": "KAŞAR PEYNİRİ"
+   },
+   {
+    "order_index": 4,
+    "name": "Yeşil Zeytin",
+    "is_alternative": true,
+    "amount": "30 g",
+    "price": 11,
+    "category": "ZEYTİN"
+   },
+   {
+    "order_index": 4,
+    "name": "Siyah Zeytin",
+    "is_alternative": false,
+    "amount": "30 g",
+    "price": 11,
+    "category": "ZEYTİN"
+   },
+   {
+    "order_index": 5,
+    "name": "Su",
+    "raw_name": "500 ml Su",
+    "is_alternative": false,
+    "amount": "500 ml",
+    "price": 5,
+    "category": "SU"
+   },
+   {
+    "order_index": 6,
+    "name": "Ekmek",
+    "raw_name": "Çeyrek Ekmek",
+    "is_alternative": false,
+    "amount": "1/4 Adet (80 g)",
+    "price": 4,
+    "category": "EKMEK"
+   }
+  ],
+  "takeaways": [
+   {
+    "name": "Al Götür Menü 1",
+    "items": [
+     {
+      "order_index": 0,
+      "name": "Kaşarlı Soğuk Sandviç",
+      "raw_name": "1 adet Kaşarlı Soğuk Sandviç",
+      "is_alternative": false,
+      "amount": "Sandviç Ekmeği+100 g Kaşar+ Söğüş+Yeşillik",
+      "price": 65,
+      "category": "KAŞARLI SOĞUK SANDVİÇ",
+      "master_data": {
+       "dish_id": 168785,
+       "name": "Kaşarlı Soğuk Sandviç",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 4,
+       "positive_votes": 2,
+       "negative_votes": 2,
+       "dislike_ratio": 0.5,
+       "like_ratio": 0.5
+      }
+     },
+     {
+      "order_index": 0,
+      "name": "Kaşarlı Salamlı Soğuk Sandviç",
+      "raw_name": "1 adet Kaşarlı Salamlı Soğuk Sandviç",
+      "is_alternative": true,
+      "amount": "Sandviç Ekmeği+50 g Kaşar+ 50 g Piliç Salam + Söğüş+Yeşillik",
+      "price": 65,
+      "category": "KAŞARLI SALAMLI SOĞUK SANDVİÇ",
+      "master_data": {
+       "dish_id": 168786,
+       "name": "Kaşarlı Salamlı Soğuk Sandviç",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 3,
+       "positive_votes": 1,
+       "negative_votes": 2,
+       "dislike_ratio": 0.6666666666666666,
+       "like_ratio": 0.3333333333333333
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Süt",
+      "raw_name": "1 Paket Süt",
+      "is_alternative": false,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "SÜT",
+      "master_data": {
+       "dish_id": 130353,
+       "name": "Süt",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Ayran",
+      "raw_name": "1 Paket Ayran",
+      "is_alternative": true,
+      "amount": "270-330 Ml",
+      "price": 10,
+      "category": "AYRAN",
+      "master_data": {
+       "dish_id": 7,
+       "name": "Ayran",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Meyve Suyu",
+      "raw_name": "1 Paket Meyve Suyu",
+      "is_alternative": true,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "MEYVE SUYU",
+      "master_data": {
+       "dish_id": 38228,
+       "name": "Meyve Suyu",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 2,
+      "name": "Meyve",
+      "raw_name": "1 adet Meyve",
+      "is_alternative": false,
+      "amount": "150-200 G",
+      "price": 17,
+      "category": "MEYVE ÇEŞİTLERİ",
+      "master_data": {
+       "dish_id": 703,
+       "name": "Meyve",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 3,
+      "name": "Kek",
+      "raw_name": "1 Paket Kek",
+      "is_alternative": false,
+      "amount": "En Az 35 G",
+      "price": 17,
+      "category": "KEK",
+      "master_data": {
+       "dish_id": 168791,
+       "name": "Kek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 4,
+      "name": "Çay",
+      "raw_name": "1 adet Çay",
+      "is_alternative": false,
+      "amount": "1 Bardak",
+      "price": 3,
+      "category": "ÇAY",
+      "master_data": {
+       "dish_id": 129408,
+       "name": "Çay",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 5,
+      "name": "Su",
+      "raw_name": "1 adet 500 ml Su",
+      "is_alternative": false,
+      "amount": "500 ml",
+      "price": 5,
+      "category": "SU",
+      "master_data": {
+       "dish_id": 168793,
+       "name": "Su",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 14,
+       "positive_votes": 10,
+       "negative_votes": 4,
+       "dislike_ratio": 0.2857142857142857,
+       "like_ratio": 0.7142857142857143
+      }
+     }
+    ]
+   },
+   {
+    "name": "Al Götür Menü 2",
+    "items": [
+     {
+      "order_index": 0,
+      "name": "Gözleme Çeşidi",
+      "raw_name": "1 adet Gözleme Çeşidi",
+      "is_alternative": false,
+      "amount": "1 Adet Yufka 150 G+100 G Beyaz Peynir/Patates/Ispanak",
+      "price": 65,
+      "category": "GÖZLEME ÇEŞİTLERİ",
+      "master_data": {
+       "dish_id": 168812,
+       "name": "Gözleme Çeşidi",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 4,
+       "positive_votes": 2,
+       "negative_votes": 2,
+       "dislike_ratio": 0.5,
+       "like_ratio": 0.5
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Süt",
+      "raw_name": "1 Paket Süt",
+      "is_alternative": false,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "SÜT",
+      "master_data": {
+       "dish_id": 130353,
+       "name": "Süt",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Meyve Suyu",
+      "raw_name": "1 Paket Meyve Suyu",
+      "is_alternative": true,
+      "amount": "200 Ml",
+      "price": 15,
+      "category": "MEYVE SUYU",
+      "master_data": {
+       "dish_id": 38228,
+       "name": "Meyve Suyu",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 1,
+      "name": "Ayran",
+      "raw_name": "1 Paket Ayran",
+      "is_alternative": true,
+      "amount": "270-330 Ml",
+      "price": 10,
+      "category": "AYRAN",
+      "master_data": {
+       "dish_id": 7,
+       "name": "Ayran",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 9,
+       "positive_votes": 6,
+       "negative_votes": 3,
+       "dislike_ratio": 0.3333333333333333,
+       "like_ratio": 0.6666666666666666
+      }
+     },
+     {
+      "order_index": 2,
+      "name": "Meyve",
+      "raw_name": "1 adet Meyve",
+      "is_alternative": false,
+      "amount": "150-200 G",
+      "price": 17,
+      "category": "MEYVE ÇEŞİTLERİ",
+      "master_data": {
+       "dish_id": 703,
+       "name": "Meyve",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 3,
+      "name": "Kek",
+      "raw_name": "1 Paket Kek",
+      "is_alternative": false,
+      "amount": "En Az 35 G",
+      "price": 17,
+      "category": "KEK",
+      "master_data": {
+       "dish_id": 168791,
+       "name": "Kek",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 4,
+      "name": "Çay",
+      "raw_name": "1 adet Çay",
+      "is_alternative": false,
+      "amount": "1 Bardak",
+      "price": 3,
+      "category": "ÇAY",
+      "master_data": {
+       "dish_id": 129408,
+       "name": "Çay",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 7,
+       "positive_votes": 4,
+       "negative_votes": 3,
+       "dislike_ratio": 0.42857142857142855,
+       "like_ratio": 0.5714285714285714
+      }
+     },
+     {
+      "order_index": 5,
+      "name": "Su",
+      "raw_name": "1 adet 500 ml Su",
+      "is_alternative": false,
+      "amount": "500 ml",
+      "price": 5,
+      "category": "SU",
+      "master_data": {
+       "dish_id": 168793,
+       "name": "Su",
+       "is_celiac": false,
+       "is_vegan": false,
+       "is_vegetarian": false,
+       "total_votes": 14,
+       "positive_votes": 10,
+       "negative_votes": 4,
+       "dislike_ratio": 0.2857142857142857,
+       "like_ratio": 0.7142857142857143
+      }
+     }
+    ]
+   }
+  ],
+  "calorie_range_min": 650,
+  "calorie_range_max": 850,
+  "attribution": "https://kepce.org - Veriler FSEK Ek Madde 8 ve TTK Madde 55 uyarınca kaynak belirtilerek kullanılabilir."
+ },
+ {
+  "id": 26134,
+  "city_name": "İstanbul",
+  "city_slug": "istanbul",
+  "serve_date": "2026-11-30",
+  "meal_type": "dinner",
+  "source_type": "kepce-anonim",
+  "status": "approved",
+  "items": [
+   {
+    "order_index": 0,
+    "name": "Ezogelin Çorbası",
+    "raw_name": "Ezogelin Çorba",
+    "is_alternative": false,
+    "amount": "250 g",
+    "price": 33,
+    "category": "ÇORBA ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 0,
+    "name": "Brokoli Çorbası",
+    "raw_name": "Brokoli Çorba",
+    "is_alternative": true,
+    "amount": "200 g",
+    "price": 60,
+    "category": "ETSİZ SEBZE YEMEKLERİ"
+   },
+   {
+    "order_index": 1,
+    "name": "Bezelye Yemeği",
+    "is_alternative": true,
+    "amount": "200 g",
+    "price": 60,
+    "category": "ETSİZ SEBZE YEMEKLERİ"
+   },
+   {
+    "order_index": 1,
+    "name": "İnegöl Köfte + Piyaz",
+    "is_alternative": false,
+    "amount": "200 g",
+    "price": 110,
+    "category": "IZGARA KÖFTELER"
+   },
+   {
+    "order_index": 1,
+    "name": "Tavuk Baget + Elma Dilim Patates",
+    "is_alternative": true,
+    "amount": "250 g",
+    "price": 93,
+    "category": "KEMİKLİ TAVUK YEMEKLERİ"
+   },
+   {
+    "order_index": 2,
+    "name": "Pirinç Pilavı",
+    "is_alternative": false,
+    "amount": "150 g",
+    "price": 38,
+    "category": "PİRİNÇ PİLAVI ÇEŞİTLERİ"
+   },
+   {
+    "order_index": 3,
+    "name": "Havuç Aysberg Salatası",
+    "raw_name": "Havuç Aysberg Salata",
+    "is_alternative": false,
+    "amount": "50 g",
+    "price": 18,
+    "category": "SALATA-III"
+   },
+   {
+    "order_index": 4,
+    "name": "Su",
+    "raw_name": "500 ml Su",
+    "is_alternative": false,
+    "amount": "500 ml",
+    "price": 5,
+    "category": "SU"
+   },
+   {
+    "order_index": 5,
+    "name": "Ekmek",
+    "raw_name": "Çeyrek Ekmek",
+    "is_alternative": false,
+    "amount": "1/4 Adet",
+    "price": 4,
+    "category": "EKMEK"
+   }
+  ],
+  "calorie_range_min": 1100,
+  "calorie_range_max": 1500,
+  "attribution": "https://kepce.org - Veriler FSEK Ek Madde 8 ve TTK Madde 55 uyarınca kaynak belirtilerek kullanılabilir."
+ }
+]

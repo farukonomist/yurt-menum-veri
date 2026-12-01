@@ -1,0 +1,401 @@
+// Okuyucu testleri: sitelerden alınmış gerçek örnek sayfalarla (test/fixtures) ve sahte internetle.
+import assert from 'node:assert/strict';
+import { describe, it } from 'node:test';
+import { collectAll } from '../lib/collect.mjs';
+import { kepceItems, parseKepceCities, parseKepceDays, parseKepceRange, source as kepce } from '../sources/kepce.mjs';
+import { parseCities, parseDates, parseWeek, source as kykmenu } from '../sources/kykmenu.mjs';
+import { parseKykYemekApi, source as kykYemekApi } from '../sources/kykYemekApi.mjs';
+import { source as kykyemek } from '../sources/kykyemek.mjs';
+import { mergeRows, parseCityLinks, parseMenuPage, source as kykyemekliste } from '../sources/kykyemekliste.mjs';
+import { pickForThisRun } from '../lib/source.mjs';
+import { parseMealPage, source as kykyemekmenu } from '../sources/kykyemekmenu.mjs';
+import { parseCityPage, parseTodayPage, source as kykyemekNet } from '../sources/kykyemekNet.mjs';
+import { parseArchive, parseCityList, source as kykyurtmenu } from '../sources/kykyurtmenu.mjs';
+import { SOURCES } from '../sources/index.mjs';
+import { parseTokatMonth, source as tokat } from '../sources/tokat.mjs';
+import { source as yurtmenu } from '../sources/yurtmenu.mjs';
+import { ctxFor, fakeHttp, fixture, fixtureJson } from './helpers.mjs';
+
+const recordsOf = (result, citySlug) => result.records.filter((r) => r.citySlug === citySlug);
+
+describe('kaynak listesi', () => {
+  it('her kaynağın kimliği tekil, adı ve okuyucusu var', () => {
+    const ids = SOURCES.map((s) => s.id);
+    assert.equal(new Set(ids).size, ids.length);
+    for (const s of SOURCES) {
+      assert.equal(typeof s.name, 'string');
+      assert.equal(typeof s.collect, 'function');
+      assert.match(s.homepage, /^https:\/\//);
+    }
+  });
+});
+
+describe('kepce.org', () => {
+  it('aynı sıradaki yemekleri alternatif olarak tek satırda birleştirir, kaynağın yazımını kullanır', () => {
+    const items = kepceItems([
+      { order_index: 1, is_alternative: true, name: 'Bezelye Yemeği' },
+      { order_index: 0, is_alternative: false, name: 'Ezogelin Çorbası', raw_name: 'Ezogelin Çorba' },
+      { order_index: 1, is_alternative: false, name: 'İnegöl Köfte' },
+      { order_index: 0, is_alternative: true, name: 'Brokoli Çorbası' },
+      { order_index: 2, is_alternative: false, name: 'Su', raw_name: '500 ml Su' },
+    ]);
+    assert.deepEqual(items, ['Ezogelin Çorba / Brokoli Çorbası', 'İnegöl Köfte / Bezelye Yemeği', '500 ml Su']);
+  });
+
+  it('gerçek örnekten İstanbul 30 Kasım akşam yemeğini okur', () => {
+    const records = parseKepceRange(fixtureJson('kepce/range-istanbul-2026-11-29.json'));
+    assert.equal(records.length, 4);
+    const dinner = records.find((r) => r.date === '2026-11-30' && r.meal === 'dinner');
+    assert.deepEqual(dinner.items, [
+      'Ezogelin Çorba / Brokoli Çorba',
+      'İnegöl Köfte + Piyaz / Bezelye Yemeği / Tavuk Baget + Elma Dilim Patates',
+      'Pirinç Pilavı',
+      'Havuç Aysberg Salata',
+      '500 ml Su',
+      'Çeyrek Ekmek',
+    ]);
+    assert.equal(dinner.calories, 1500);
+    assert.equal(dinner.citySlug, 'istanbul');
+  });
+
+  it('onaylanmamış kayıtları almaz', () => {
+    const records = parseKepceRange([
+      { city_slug: 'ankara', serve_date: '2026-12-01', meal_type: 'breakfast', status: 'pending', items: [{ name: 'Simit' }] },
+      { city_slug: 'ankara', serve_date: '2026-12-01', meal_type: 'dinner', status: 'approved', items: [{ name: 'Pilav' }] },
+    ]);
+    assert.deepEqual(records.map((r) => r.meal), ['dinner']);
+  });
+
+  it('gün ve il listelerini okur', () => {
+    const days = parseKepceDays(fixtureJson('kepce/days-2026-11.json'));
+    assert.ok(days.get('istanbul').dates.has('2026-11-30'));
+    assert.equal(parseKepceDays(fixtureJson('kepce/days-2026-12.json')).size, 0);
+    const cities = parseKepceCities(fixtureJson('kepce/cities.json'));
+    assert.equal(cities.size, 53);
+    assert.equal(cities.get('istanbul'), 'istanbul');
+  });
+
+  it('sadece istenen günlerde menüsü olan illeri sorar', async () => {
+    const api = 'https://kepce.org/api/v1';
+    const http = fakeHttp({
+      [`${api}/menus/days?month=2026-11`]: { body: fixtureJson('kepce/days-2026-11.json') },
+      [`${api}/menus/range?city=istanbul&start_date=2026-11-29&end_date=2026-11-30&dietary_type=normal`]: {
+        body: fixtureJson('kepce/range-istanbul-2026-11-29.json'),
+      },
+    });
+    const result = await kepce.collect(ctxFor({ http, from: '2026-11-29', to: '2026-11-30' }));
+    assert.equal(result.status, 'ok');
+    assert.equal(recordsOf(result, 'istanbul').length, 4);
+    const asked = http.requested.filter((url) => url.includes('/menus/range'));
+    const cities = new Set([...parseKepceDays(fixtureJson('kepce/days-2026-11.json')).keys()]);
+    assert.equal(asked.length, cities.size);
+  });
+
+  it('engellenirse "blocked" der', async () => {
+    const http = fakeHttp({ 'https://kepce.org/api/v1/menus/days?month=2026-12': { blocked: true } });
+    const result = await kepce.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-10' }));
+    assert.equal(result.status, 'blocked');
+  });
+});
+
+describe('kykyurtmenu.com', () => {
+  it('il listesini okur (sayfa bağlantılarını il saymaz)', () => {
+    const cities = parseCityList(fixture('kykyurtmenu/sehirler.html'));
+    assert.equal(cities.length, 63);
+    assert.deepEqual(cities.find((c) => c.citySlug === 'sanliurfa'), { citySlug: 'sanliurfa', theirSlug: 'sanliurfa' });
+    assert.ok(!cities.some((c) => ['sehirler', 'sss', 'hakkinda'].includes(c.theirSlug)));
+  });
+
+  it('aylık arşivden ayın bütün günlerini okur', () => {
+    const records = parseArchive(fixture('kykyurtmenu/ankara-arsiv-kasim-2026.html'));
+    assert.equal(records.length, 60);
+    assert.deepEqual(records[0], {
+      date: '2026-11-01',
+      meal: 'breakfast',
+      items: ['Peynirli Omlet', 'Domates Soslu Biber Kızartma', 'Sade Poğaça', 'Labne Peynir'],
+    });
+    assert.deepEqual(records[1].items, ['Tarhana', 'Körili Soslu Tavuk + Elma Dilim Patates', 'Tereyağlı Makarna', 'Yeşil Salata']);
+    assert.ok(records.every((r) => r.date.startsWith('2026-11-')));
+  });
+
+  it('arşiv adresini Türkçe ay adıyla kurar ve sadece istenen günleri alır', async () => {
+    const base = 'https://www.kykyurtmenu.com';
+    const http = fakeHttp({
+      [`${base}/sehirler`]: { body: fixture('kykyurtmenu/sehirler.html') },
+      [`${base}/ankara/arsiv/kasim-2026`]: { body: fixture('kykyurtmenu/ankara-arsiv-kasim-2026.html') },
+    });
+    const result = await kykyurtmenu.collect({ ...ctxFor({ http, from: '2026-11-28', to: '2026-11-30' }), full: true });
+    assert.equal(result.status, 'ok');
+    assert.equal(result.records.length, 6);
+    assert.ok(result.records.every((r) => r.citySlug === 'ankara' && r.url === `${base}/ankara`));
+  });
+
+  it('bir çalışmada en fazla 12 arşiv sayfası okur, sonraki çalışma başka illeri okur', async () => {
+    const pagesOf = async (runSlot) => {
+      const http = fakeHttp({ 'https://www.kykyurtmenu.com/sehirler': { body: fixture('kykyurtmenu/sehirler.html') } });
+      const result = await kykyurtmenu.collect({ ...ctxFor({ http, from: '2026-12-01', to: '2026-12-10' }), runSlot });
+      assert.match(result.notes.join(' '), /yormamak/);
+      return http.requested.filter((url) => url.includes('/arsiv/'));
+    };
+    const first = await pagesOf(0);
+    const second = await pagesOf(1);
+    assert.equal(first.length, 12);
+    assert.equal(second.length, 12);
+    assert.ok(!first.some((url) => second.includes(url)));
+  });
+
+  it('il listesi engellenirse durur', async () => {
+    const http = fakeHttp({ 'https://www.kykyurtmenu.com/sehirler': { blocked: true } });
+    const result = await kykyurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-10' }));
+    assert.equal(result.status, 'blocked');
+    assert.equal(http.requested.length, 1);
+  });
+});
+
+describe('kykmenu.com.tr', () => {
+  it('il, gün ve hafta cevaplarını okur', () => {
+    assert.equal(parseCities(fixtureJson('kykmenu/cities.json')).length, 43);
+    assert.equal(parseDates(fixtureJson('kykmenu/dates-istanbul.json')).length, 205);
+    assert.deepEqual(parseWeek(fixtureJson('kykmenu/menu-week-istanbul.json')), [
+      { date: '2026-11-30', meal: 'breakfast', items: ['Haşlanmış Yumurta', 'Patates Salatası', 'Kaşar Peynir', 'Sade Poğaça'], calories: 560 },
+      {
+        date: '2026-11-30',
+        meal: 'dinner',
+        items: ['Havuç Aysberg Salata', 'Ezogelin Çorba', 'Bezelye Yemeği', 'Brokoli Çorba', 'Pirinç Pilavı', 'İnegöl Köfte', 'Tavuk Baget'],
+        calories: 1130,
+      },
+    ]);
+  });
+
+  it('her hafta için tek istek atar (haftanın pazartesisi)', async () => {
+    const base = 'https://kykmenu.com.tr';
+    const http = fakeHttp({
+      [`${base}/api/cities`]: { body: fixtureJson('kykmenu/cities.json') },
+      [`${base}/api/cities/istanbul/dates`]: { body: fixtureJson('kykmenu/dates-istanbul.json') },
+      [`${base}/api/menu-week?city=istanbul&date=2026-11-30`]: { body: fixtureJson('kykmenu/menu-week-istanbul.json') },
+    });
+    const result = await kykmenu.collect(ctxFor({ http, from: '2026-11-30', to: '2026-12-06' }));
+    assert.equal(result.status, 'ok');
+    assert.equal(recordsOf(result, 'istanbul').length, 2);
+    assert.deepEqual(
+      http.requested.filter((url) => url.includes('menu-week')),
+      [`${base}/api/menu-week?city=istanbul&date=2026-11-30`]
+    );
+  });
+});
+
+describe('kykyemek.net', () => {
+  it('il sayfasından ayın bütün günlerini okur', () => {
+    const records = parseCityPage(fixture('kykyemekNet/ankara.html'));
+    assert.equal(records.length, 62);
+    assert.deepEqual(records[0], {
+      date: '2026-12-01',
+      meal: 'breakfast',
+      items: ['Kaşarlı Omlet', 'Sosis Kızartması', 'Dere Otlu Poğaça', 'Beyaz Peynir', 'Siyah/Yeşil Zeytin'],
+    });
+    assert.equal(records.at(-1).date, '2026-12-31');
+  });
+
+  it('menüsü eklenmemiş il sayfasında kayıt üretmez', () => {
+    assert.equal(parseCityPage(fixture('kykyemekNet/kayseri.html')).length, 0);
+  });
+
+  it('"bugünün menüsü" sayfasından il listesini ve bugünkü menüleri okur', () => {
+    const { cities, records } = parseTodayPage(fixture('kykyemekNet/today-menu.html'));
+    assert.equal(cities.length, 41);
+    assert.deepEqual([...new Set(records.map((r) => r.citySlug))], ['ankara', 'antalya', 'istanbul', 'sakarya']);
+    assert.ok(records.every((r) => r.date === '2026-12-01'));
+  });
+
+  it('bugünün sayfası ile il sayfası aynı günü verirse tek kayıt tutar', async () => {
+    const base = 'https://kykyemek.net';
+    const http = fakeHttp({
+      [`${base}/today-menu/`]: { body: fixture('kykyemekNet/today-menu.html') },
+      [`${base}/ankara/`]: { body: fixture('kykyemekNet/ankara.html') },
+      [`${base}/kayseri/`]: { body: fixture('kykyemekNet/kayseri.html') },
+    });
+    const result = await kykyemekNet.collect(ctxFor({ http, from: '2026-11-28', to: '2026-12-11', today: '2026-12-01' }));
+    assert.equal(result.status, 'ok');
+    assert.equal(recordsOf(result, 'ankara').length, 22); // 1–11 Aralık × 2 öğün
+    assert.equal(recordsOf(result, 'istanbul').length, 2); // sadece bugünün sayfasından
+    assert.equal(recordsOf(result, 'kayseri').length, 0);
+  });
+});
+
+describe('kyk-yemek-api (GitHub)', () => {
+  const records = parseKykYemekApi({
+    archive: fixtureJson('kykYemekApi/kyk_menus.json'),
+    today: fixtureJson('kykYemekApi/kyk_today.json'),
+  });
+
+  it('yedek/genel veriyi (standart_kyk, syrblo_yedek) almaz', () => {
+    assert.ok(records.every((r) => r.origin === 'kykyemek' || r.origin === 'kykyurtmenu'));
+    assert.equal(recordsOf({ records }, 'adiyaman').length, 0);
+  });
+
+  it('hangi siteden geldiğini (origin) ve kaynak adresini korur', () => {
+    const bursa = records.find((r) => r.citySlug === 'bursa' && r.date === '2026-11-30');
+    assert.equal(bursa.origin, 'kykyurtmenu');
+    const ankara = records.find((r) => r.citySlug === 'ankara' && r.date === '2026-11-30' && r.meal === 'breakfast');
+    assert.equal(ankara.origin, 'kykyemek');
+    assert.match(ankara.url, /^https:\/\/kykyemek\.com\//);
+    assert.ok(ankara.items.includes('Haşlanmış Yumurta'));
+  });
+
+  it('öğünü boş olan günde sadece dolu öğünü alır', () => {
+    const kirklareli = records.filter((r) => r.citySlug === 'kirklareli' && r.date === '2026-11-30');
+    assert.deepEqual(kirklareli.map((r) => r.meal), ['breakfast']);
+  });
+
+  it('istenen tarih aralığını uygular', async () => {
+    const base = 'https://raw.githubusercontent.com/BeratOrkun/kyk-yemek-api/main/data';
+    const http = fakeHttp({
+      [`${base}/kyk_menus.json`]: { body: fixtureJson('kykYemekApi/kyk_menus.json') },
+      [`${base}/kyk_today.json`]: { body: fixtureJson('kykYemekApi/kyk_today.json') },
+    });
+    const result = await kykYemekApi.collect(ctxFor({ http, from: '2026-11-30', to: '2026-12-10' }));
+    assert.equal(result.status, 'ok');
+    assert.ok(result.records.length > 0 && result.records.every((r) => r.date === '2026-11-30'));
+  });
+});
+
+describe('Tokat (GitHub)', () => {
+  it('ayın günlerini okur, ortak yiyecekleri her günün sonuna ekler', () => {
+    const records = parseTokatMonth(fixtureJson('tokat/2026-11.json'), '2026-11');
+    assert.equal(records.length, 6);
+    assert.deepEqual(records[0].items, [
+      'Peynirli omlet', 'Biber kızartması', 'Sade poğaça', 'Labne peyniri',
+      'Siyah / Yeşil zeytin', 'Çeyrek ekmek', '500 ml su', 'Çay / Bitki çayı',
+    ]);
+    assert.ok(records.every((r) => r.citySlug === 'tokat'));
+  });
+
+  it('dosyadaki ay istenen ay değilse hiçbir şey almaz', () => {
+    assert.equal(parseTokatMonth(fixtureJson('tokat/2026-11.json'), '2026-12').length, 0);
+  });
+
+  it('henüz eklenmemiş ayı (404) hata saymaz', async () => {
+    const base = 'https://raw.githubusercontent.com/cantsdlnn/tokat-kyk-menu/main/data/menus';
+    const http = fakeHttp({ [`${base}/2026-11.json`]: { body: fixtureJson('tokat/2026-11.json') } });
+    const result = await tokat.collect(ctxFor({ http, from: '2026-11-01', to: '2026-12-31' }));
+    assert.equal(result.status, 'ok');
+    assert.equal(result.records.length, 6);
+    assert.ok(result.records.every((r) => r.origin === 'tokat-gsim'));
+  });
+});
+
+describe('kykyemekmenu.com', () => {
+  it('öğün sayfasını okur, kalori satırını yemek saymaz', () => {
+    assert.deepEqual(parseMealPage(fixture('kykyemekmenu/kayseri-aksam.html')), {
+      date: '2026-09-14',
+      items: [
+        'Ezogelin Çorba/Yoğurtlu Yarma Çorba',
+        'Terbiyeli Misket Köfte/Fırında Tavuk Kanat/Kaşarlı Sebzeli Mantar Tava',
+        'Soslu Makarna',
+        'Cevizli Baklava',
+        '200 ml Bardak Su',
+      ],
+      calories: 1500,
+    });
+  });
+
+  it('menüler eskiyse tek sayfaya bakıp durur', async () => {
+    const http = fakeHttp({ 'https://kykyemekmenu.com/menu/kayseri/aksam/': { body: fixture('kykyemekmenu/kayseri-aksam.html') } });
+    const result = await kykyemekmenu.collect(ctxFor({ http, from: '2026-11-28', to: '2026-12-11', today: '2026-12-01' }));
+    assert.equal(result.status, 'stale');
+    assert.equal(http.requested.length, 1);
+    assert.match(result.notes[0], /2026-09-14/);
+  });
+});
+
+describe('kykyemekliste.com', () => {
+  it('sayfaya gömülü veriyi (iki parçaya bölünmüş) okur, aynı günün satırlarını birleştirir', () => {
+    const breakfast = parseMenuPage(fixture('kykyemekliste/istanbul-kahvalti.html'));
+    assert.deepEqual(
+      breakfast.map((r) => [r.date, r.meal, r.items]),
+      [
+        ['2026-11-01', 'breakfast', ['Peynirli Omlet', 'Domates Soslu Biber Kızartma', 'Sade Poğaça', 'Labne Peynir']],
+        ['2026-11-02', 'breakfast', ['Haşlanmış Yumurta', 'Patates Kızartması', 'Zeytinli / Peynirli Açma', 'Beyaz Peynir']],
+        ['2026-11-03', 'breakfast', ['Kaşarlı Omlet', 'Patates Kroket / Patates Salatası', 'Dere Otlu Poğaça', 'Kaşar Peynir']],
+      ]
+    );
+    const dinner = parseMenuPage(fixture('kykyemekliste/istanbul-aksam.html'));
+    assert.deepEqual(dinner[0].items, ['Mercimek Çorba/Havuç Çorba', 'Tekirdağ Köfte / Soya Soslu Tavuk / Bamya Yemeği', 'Pirinç Pilavı', 'Haydari']);
+    assert.ok(dinner.every((r) => r.meal === 'dinner'));
+  });
+
+  it('satır birleştirme: içinde geçen kısa yazım atılır, farklı yemekler "A / B" olur', () => {
+    assert.deepEqual(
+      mergeRows([
+        { first: 'Menemen', second: 'Domates' },
+        { first: 'Menemen', second: 'Domates Soslu Biber' },
+        { first: 'MENEMEN ', second: 'Salçalı Sosis' },
+      ]),
+      ['Menemen', 'Domates Soslu Biber / Salçalı Sosis']
+    );
+  });
+
+  it('il bağlantılarını okur ve her il için iki sayfa ister', async () => {
+    const base = 'https://kykyemekliste.com';
+    assert.equal(parseCityLinks(fixture('kykyemekliste/istanbul-kahvalti.html')).length, 61);
+    const http = fakeHttp({
+      [`${base}/istanbul/kahvalti`]: { body: fixture('kykyemekliste/istanbul-kahvalti.html') },
+      [`${base}/istanbul/aksam`]: { body: fixture('kykyemekliste/istanbul-aksam.html') },
+    });
+    const result = await kykyemekliste.collect({ ...ctxFor({ http, from: '2026-11-01', to: '2026-11-30' }), full: true });
+    assert.equal(result.status, 'ok');
+    assert.equal(recordsOf(result, 'istanbul').length, 6);
+    assert.equal(http.requested.length, 1 + 61 * 2 - 1); // ilk sayfa + 61 il × 2 öğün (ilk sayfa tekrar istenmez)
+  });
+
+  it('sınırlı çalışmada en fazla 12 sayfa okur ve not düşer', async () => {
+    const http = fakeHttp({ 'https://kykyemekliste.com/istanbul/kahvalti': { body: fixture('kykyemekliste/istanbul-kahvalti.html') } });
+    const result = await kykyemekliste.collect({ ...ctxFor({ http, from: '2026-11-01', to: '2026-11-30' }), runSlot: 7 });
+    assert.equal(http.requested.length, 1 + 12);
+    assert.match(result.notes.join(' '), /yormamak/);
+  });
+});
+
+describe('sayfaları çalışmalara dağıtma', () => {
+  const items = Array.from({ length: 10 }, (_, i) => i);
+
+  it('her çalışma farklı bir dilim alır, birkaç çalışmada hepsi dolaşılır', () => {
+    assert.deepEqual(pickForThisRun(items, { runSlot: 0 }, 4), [0, 1, 2, 3]);
+    assert.deepEqual(pickForThisRun(items, { runSlot: 1 }, 4), [4, 5, 6, 7]);
+    assert.deepEqual(pickForThisRun(items, { runSlot: 2 }, 4), [8, 9, 0, 1]);
+    const seen = new Set([0, 1, 2].flatMap((runSlot) => pickForThisRun(items, { runSlot }, 4)));
+    assert.equal(seen.size, 10);
+  });
+
+  it('tam taramada ya da liste kısaysa hepsini alır', () => {
+    assert.equal(pickForThisRun(items, { runSlot: 3, full: true }, 4).length, 10);
+    assert.equal(pickForThisRun(items, { runSlot: 3 }, 20).length, 10);
+  });
+});
+
+describe('kapalı ve kullanılmayan siteler', () => {
+  it('kapalı site "blocked", açılırsa "needs-reader" der', async () => {
+    const url = 'https://kykyemek.com/Menu/GetDailyMenu/Ankara?city=Ankara&mealType=false&hidePast=false&monthShift=0';
+    const closed = await kykyemek.collect(ctxFor({ http: fakeHttp({ [url]: { blocked: true } }), from: '2026-12-01', to: '2026-12-02' }));
+    assert.equal(closed.status, 'blocked');
+    const open = await kykyemek.collect(ctxFor({ http: fakeHttp({ [url]: { body: '{}' } }), from: '2026-12-01', to: '2026-12-02' }));
+    assert.equal(open.status, 'needs-reader');
+  });
+
+  it('yurtmenu.net hiç istenmez', async () => {
+    const http = fakeHttp({});
+    const result = await yurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-02' }));
+    assert.equal(result.status, 'disabled');
+    assert.equal(http.requested.length, 0);
+  });
+});
+
+describe('hepsini birlikte çalıştırma', () => {
+  it('bir okuyucu çökerse diğerleri etkilenmez', async () => {
+    const broken = { id: 'bozuk', name: 'Bozuk', homepage: 'https://bozuk.test', collect: async () => { throw new Error('sayfa değişti'); } };
+    const run = await collectAll({ sources: [broken, yurtmenu], http: fakeHttp({}), from: '2026-12-01', to: '2026-12-02', today: '2026-12-01' });
+    assert.equal(run.sources.bozuk.status, 'error');
+    assert.match(run.sources.bozuk.notes[0], /sayfa değişti/);
+    assert.equal(run.sources.yurtmenu.status, 'disabled');
+  });
+});

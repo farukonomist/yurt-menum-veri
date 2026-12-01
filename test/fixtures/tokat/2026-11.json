@@ -1,0 +1,65 @@
+{
+ "year": 2026,
+ "month": 11,
+ "source": "Tokat Gençlik ve Spor İl Müdürlüğü, kullanıcı tarafından sağlanan Kasım 2026 pano fotoğrafları",
+ "sharedBreakfast": [
+  "Siyah / Yeşil zeytin",
+  "Çeyrek ekmek",
+  "500 ml su",
+  "Çay / Bitki çayı"
+ ],
+ "sharedDinner": [
+  "Çeyrek ekmek",
+  "500 ml su"
+ ],
+ "days": [
+  {
+   "day": 1,
+   "breakfast": [
+    "Peynirli omlet",
+    "Biber kızartması",
+    "Sade poğaça",
+    "Labne peyniri"
+   ],
+   "dinner": [
+    "Yayla / Tarhana çorba",
+    "Fırında sebzeli tavuk",
+    "Karışık kızartma",
+    "Domates soslu makarna",
+    "Mercimek köftesi"
+   ]
+  },
+  {
+   "day": 2,
+   "breakfast": [
+    "Haşlanmış yumurta",
+    "Patates kızartması",
+    "Zeytinli / Peynirli açma",
+    "Beyaz peynir"
+   ],
+   "dinner": [
+    "Süzme mercimek / Mantar çorba",
+    "Izgara köfte + köz domates biber",
+    "Tavuk kanat / incik + köz domates biber",
+    "Nohut yemeği",
+    "Pirinç pilavı"
+   ]
+  },
+  {
+   "day": 3,
+   "breakfast": [
+    "Kaşarlı omlet",
+    "Kakaolu kek",
+    "Dere otlu poğaça",
+    "Kaşar peyniri"
+   ],
+   "dinner": [
+    "Şehriye / Toyga çorba",
+    "Tavuk şiş + salata",
+    "Mevsim türlü",
+    "Bulgur pilavı",
+    "Haydari"
+   ]
+  }
+ ]
+}

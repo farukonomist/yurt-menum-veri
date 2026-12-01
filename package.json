@@ -1,0 +1,17 @@
+{
+  "name": "yurt-menum-veri",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Yurt Menüm uygulaması için KYK yurt menülerini farklı kaynaklardan toplayıp karşılaştıran toplayıcı",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "kapsam": "node scripts/kapsam.mjs"
+  },
+  "dependencies": {
+    "cheerio": "^1.2.0"
+  }
+}
