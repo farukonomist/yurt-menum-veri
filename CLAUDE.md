@@ -73,7 +73,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 ## Adımlar
 - [x] V1: Kaynak okuyucuları, test örnekleri, testler, kapsam raporu (1 Aralık 2026)
 - [x] V2: Karşılaştırma motoru, arşiv, planlayıcı, `data/` çıktıları, "kötüyse yayımlama" (1 Aralık 2026). Kasım arşivi V1 taramasından (`--onbellek`) yüklendi. 14 il (Afyonkarahisar, Amasya, Bartın, Bilecik, Bingöl, Edirne, Elazığ, Hatay, Kastamonu, Kırıkkale, Kilis, Tunceli, Yozgat, Zonguldak) sadece kykyurtmenu/kykyemekliste'de var; planlayıcı bunları öne alıyor.
-- [ ] V3: `.github/workflows/topla.yml` yazıldı (1 Aralık 2026); kullanıcı depoyu herkese açık yayınlayıp ilk çalışmayı başlatacak. Ayrıntılar aşağıda "Otomatik çalışma" bölümünde. Not: GitHub sunucularından gelen istekleri bazı Cloudflare siteleri engelleyebilir; `status.json`'da görülür.
+- [x] V3: GitHub Actions ile günde 4 otomatik çalışma (1 Aralık 2026). Depo herkese açık: `github.com/farukonomist/yurt-menum-veri` (GitHub Desktop'tan yayınlandı; commit e-postası GitHub'ın gizli adresi `farukonomist@users.noreply.github.com`, bu depoda yerel `git config` da öyle). İlk çalışma (yayın push'u tetikledi) 2 dk'da yeşil bitti, bot `data/`'yı commit'ledi; bugün 21/81 il. GitHub sunucularından: kykyurtmenu.com 403 veriyor (planlayıcı sınırı 2'ye indi), kykyemekliste.com çalışıyor, diğerleri sorunsuz. `menus.json` raw adresten ~190 KB, sıkıştırılmış ~18 KB iniyor. Ayrıntılar aşağıda "Otomatik çalışma" bölümünde.
 - [ ] V4: Uygulamayı bağla (`menuSource.ts` yeni adres/biçim, doğrulayan kaynak sayısı, boş gün mesajı, Hakkında'da bütün kaynaklar ve kepce atfı).
 - [ ] V5: Mobil uygulama geliştiricilerinden erişim gelirse okuyucu; isteğe bağlı OCR (il müdürlüğü görselleri).
 
