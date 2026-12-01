@@ -17,6 +17,7 @@ export const source = {
   name: 'kykyemek.net',
   homepage: BASE,
   delays: { 'kykyemek.net': 3000 },
+  pageUrl: (citySlug) => `${BASE}/${citySlug}/`,
   collect,
 };
 
@@ -91,11 +92,21 @@ async function collect(ctx) {
   }
 
   // İl sayfaları sadece içinde bulunulan ayı gösterir; istenen aylarda bu ay yoksa gerek yok.
-  if (!ctx.months.includes(monthOf(ctx.today))) return run.finish();
+  const month = monthOf(ctx.today);
+  if (!ctx.months.includes(month)) return run.finish();
 
+  // Bu ayın menüsü elimizde olan illerin sayfası 12 saatte bir yeniden okunur (düzeltmeler için);
+  // menüsü henüz olmayan illere her çalışmada bakılır, yayınlandığı gün alınsın diye.
+  let skipped = 0;
   for (const { citySlug, theirSlug } of cities) {
+    const key = `${source.id}|${citySlug}|${month}`;
+    if (ctx.storedDays(citySlug, month) > 0 && ctx.isFresh(key, 12)) {
+      skipped += 1;
+      continue;
+    }
     const url = `${BASE}/${encodeURIComponent(theirSlug)}/`;
     const res = await http.get(url);
+    if (res.ok) ctx.markChecked(key);
     if (!res.ok) {
       if (res.notFound) continue;
       run.note(failureNote(res));
@@ -106,5 +117,6 @@ async function collect(ctx) {
       if (inRange(record.date, ctx)) run.sink.add({ citySlug, ...record, url });
     }
   }
+  if (skipped > 0) run.note(`${skipped} il sayfası yakın zamanda okunduğu için tekrar istenmedi.`);
   return run.finish();
 }

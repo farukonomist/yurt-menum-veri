@@ -3,7 +3,7 @@
 // (0 = kahvaltı, 1 = akşam) ve sırayla dört yemek (first, second, third, fourth).
 // robots.txt her yere izin veriyor. (Eskiden isteklerimize 403 veriyordu; 1 Aralık 2026'da açıldı.)
 // Cloudflare arkasında: 4 sn arayla ~16 sayfadan sonra 429 ("çok fazla istek") verdi. Bu yüzden 10 sn beklenir
-// ve bir çalışmada en fazla PAGES_PER_RUN sayfa okunur; iller çalışmalar arasında sırayla dolaşılır.
+// ve bir çalışmada en fazla PAGES_PER_RUN sayfa okunur; hangilerinin okunacağına planlayıcı karar verir.
 //
 // Aynı gün için bazen iki satır var: genelde ikincisi daha dolu ("Tekirdağ Köfte" →
 // "Tekirdağ Köfte / Soya Soslu Tavuk / Bamya Yemeği"), bazen de bir yemek farklı. Satırlar yemek yemek
@@ -14,7 +14,7 @@ import { foldTurkish, toCitySlug } from '../lib/cities.mjs';
 import { isIsoDate } from '../lib/dates.mjs';
 import { extractJsonArray, nextFlightText } from '../lib/nextData.mjs';
 import { cleanText } from '../lib/record.mjs';
-import { failureNote, failureStatus, inRange, pickForThisRun, startCollecting } from '../lib/source.mjs';
+import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
 
 const BASE = 'https://kykyemekliste.com';
 const FIRST_PAGE = { theirSlug: 'istanbul', meal: 'breakfast' };
@@ -29,6 +29,7 @@ export const source = {
   name: 'kykyemekliste.com',
   homepage: BASE,
   delays: { 'kykyemekliste.com': 10_000 },
+  pageUrl: (citySlug, meal) => `${BASE}/${citySlug}/${PATHS[meal] ?? PATHS.breakfast}`,
   collect,
 };
 
@@ -92,6 +93,8 @@ export function parseMenuPage(html) {
 
 async function collect(ctx) {
   const run = startCollecting(source.id);
+  // Sayfa sınırı en başta alınır: site ilk sayfada bile engellerse planlayıcı bunu bilip sınırı düşürsün.
+  const budget = ctx.pageBudget(PAGES_PER_RUN);
   const { http } = ctx;
   const pageUrl = (theirSlug, meal) => `${BASE}/${theirSlug}/${PATHS[meal]}`;
 
@@ -117,17 +120,22 @@ async function collect(ctx) {
     return run.finish('error');
   }
   add('istanbul', FIRST_PAGE.theirSlug, FIRST_PAGE.meal, first.body);
+  ctx.markChecked(`${source.id}|istanbul|${FIRST_PAGE.meal}`);
 
   const pages = cities
-    .flatMap(({ citySlug, theirSlug }) => Object.keys(PATHS).map((meal) => ({ citySlug, theirSlug, meal })))
+    .flatMap(({ citySlug, theirSlug }) =>
+      Object.keys(PATHS).map((meal) => ({ citySlug, theirSlug, meal, key: `${source.id}|${citySlug}|${meal}` }))
+    )
     .filter((page) => !(page.theirSlug === FIRST_PAGE.theirSlug && page.meal === FIRST_PAGE.meal));
-  const chosen = pickForThisRun(pages, ctx, PAGES_PER_RUN);
+  // İlk sayfa da sınıra dahildir.
+  const chosen = ctx.pick(pages, Math.max(1, budget - 1));
   if (chosen.length < pages.length) {
     run.note(`Siteyi yormamak için bu çalışmada ${pages.length} sayfanın ${chosen.length} tanesi okundu; kalanlar sonraki çalışmalarda.`);
   }
 
-  for (const { citySlug, theirSlug, meal } of chosen) {
+  for (const { citySlug, theirSlug, meal, key } of chosen) {
     const res = await http.get(pageUrl(theirSlug, meal));
+    if (res.ok || res.notFound) ctx.markChecked(key);
     if (!res.ok) {
       if (res.notFound) continue;
       run.note(failureNote(res));

@@ -4,7 +4,7 @@
 //   /api/menu-week?city={il}&date=... → o günün haftası (pazartesi–pazar), kahvaltı + akşam + kalori
 // Sitenin notu: "Veriler kamuya açık kaynaklardan derlenir."
 import { toCitySlug } from '../lib/cities.mjs';
-import { mondayOf } from '../lib/dates.mjs';
+import { addDays, mondayOf } from '../lib/dates.mjs';
 import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
 
 const BASE = 'https://kykmenu.com.tr';
@@ -68,6 +68,7 @@ async function collect(ctx) {
     return run.finish('error');
   }
 
+  let skipped = 0;
   for (const { citySlug, theirSlug } of cities) {
     const datesRes = await http.get(`${BASE}/api/cities/${encodeURIComponent(theirSlug)}/dates`, json);
     if (!datesRes.ok) {
@@ -77,10 +78,18 @@ async function collect(ctx) {
       continue;
     }
     const wanted = new Set(parseDates(datesRes.body).filter((date) => inRange(date, ctx)));
-    // Her hafta için tek istek: o haftanın pazartesisi sorulur.
+    // Her hafta için tek istek: o haftanın pazartesisi sorulur. Geçmiş haftalar bir kez okunduysa tekrar
+    // sorulmaz; bu ve sonraki haftalar 12 saatte bir yeniden okunur (menü sonradan düzeltilebilir).
     const weeks = [...new Set([...wanted].map(mondayOf))].sort();
     for (const monday of weeks) {
+      const key = `${source.id}|${citySlug}|${monday}`;
+      const past = addDays(monday, 6) < addDays(ctx.today, -1);
+      if (ctx.isFresh(key, past ? 24 * 60 : 12)) {
+        skipped += 1;
+        continue;
+      }
       const res = await http.get(`${BASE}/api/menu-week?city=${encodeURIComponent(theirSlug)}&date=${monday}`, json);
+      if (res.ok) ctx.markChecked(key);
       if (!res.ok) {
         run.note(failureNote(res));
         if (res.blocked || res.disallowed) return run.finish(run.sink.records.length > 0 ? 'ok' : failureStatus(res));
@@ -91,5 +100,6 @@ async function collect(ctx) {
       }
     }
   }
+  if (skipped > 0) run.note(`${skipped} hafta yakın zamanda okunduğu için tekrar istenmedi.`);
   return run.finish();
 }

@@ -2,6 +2,7 @@
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { monthsBetween } from '../lib/dates.mjs';
+import { simpleTools } from '../lib/planner.mjs';
 
 const FIXTURES = path.join(import.meta.dirname, 'fixtures');
 
@@ -38,7 +39,11 @@ export function fakeHttp(routes = {}) {
   };
 }
 
-/** Okuyuculara verilen bağlam. */
-export function ctxFor({ http, from, to, today = to }) {
-  return { http, from, to, today, months: monthsBetween(from, to), log: () => {} };
+/**
+ * Okuyuculara verilen bağlam. `tools` verilirse (ör. gerçek planlayıcının araçları) onlar kullanılır,
+ * yoksa planlayıcısız basit araçlar (sırayla dolaşma).
+ */
+export function ctxFor({ http, from, to, today = to, full = false, runSlot = 0, tools = null }) {
+  const base = { http, from, to, today, full, runSlot, months: monthsBetween(from, to), log: () => {} };
+  return { ...base, ...(tools ?? simpleTools(base)) };
 }

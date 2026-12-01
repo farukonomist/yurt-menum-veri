@@ -1,6 +1,9 @@
 // kyk-yemek-api (GitHub) — uygulamanın şimdiye kadarki tek kaynağı; artık kaynaklardan biri.
 // Kendisi de kykyemek.com ve kykyurtmenu.com'dan derliyor; her öğünde `source` alanı bunu söylüyor.
 // Kurallar: `standart_kyk` ve `syrblo_yedek` gerçek il menüsü değil (genel/yedek veri), alınmaz.
+// Yemek listeleri uygulamadaki kurallarla temizlenir (tekrarlar, "+Piyaz" gibi parçalar, bölünmüş yemekler).
+// Karşılaştırmada bu kaynağın kayıtları asıl sitenin (origin) oyu sayılır; uygulamada da asıl site gösterilir.
+import { cleanItems } from '../lib/cleanItems.mjs';
 import { toCitySlug } from '../lib/cities.mjs';
 import { isIsoDate } from '../lib/dates.mjs';
 import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
@@ -30,7 +33,7 @@ function parseEntry(citySlugRaw, date, entry, out) {
     if (!isRecord(raw)) continue;
     const origin = typeof raw.source === 'string' ? raw.source : '';
     if (!origin || FALLBACK_ORIGINS.has(origin)) continue;
-    const items = Array.isArray(raw.items) ? raw.items.filter((item) => typeof item === 'string') : [];
+    const items = cleanItems(Array.isArray(raw.items) ? raw.items.filter((item) => typeof item === 'string') : []);
     if (items.length === 0) continue;
     out.set(`${citySlug}|${date}|${meal}`, {
       citySlug,

@@ -11,6 +11,7 @@ export const source = {
   name: 'Tokat KYK Menü (GitHub)',
   homepage: 'https://github.com/cantsdlnn/tokat-kyk-menu',
   delays: { 'raw.githubusercontent.com': 1000 },
+  pageUrl: () => PAGE_URL,
   collect,
 };
 
@@ -55,7 +56,7 @@ async function collect(ctx) {
     }
     reached = true;
     for (const record of parseTokatMonth(res.body, month)) {
-      if (inRange(record.date, ctx)) run.sink.add({ ...record, url: PAGE_URL, origin: 'tokat-gsim' });
+      if (inRange(record.date, ctx)) run.sink.add({ ...record, url: PAGE_URL });
     }
   }
   return run.finish(reached ? undefined : 'error');

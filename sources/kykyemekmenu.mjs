@@ -18,6 +18,7 @@ export const source = {
   name: 'kykyemekmenu.com',
   homepage: BASE,
   delays: { 'kykyemekmenu.com': 3000 },
+  pageUrl: (citySlug, meal) => `${BASE}/menu/${citySlug}/${PATHS[meal] ?? PATHS.dinner}/`,
   collect,
 };
 

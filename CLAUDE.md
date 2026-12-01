@@ -30,7 +30,15 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | `kykyemek` | kykyemek.com | yoklama | 401 (giriş istiyor). Verisi kepce ve kyk-yemek-api'den geliyor. |
 | `yurtmenu` | yurtmenu.net | kullanılmıyor | Menüler `/api/`'den, robots yasak. |
 
-Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; 1 Aralık ön bakışında ortak günlerde %95–100 uyuşuyorlar. Karşılaştırmada aynı kökten gelenler bağımsız oy sayılmamalı (`origin` alanı).
+Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde ortak günlerde %95–100 uyuşuyorlar. Bilinen hata: kykmenu.com.tr Sakarya ve Sivas'ta akşam yemeği yerine kahvaltı yazıyor (Kasım); çoğunluk bunu eliyor.
+
+## Karar kuralları (V2)
+- **Benzerlik** (`lib/normalize.mjs`): her öğün kelime köklerine çevrilir (Türkçe harf sadeleştirme, "çorba/yemek/su/ekmek/çay" gibi genel kelimeler sayılmaz, ek kırpma, ilk 6 harf). İki öğünün benzerliği = küçük kümenin büyükte bulunan oranı. **Eşik 0,7**: Kasım ölçümünde aynı gün farklı kaynaklar kahvaltıda %99, akşamda %95 eşiğin üstünde; bir gün kaymış menüler %0.
+- **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemekNet → kykyemekliste → tokat → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
+- **Güven puanı**: en az iki bağımsız oyun olduğu öğünlerde kazanan grupta olma oranı, 10 öğünlük ağırlıkla başlangıç puanına çekilir. Her çalışmada arşivden yeniden hesaplanır (iki tur: önce başlangıç puanlarıyla, sonra hesaplananla).
+- **Arşiv** (`lib/merge.mjs`, `data/months/YYYY-MM.json`): kaynak başına gözlem `{ items, kcal?, origin?, seen, changed? }`. Hiçbir şey silinmez; kaynak listeyi değiştirirse güncellenir ve `changed` yazılır. Sadece sıra farkı (liste sırası ya da "A / B" ↔ "B / A") değişiklik sayılmaz, arşivdeki sıra korunur: kepce API'si alternatifleri her istekte farklı sırada verebiliyor (1 Aralık'ta 22 kayıt bu yüzden "değişti" görünmüştü; o işaretler arşivde kaldı). Çalışmadan çalışmaya değişen alan yok: veri değişmedikçe dosya aynı kalır.
+- **Planlayıcı** (`lib/planner.mjs`, `data/state.json`): sayfa sınırı olan sitelerde sıra: yakın 3 günde menüsü olmayan il (+4) → başka kaynağı olmayan il (+2) → hiç bakılmamış sayfa (+1) → en eski bakılan. kykmenu: geçmiş haftalar bir kez, bu/gelecek haftalar 12 saatte bir. kykyemek.net: menüsü olan il 12 saatte bir, olmayan her çalışmada. 429 ya da 403 alan kaynağın sayfa sınırı yarıya iner (en az 2; `limits.lastBlocked`), sorunsuz çalışmalarda 1'er artar. kykyemekliste 1 Aralık öğleden sonra 7 sayfadan sonra 403 verdi.
+- **"Kötüyse yayımlama"** (`lib/output.mjs`): yeni `menus.json` kontrolden geçmezse ya da yayındakiyle ortak günlerde öğün sayısı yarıdan aza düşerse (yayındakinde en az 20 öğün varsa) yazılmaz, çıkış kodu 1 olur (GitHub e-posta atar).
 
 ## Kod düzeni
 - `lib/http.mjs`: saygılı istek (robots, bekleme, yeniden deneme, engel). `lib/robots.mjs`: RFC 9309 yorumlayıcı.
@@ -41,12 +49,21 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; 1 Aralık ön bakı
 - `lib/nextData.mjs`: Next.js sayfalarına gömülü veriyi metin olarak okur (kod çalıştırmaz).
 - `lib/collect.mjs`: bütün okuyucuları paralel çalıştırır; biri çökerse diğerleri devam eder.
 - `sources/*.mjs`: her kaynak bir dosya; `sources/index.mjs` listesi. Saf `parse...` fonksiyonları test edilir.
+- `lib/normalize.mjs`, `lib/compare.mjs`, `lib/merge.mjs`, `lib/planner.mjs`, `lib/output.mjs`: karar kuralları yukarıda. `lib/cleanItems.mjs`: uygulamadaki `cleanItems`'in aynısı (kyk-yemek-api listeleri için). `lib/json.mjs`: sıralı, okunaklı JSON.
+- `index.mjs`: ana komut (`npm run topla`): arşivi ve durumu yükle → oku (planlayıcıyla) → arşive ekle → karar ver → `data/` dosyalarını yaz → 81 il tablosunu ekrana bas.
 - `scripts/kapsam.mjs`: kaynak başına kapsam raporu; ham sonuç `cache/` (git'e girmez).
+
+## Çıktılar (`data/`)
+- `menus.json` (uygulama bunu indirir, tek satır): `{ version: 1, generatedAt, from, to, cities: [81 × {slug, name}], sources: { id: { name, url, attribution? } }, menus: { tarih: { il: { breakfast?, dinner? } } } }`. Öğün: `{ items, calories, source, url, confirmedBy: [kaynak kimlikleri] }`. Aralık: bugün−3 → bugün+10. Başka siteden aktarılan veri asıl siteyle gösterilir (kyk-yemek-api → `kykyemek`/`kykyurtmenu`). Alternatifler tek satırda `" / "` ile (uygulama V4'te bunu göstermeyi öğrenmeli; `splitDishName` şu an ilk `+`'dan bölüyor).
+- `months/YYYY-MM.json`: arşiv. `status.json`: kaynak durumları, güven puanları, uyuşmazlıklar, site başına istekler. `kapsam.md`: 81 illik tablo. `state.json`: planlayıcının durumu.
 
 ## Komutlar
 | Ne için | Komut |
 |---|---|
 | Testler | `npm test` |
+| Topla, karşılaştır, `data/`'yı yaz | `npm run topla` |
+| Dosya yazmadan dene | `npm run topla -- --kuru` |
+| Kaydedilmiş taramayı arşive ekle (internetsiz) | `npm run topla -- --onbellek cache/kapsam-….json` |
 | Kapsam raporu (bugün−3 → bugün+10) | `npm run kapsam` |
 | Belirli aralık / kaynak | `npm run kapsam -- --from 2026-11-01 --to 2026-12-31 --only kepce,tokat` |
 | Sayfa sınırı olmadan (siteleri yorar) | `npm run kapsam -- --tam` |
@@ -55,7 +72,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 
 ## Adımlar
 - [x] V1: Kaynak okuyucuları, test örnekleri, testler, kapsam raporu (1 Aralık 2026)
-- [ ] V2: Karşılaştırma motoru (sadeleştirme, benzerlik, çoğunluk, güven puanı; aynı kökten gelenler tek oy), ay dosyaları (`data/months/YYYY-MM.json`, hiç silinmez), `data/menus.json` (81 il, bugün−3 → bugün+10), `data/status.json`, "kötüyse yayımlama" kuralı, **neyi indireceğini bilen planlayıcı** (tam toplanmış günleri tekrar sormaz; isteklerin çoğu böylece kalkar). Sayfa sınırı olan sitelerde (kykyurtmenu, kykyemekliste) önce başka kaynakta menüsü olmayan iller okunmalı: 14 il (Afyonkarahisar, Amasya, Bartın, Bilecik, Bingöl, Edirne, Elazığ, Hatay, Kastamonu, Kırıkkale, Kilis, Tunceli, Yozgat, Zonguldak) sadece bu iki sitede var. 429 alınırsa sonraki çalışmalarda sınır kendiliğinden düşürülmeli.
+- [x] V2: Karşılaştırma motoru, arşiv, planlayıcı, `data/` çıktıları, "kötüyse yayımlama" (1 Aralık 2026). Kasım arşivi V1 taramasından (`--onbellek`) yüklendi. 14 il (Afyonkarahisar, Amasya, Bartın, Bilecik, Bingöl, Edirne, Elazığ, Hatay, Kastamonu, Kırıkkale, Kilis, Tunceli, Yozgat, Zonguldak) sadece kykyurtmenu/kykyemekliste'de var; planlayıcı bunları öne alıyor.
 - [ ] V3: `.github/workflows/topla.yml` (günde 4 kez + elle çalıştırma). Kullanıcı depoyu herkese açık yayınlar. Not: GitHub sunucularından gelen istekleri bazı Cloudflare siteleri engelleyebilir; `status.json`'da görülür.
 - [ ] V4: Uygulamayı bağla (`menuSource.ts` yeni adres/biçim, doğrulayan kaynak sayısı, boş gün mesajı, Hakkında'da bütün kaynaklar ve kepce atfı).
 - [ ] V5: Mobil uygulama geliştiricilerinden erişim gelirse okuyucu; isteğe bağlı OCR (il müdürlüğü görselleri).

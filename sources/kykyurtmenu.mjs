@@ -9,7 +9,7 @@ import * as cheerio from 'cheerio';
 import { toCitySlug } from '../lib/cities.mjs';
 import { monthSlug } from '../lib/dates.mjs';
 import { cleanText } from '../lib/record.mjs';
-import { failureNote, failureStatus, inRange, pickForThisRun, startCollecting } from '../lib/source.mjs';
+import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
 
 const BASE = 'https://www.kykyurtmenu.com';
 const PAGES_PER_RUN = 8;
@@ -20,6 +20,7 @@ export const source = {
   name: 'kykyurtmenu.com',
   homepage: BASE,
   delays: { 'www.kykyurtmenu.com': 10_000, 'kykyurtmenu.com': 10_000 },
+  pageUrl: (citySlug) => `${BASE}/${citySlug}`,
   collect,
 };
 
@@ -70,6 +71,8 @@ export function parseArchive(html) {
 
 async function collect(ctx) {
   const run = startCollecting(source.id);
+  // Sayfa sınırı en başta alınır: site ilk sayfada bile engellerse planlayıcı bunu bilip sınırı düşürsün.
+  const budget = ctx.pageBudget(PAGES_PER_RUN);
   const { http } = ctx;
 
   const list = await http.get(`${BASE}/sehirler`);
@@ -83,17 +86,22 @@ async function collect(ctx) {
     return run.finish('error');
   }
 
-  // Okunacak sayfalar: her il için istenen her ayın arşivi. Bir çalışmada en fazla PAGES_PER_RUN tanesi.
-  const pages = ctx.months.flatMap((month) => cities.map((city) => ({ ...city, month })));
-  const chosen = pickForThisRun(pages, ctx, PAGES_PER_RUN);
+  // Okunacak sayfalar: her il için istenen her ayın arşivi. Hangilerinin okunacağına planlayıcı karar verir
+  // (önce menüsü olmayan iller). İl listesi sayfası da sınıra dahildir.
+  const pages = ctx.months.flatMap((month) =>
+    cities.map((city) => ({ ...city, month, key: `${source.id}|${city.citySlug}|${month}` }))
+  );
+  const chosen = ctx.pick(pages, Math.max(1, budget - 1));
   if (chosen.length < pages.length) {
     run.note(`Siteyi yormamak için bu çalışmada ${pages.length} sayfanın ${chosen.length} tanesi okundu; kalanlar sonraki çalışmalarda.`);
   }
 
-  for (const { citySlug, theirSlug, month } of chosen) {
+  for (const page of chosen) {
+    const { citySlug, theirSlug, month } = page;
     const [year, monthNo] = month.split('-').map(Number);
     const url = `${BASE}/${theirSlug}/arsiv/${monthSlug(monthNo)}-${year}`;
     const res = await http.get(url);
+    if (res.ok || res.notFound) ctx.markChecked(page.key);
     if (!res.ok) {
       if (res.notFound) continue;
       run.note(failureNote(res));

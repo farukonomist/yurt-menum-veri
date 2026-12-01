@@ -42,6 +42,18 @@ describe('kepce.org', () => {
     assert.deepEqual(items, ['Ezogelin Çorba / Brokoli Çorbası', 'İnegöl Köfte / Bezelye Yemeği', '500 ml Su']);
   });
 
+  it('API alternatifleri farklı sırada verse de aynı satırı üretir (asıl yemek önce, sonra alfabe sırası)', () => {
+    const a = [
+      { order_index: 1, is_alternative: false, name: 'İnegöl Köfte + Piyaz' },
+      { order_index: 1, is_alternative: true, name: 'Tavuk Baget + Elma Dilim Patates' },
+      { order_index: 1, is_alternative: true, name: 'Bezelye Yemeği' },
+    ];
+    const expected = ['İnegöl Köfte + Piyaz / Bezelye Yemeği / Tavuk Baget + Elma Dilim Patates'];
+    assert.deepEqual(kepceItems(a), expected);
+    assert.deepEqual(kepceItems([a[2], a[0], a[1]]), expected);
+    assert.deepEqual(kepceItems([a[1], a[2], a[0]]), expected);
+  });
+
   it('gerçek örnekten İstanbul 30 Kasım akşam yemeğini okur', () => {
     const records = parseKepceRange(fixtureJson('kepce/range-istanbul-2026-11-29.json'));
     assert.equal(records.length, 4);
@@ -124,23 +136,23 @@ describe('kykyurtmenu.com', () => {
       [`${base}/sehirler`]: { body: fixture('kykyurtmenu/sehirler.html') },
       [`${base}/ankara/arsiv/kasim-2026`]: { body: fixture('kykyurtmenu/ankara-arsiv-kasim-2026.html') },
     });
-    const result = await kykyurtmenu.collect({ ...ctxFor({ http, from: '2026-11-28', to: '2026-11-30' }), full: true });
+    const result = await kykyurtmenu.collect(ctxFor({ http, from: '2026-11-28', to: '2026-11-30', full: true }));
     assert.equal(result.status, 'ok');
     assert.equal(result.records.length, 6);
     assert.ok(result.records.every((r) => r.citySlug === 'ankara' && r.url === `${base}/ankara`));
   });
 
-  it('bir çalışmada en fazla 8 arşiv sayfası okur, sonraki çalışma başka illeri okur', async () => {
+  it('bir çalışmada en fazla 8 sayfa okur (il listesi + 7 arşiv), sonraki çalışma başka illeri okur', async () => {
     const pagesOf = async (runSlot) => {
       const http = fakeHttp({ 'https://www.kykyurtmenu.com/sehirler': { body: fixture('kykyurtmenu/sehirler.html') } });
-      const result = await kykyurtmenu.collect({ ...ctxFor({ http, from: '2026-12-01', to: '2026-12-10' }), runSlot });
+      const result = await kykyurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-10', runSlot }));
       assert.match(result.notes.join(' '), /yormamak/);
       return http.requested.filter((url) => url.includes('/arsiv/'));
     };
     const first = await pagesOf(0);
     const second = await pagesOf(1);
-    assert.equal(first.length, 8);
-    assert.equal(second.length, 8);
+    assert.equal(first.length, 7);
+    assert.equal(second.length, 7);
     assert.ok(!first.some((url) => second.includes(url)));
   });
 
@@ -280,7 +292,7 @@ describe('Tokat (GitHub)', () => {
     const result = await tokat.collect(ctxFor({ http, from: '2026-11-01', to: '2026-12-31' }));
     assert.equal(result.status, 'ok');
     assert.equal(result.records.length, 6);
-    assert.ok(result.records.every((r) => r.origin === 'tokat-gsim'));
+    assert.ok(result.records.every((r) => r.origin === null));
   });
 });
 
@@ -342,16 +354,16 @@ describe('kykyemekliste.com', () => {
       [`${base}/istanbul/kahvalti`]: { body: fixture('kykyemekliste/istanbul-kahvalti.html') },
       [`${base}/istanbul/aksam`]: { body: fixture('kykyemekliste/istanbul-aksam.html') },
     });
-    const result = await kykyemekliste.collect({ ...ctxFor({ http, from: '2026-11-01', to: '2026-11-30' }), full: true });
+    const result = await kykyemekliste.collect(ctxFor({ http, from: '2026-11-01', to: '2026-11-30', full: true }));
     assert.equal(result.status, 'ok');
     assert.equal(recordsOf(result, 'istanbul').length, 6);
     assert.equal(http.requested.length, 1 + 61 * 2 - 1); // ilk sayfa + 61 il × 2 öğün (ilk sayfa tekrar istenmez)
   });
 
-  it('sınırlı çalışmada en fazla 8 sayfa okur ve not düşer', async () => {
+  it('sınırlı çalışmada en fazla 8 sayfa okur (ilk sayfa dahil) ve not düşer', async () => {
     const http = fakeHttp({ 'https://kykyemekliste.com/istanbul/kahvalti': { body: fixture('kykyemekliste/istanbul-kahvalti.html') } });
-    const result = await kykyemekliste.collect({ ...ctxFor({ http, from: '2026-11-01', to: '2026-11-30' }), runSlot: 7 });
-    assert.equal(http.requested.length, 1 + 8);
+    const result = await kykyemekliste.collect(ctxFor({ http, from: '2026-11-01', to: '2026-11-30', runSlot: 7 }));
+    assert.equal(http.requested.length, 8);
     assert.match(result.notes.join(' '), /yormamak/);
   });
 });

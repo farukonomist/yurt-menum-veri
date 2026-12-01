@@ -27,7 +27,9 @@ function asList(json) {
 
 /**
  * Kepçe'nin yemek listesi: aynı sıra numarasındaki (order_index) yemekler birbirinin alternatifidir.
- * Her sıra tek satır olur: "Ezogelin Çorba / Brokoli Çorba". Asıl yemek önce gelir.
+ * Her sıra tek satır olur: "Ezogelin Çorba / Brokoli Çorba". Asıl yemek önce, alternatifler Türkçe alfabe
+ * sırasıyla gelir: API aynı günün alternatiflerini her istekte farklı sırada verebiliyor (1 Aralık 2026'da
+ * görüldü), sabit sıra olmazsa arşiv her çalışmada "değişti" sanar.
  * Kaynağın kendi yazımı (raw_name) varsa o kullanılır ("500 ml Su", "Çeyrek Ekmek").
  */
 export function kepceItems(items) {
@@ -43,7 +45,7 @@ export function kepceItems(items) {
     .sort(([a], [b]) => a - b)
     .map(([, dishes]) =>
       dishes
-        .sort((a, b) => Number(a.alternative) - Number(b.alternative) || a.position - b.position)
+        .sort((a, b) => Number(a.alternative) - Number(b.alternative) || a.name.localeCompare(b.name, 'tr'))
         .map((dish) => dish.name)
         .join(' / ')
     );

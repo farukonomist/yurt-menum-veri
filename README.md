@@ -34,13 +34,17 @@ Node.js 22 veya üzeri gerekir.
 ```
 npm install
 npm test
+npm run topla
+npm run topla -- --kuru     (dosya yazmadan dene)
 npm run kapsam
 npm run kapsam -- --from 2026-11-01 --to 2026-12-31
 npm run kapsam -- --only kepce,tokat
 npm run kapsam -- --tam     (sayfa sınırı olmadan)
 ```
 
-`npm run kapsam` kaynakları okur ve kaynak başına kapsam tablosu yazar: hangi kaynak kaç il ve kaç gün veriyor, hangi illerde hiçbir kaynakta menü yok. Ham sonuçlar `cache/` klasörüne kaydedilir (git'e girmez).
+`npm run topla` kaynakları okur, hiç silinmeyen ay arşivine ekler (`data/months/`), aynı gün için kaynakları karşılaştırıp çoğunluğun verdiği menüyü seçer ve uygulamanın indirdiği `data/menus.json` dosyasını yazar. `data/kapsam.md` 81 ilin durumunu, `data/status.json` kaynakların durumunu gösterir.
+
+`npm run kapsam` sadece kaynakları okur ve kaynak başına kapsam tablosu yazar: hangi kaynak kaç il ve kaç gün veriyor, hangi illerde hiçbir kaynakta menü yok. Ham sonuçlar `cache/` klasörüne kaydedilir (git'e girmez).
 
 ## Klasörler
 
