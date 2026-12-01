@@ -48,7 +48,7 @@ npm run kapsam -- --tam     (sayfa sınırı olmadan)
 
 ## Otomatik çalışma
 
-GitHub Actions günde 4 kez (Türkiye saatiyle 06:00, 12:00, 18:00, 24:00) `npm run topla` çalıştırır ve `data/` klasörü değiştiyse kaydeder (`.github/workflows/topla.yml`). Elle başlatmak için: **Actions → Menüleri topla → Run workflow**. Toplama hata verirse çalışma kırmızı biter ve depo sahibine e-posta gelir; ayrıntı `data/status.json`'dadır.
+GitHub Actions günde 4 kez (Türkiye saatiyle 06:17, 12:17, 18:17, 00:17) `npm run topla` çalıştırır ve `data/` klasörü değiştiyse kaydeder (`.github/workflows/topla.yml`). Elle başlatmak için: **Actions → Menüleri topla → Run workflow**. Toplama hata verirse çalışma kırmızı biter ve depo sahibine e-posta gelir; ayrıntı `data/status.json`'dadır.
 
 ## Klasörler
 

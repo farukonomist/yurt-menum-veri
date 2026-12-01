@@ -6,8 +6,9 @@ name: Menüleri topla
 
 on:
   schedule:
-    # Türkiye saatiyle 06:00, 12:00, 18:00 ve 24:00 (GitHub saatleri UTC'dir; çalışma birkaç dakika gecikebilir).
-    - cron: '0 3,9,15,21 * * *'
+    # Türkiye saatiyle 06:17, 12:17, 18:17 ve 00:17 (GitHub saatleri UTC'dir). Saat başı bilerek kullanılmıyor:
+    # GitHub saat başlarındaki yoğunlukta zamanlanmış çalışmaları geciktirip atlayabiliyor (2 Aralık 00:00 çalışması gelmedi).
+    - cron: '17 3,9,15,21 * * *'
   workflow_dispatch: {}
   # Kod değişince (ilk yayın dahil) bir kez çalışır. Botun data/ kayıtları bunu tetiklemez.
   push:
