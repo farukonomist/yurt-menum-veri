@@ -1,5 +1,8 @@
 // Okuyucu testleri: sitelerden alınmış gerçek örnek sayfalarla (test/fixtures) ve sahte internetle.
 import assert from 'node:assert/strict';
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import path from 'node:path';
 import { describe, it } from 'node:test';
 import { collectAll } from '../lib/collect.mjs';
 import { kepceItems, parseKepceCities, parseKepceDays, parseKepceRange, source as kepce } from '../sources/kepce.mjs';
@@ -12,6 +15,7 @@ import { parseMealPage, source as kykyemekmenu } from '../sources/kykyemekmenu.m
 import { parseCityPage, parseTodayPage, source as kykyemekNet } from '../sources/kykyemekNet.mjs';
 import { parseArchive, parseCityList, source as kykyurtmenu } from '../sources/kykyurtmenu.mjs';
 import { SOURCES } from '../sources/index.mjs';
+import { forbiddenText, parseSubmission, source as ogrenci } from '../sources/ogrenci.mjs';
 import { parseTokatMonth, source as tokat } from '../sources/tokat.mjs';
 import { source as yurtmenu } from '../sources/yurtmenu.mjs';
 import { ctxFor, fakeHttp, fixture, fixtureJson } from './helpers.mjs';
@@ -25,7 +29,9 @@ describe('kaynak listesi', () => {
     for (const s of SOURCES) {
       assert.equal(typeof s.name, 'string');
       assert.equal(typeof s.collect, 'function');
-      assert.match(s.homepage, /^https:\/\//);
+      // Öğrenci gönderimlerinin sitesi yok (uygulama adını bağlantısız gösterir); diğer her kaynağın https adresi var.
+      if (s.id === 'ogrenci') assert.equal(s.homepage, null);
+      else assert.match(s.homepage, /^https:\/\//);
     }
   });
 });
@@ -293,6 +299,88 @@ describe('Tokat (GitHub)', () => {
     assert.equal(result.status, 'ok');
     assert.equal(result.records.length, 6);
     assert.ok(result.records.every((r) => r.origin === null));
+  });
+});
+
+describe('Öğrenci gönderimi (gonderimler/)', () => {
+  const DIR = path.join(import.meta.dirname, 'fixtures', 'ogrenci');
+  const sample = () => fixtureJson('ogrenci/2026-11/ankara.json');
+  const ctx = (from, to, submissionsDir = DIR) => ({ ...ctxFor({ http: fakeHttp(), from, to }), submissionsDir });
+
+  it('günleri okur, her gün aynı olanları her öğüne ekler, kaloriyi alır', () => {
+    const parsed = parseSubmission(sample(), '2026-11/ankara.json');
+    assert.deepEqual(parsed.errors, []);
+    assert.equal(parsed.ok, true);
+    assert.equal(parsed.dorm, 'Örnek Öğrenci Yurdu');
+    assert.equal(parsed.records.length, 5);
+    const first = parsed.records[0];
+    assert.deepEqual([first.date, first.meal, first.calories], ['2026-11-28', 'breakfast', 650]);
+    assert.deepEqual(first.items, ['Haşlanmış Yumurta', 'Beyaz Peynir', 'Siyah / Yeşil Zeytin', 'Domates Salatalık', 'Çay']);
+    const last = parsed.records.at(-1);
+    assert.deepEqual([last.date, last.meal, last.calories, last.items.at(-1)], ['2026-11-30', 'dinner', 1200, 'Çeyrek Ekmek']);
+    assert.ok(!parsed.records.some((r) => r.date === '2026-11-30' && r.meal === 'breakfast'), 'kahvaltısı yazılmayan gün');
+  });
+
+  it('sorunları tek tek Türkçe söyler; sorunlu dosyanın hiçbir kaydı kullanılmaz', () => {
+    const bad = sample();
+    bad.days.push({ day: 31, dinner: ['Pilav'] }); // Kasım 30 gün
+    bad.days.push({ day: 29, dinner: ['Pilav'] }); // iki kez
+    bad.days.push({ day: 1, dinnner: ['Pilav'] }); // yazım hatası: tanınmayan alan, gün boş kalır
+    bad.days.push({ day: 2, dinner: ['Bilgi için 0532 123 45 67'] });
+    bad.days.push({ day: 3, breakfast: ['Menü: www.ornek.com'] });
+    const parsed = parseSubmission(bad, '2026-11/ankara.json');
+    assert.equal(parsed.ok, false);
+    assert.deepEqual(parsed.records, []);
+    for (const text of ['1 ile 30 arasında', 'iki kez', 'tanınmayan alan "dinnner"', 'boş', 'telefon numarası', 'bağlantı']) {
+      assert.ok(parsed.errors.some((e) => e.includes(text)), `"${text}" bekleniyordu: ${parsed.errors.join(' | ')}`);
+    }
+  });
+
+  it('dosya adı ile il, klasör ile ay tutmalı', () => {
+    assert.match(parseSubmission(sample(), '2026-11/van.json').errors.join(), /dosya adı ile il uyuşmuyor/);
+    assert.match(parseSubmission(sample(), '2026-12/ankara.json').errors.join(), /klasör ile ay uyuşmuyor/);
+    assert.match(parseSubmission({ ...sample(), city: 'atlantis' }, '2026-11/atlantis.json').errors.join(), /tanınmayan il/);
+    assert.match(parseSubmission({ ...sample(), month: '2026-13' }, '2026-13/ankara.json').errors.join(), /YYYY-AA/);
+    assert.match(parseSubmission([], '2026-11/ankara.json').errors.join(), /JSON nesnesi/);
+  });
+
+  it('gramaj, kalori ve tarih gibi kısa sayıları telefon saymaz', () => {
+    for (const text of ['500 ml Su', '250 gr Yoğurt', '1/4 Ekmek', '01.12.2026 Özel Menü', 'Fırın Makarna (2 adet)']) {
+      assert.equal(forbiddenText(text), null, text);
+    }
+    assert.equal(forbiddenText('Bize yaz: ornek@eposta.com'), 'bağlantı ya da e-posta');
+    assert.equal(forbiddenText('+90 532 123 45 67'), 'telefon numarası');
+    assert.equal(forbiddenText('kykyemek.net'), 'bağlantı');
+  });
+
+  it('klasördeki dosyaları okur; aralık dışını almaz; adresi ve aktarıldığı başka site yoktur', async () => {
+    const result = await ogrenci.collect(ctx('2026-11-29', '2026-12-12'));
+    assert.equal(result.status, 'ok');
+    assert.equal(result.complete, true);
+    assert.deepEqual(result.records.map((r) => `${r.date} ${r.meal}`), ['2026-11-29 breakfast', '2026-11-29 dinner', '2026-11-30 dinner']);
+    assert.ok(result.records.every((r) => r.source === 'ogrenci' && r.url === null && r.origin === null));
+  });
+
+  it('bozuk dosya diğerlerini durdurmaz ama sonuç "tam" sayılmaz (arşivdeki eski menü korunur)', async () => {
+    const dir = await mkdtemp(path.join(tmpdir(), 'ogrenci-'));
+    try {
+      await mkdir(path.join(dir, '2026-11'));
+      // Windows'taki bazı düzenleyiciler dosya başına görünmez bir işaret (BOM) koyar; yine de okunmalı.
+      await writeFile(path.join(dir, '2026-11', 'ankara.json'), `﻿${JSON.stringify(sample())}`);
+      await writeFile(path.join(dir, '2026-11', 'van.json'), '{ "city": "van", ');
+      const result = await ogrenci.collect(ctx('2026-11-01', '2026-11-30', dir));
+      assert.equal(result.status, 'ok');
+      assert.equal(result.records.length, 5);
+      assert.equal(result.complete, false);
+      assert.ok(result.notes.some((n) => n.startsWith('2026-11/van.json kullanılmadı')), result.notes.join(' | '));
+    } finally {
+      await rm(dir, { recursive: true });
+    }
+  });
+
+  it('o ay için gönderim yoksa sorun saymaz', async () => {
+    const result = await ogrenci.collect(ctx('2027-01-01', '2027-01-10'));
+    assert.deepEqual([result.status, result.complete, result.records.length], ['empty', true, 0]);
   });
 });
 

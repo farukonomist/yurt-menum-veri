@@ -17,7 +17,7 @@ import { collectAll } from './lib/collect.mjs';
 import { addDays, addMonths, isIsoDate, monthOf, monthsBetween, todayInTurkey } from './lib/dates.mjs';
 import { createHttp } from './lib/http.mjs';
 import { stringifyStable } from './lib/json.mjs';
-import { loadMonths, mergeRecords, saveMonths } from './lib/merge.mjs';
+import { loadMonths, mergeRecords, retractMissing, saveMonths } from './lib/merge.mjs';
 import { buildMenus, buildStatus, coverageRows, decideAll, renderCoverageMarkdown, shouldPublish } from './lib/output.mjs';
 import { createPlanner, loadState, saveState, summarizeStore } from './lib/planner.mjs';
 import { makeRecord } from './lib/record.mjs';
@@ -84,7 +84,18 @@ const records = Object.values(run.sources).flatMap((result) => result.records);
 // 3) Arşive ekle (hiçbir şey silinmez).
 await loadMonths(FILES.months, [...new Set(records.map((record) => monthOf(record.date)))], store);
 const merged = mergeRecords(store, records, today);
-log(`Arşiv: ${merged.added} yeni, ${merged.changed} değişen, ${merged.unchanged} aynı kayıt.`);
+// "Tam" kaynaklar (öğrenci gönderimleri): bütün dosyaları sorunsuz okunduysa, okunan günlerde artık olmayan
+// öğünler arşivden de kalkar (yanlış eklenen menü, dosyası silinince yayından da kalksın).
+merged.removed = 0;
+if (!args.onbellek) {
+  for (const [id, result] of Object.entries(run.sources)) {
+    if (result.complete !== true) continue;
+    const retracted = retractMissing(store, { source: id, from: collectFrom, to: collectTo, records: result.records });
+    merged.removed += retracted.removed;
+    for (const month of retracted.touched) merged.touched.add(month);
+  }
+}
+log(`Arşiv: ${merged.added} yeni, ${merged.changed} değişen, ${merged.unchanged} aynı kayıt${merged.removed ? `, ${merged.removed} geri çekilen` : ''}.`);
 
 // 4) Karşılaştır ve çıktıları hazırla.
 const { trust, decisions } = decideAll(store);
@@ -99,7 +110,7 @@ const status = buildStatus({
   decisions,
   rows,
   publishResult,
-  merged: { added: merged.added, changed: merged.changed, unchanged: merged.unchanged },
+  merged: { added: merged.added, changed: merged.changed, unchanged: merged.unchanged, removed: merged.removed },
   today,
 });
 const coverage = renderCoverageMarkdown({ rows, menus, today, totalDays: DAYS_BEFORE + DAYS_AFTER + 1, status });

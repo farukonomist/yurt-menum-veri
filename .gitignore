@@ -1,5 +1,7 @@
 node_modules/
 cache/
+# Öğrencilerin e-postayla gönderdiği menü fotoğrafları: sadece bilgisayarda kalır, depoya asla girmez.
+gelen/
 *.tmp
 *.log
 .DS_Store

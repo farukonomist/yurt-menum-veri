@@ -10,3 +10,4 @@ Okuyucu testleri için kaynaklardan 1 Aralık 2026'da alınmış küçük örnek
 - `kykyemekmenu/`: [kykyemekmenu.com](https://kykyemekmenu.com)
 - `kykYemekApi/`: [BeratOrkun/kyk-yemek-api](https://github.com/BeratOrkun/kyk-yemek-api)
 - `tokat/`: [cantsdlnn/tokat-kyk-menu](https://github.com/cantsdlnn/tokat-kyk-menu) (MIT lisansı). Menü bilgileri Tokat Gençlik ve Spor İl Müdürlüğünün yayımladığı görsellerden aktarılmıştır.
+- `ogrenci/`: uydurma bir öğrenci gönderimi örneği (gerçek bir yurdun menüsü değil); sadece dosya biçimini denemek için.

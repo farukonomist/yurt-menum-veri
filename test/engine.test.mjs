@@ -7,7 +7,7 @@ import { describe, it } from 'node:test';
 import { cleanItems } from '../lib/cleanItems.mjs';
 import { computeTrust, decide, trustScores } from '../lib/compare.mjs';
 import { stringifyStable } from '../lib/json.mjs';
-import { eachSlot, loadMonths, mergeRecords, observationsAt, saveMonths } from '../lib/merge.mjs';
+import { eachSlot, loadMonths, mergeRecords, observationsAt, retractMissing, saveMonths } from '../lib/merge.mjs';
 import { dishTokens, displayItem, looksLikeNoMenu, SAME_MENU, similarity } from '../lib/normalize.mjs';
 import { buildMenus, coverageRows, decideAll, renderCoverageMarkdown, shouldPublish, validateMenus } from '../lib/output.mjs';
 import { createPlanner, summarizeStore } from '../lib/planner.mjs';
@@ -202,6 +202,33 @@ describe('ay dosyaları (arşiv)', () => {
     const store = await loadMonths(await tempDir(), ['2026-12']);
     assert.throws(() => mergeRecords(store, [rec('kepce', 'ankara', '2027-01-01', 'dinner', KEPCE)], '2026-12-31'), /yüklenmeden/);
   });
+
+  it('"tam" kaynak (öğrenci gönderimi) bu çalışmada vermediği öğünü kaldırır; başka kaynağa ve aralık dışına dokunmaz', async () => {
+    const store = await loadMonths(await tempDir(), ['2026-12']);
+    mergeRecords(
+      store,
+      [
+        rec('ogrenci', 'van', '2026-12-01', 'breakfast', ['Menemen', 'Simit']),
+        rec('ogrenci', 'van', '2026-12-01', 'dinner', ['Ezogelin Çorba', 'Pilav']),
+        rec('ogrenci', 'van', '2026-12-20', 'dinner', ['Mercimek Çorba', 'Makarna']), // aralık dışı
+        rec('ogrenci', 'ankara', '2026-12-02', 'dinner', KEPCE),
+        rec('kepce', 'ankara', '2026-12-02', 'dinner', KEPCE),
+      ],
+      '2026-12-01'
+    );
+    // Bu çalışmada sadece Van'ın 1 Aralık kahvaltısı geldi: akşam yemeği dosyadan silinmiş, Ankara dosyası kaldırılmış.
+    const thisRun = [rec('ogrenci', 'van', '2026-12-01', 'breakfast', ['Menemen', 'Simit'])];
+    const result = retractMissing(store, { source: 'ogrenci', from: '2026-12-01', to: '2026-12-14', records: thisRun });
+    assert.equal(result.removed, 2);
+    assert.deepEqual([...result.touched], ['2026-12']);
+    const days = store.get('2026-12').days;
+    assert.deepEqual(Object.keys(days['2026-12-01'].van), ['breakfast']);
+    assert.deepEqual(Object.keys(days['2026-12-02'].ankara.dinner), ['kepce'], 'başka kaynağın kaydı kalmalı');
+    assert.ok(days['2026-12-20'].van.dinner.ogrenci, 'aralık dışındaki gün kalmalı');
+    // İçinde hiçbir şey kalmayan il ve gün de silinir.
+    retractMissing(store, { source: 'ogrenci', from: '2026-12-01', to: '2026-12-14', records: [] });
+    assert.equal(days['2026-12-01'], undefined);
+  });
 });
 
 describe('planlayıcı', () => {
@@ -335,6 +362,21 @@ describe('çıktılar', () => {
     assert.ok(menus.sources.kykyemek && !menus.sources.yurtmenu);
     assert.deepEqual(validateMenus(menus), []);
     assert.ok(trust.kepce);
+  });
+
+  it('sadece öğrenci gönderimi olan il de yayına girer; bu kaynağın adresi yoktur', async () => {
+    const store = await loadMonths(await tempDir(), ['2026-12']);
+    mergeRecords(store, [rec('ogrenci', 'van', '2026-12-01', 'dinner', ['Ezogelin Çorba', 'Tavuk Sote', 'Pilav', '500 ml Su'], { calories: 1100 })], '2026-12-01');
+    const { decisions } = decideAll(store);
+    const menus = buildMenus({ decisions, sources: SOURCES, from: '2026-11-28', to: '2026-12-11', generatedAt: 'x' });
+    const van = menus.menus['2026-12-01'].van.dinner;
+    assert.deepEqual([van.source, van.url, van.calories, van.confirmedBy], ['ogrenci', null, 1100, []]);
+    assert.deepEqual(menus.sources.ogrenci, {
+      name: 'Öğrenci gönderimi',
+      url: null,
+      attribution: 'Öğrencilerin gönderdiği yurt panosu fotoğraflarından aktarıldı.',
+    });
+    assert.deepEqual(validateMenus(menus), []);
   });
 
   it('dosya kontrolü bozuklukları yakalar', () => {

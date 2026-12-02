@@ -12,6 +12,7 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 - Siteye saygı: `YurtMenumBot/1.0` adıyla istek, robots.txt'ye uyum, site başına sıralı istek ve bekleme, 401/403/429'da o çalışmada siteyi bırakma. **Engel aşılmaz:** tarayıcı taklidi, gizli anahtar, Cloudflare atlatma yok.
 - Mobil uygulamalar ancak geliştiricinin verdiği erişimle eklenir; uygulamayı çözmek (tersine mühendislik) yok.
 - Yedek/genel veri (`standart_kyk`, `syrblo_yedek`) gerçek il menüsü sayılmaz.
+- Öğrenci gönderimlerinde fotoğraflar (`gelen/`, git'e girmez) ve gönderenin adı/e-postası depoya asla girmez. Kontrol edilmemiş ya da gerçek bir yurt menüsü gibi görünmeyen gönderim eklenmez.
 - kepce.org verisi kullanılırken görünür kaynak ve bağlantı gerekir (uygulamanın Hakkında ekranı ve menü altı).
 - İsteklere kullanıcının adı, e-postası ya da depo adresi eklenmez.
 - Depo herkese açık olacak: test örneklerinde sitelerin sadece menü kısımları durur (`test/fixtures/README.md`).
@@ -29,14 +30,15 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | `kykyemekmenu` | kykyemekmenu.com | `/menu/{il}/sabah|aksam/` | Eylül'den beri güncellenmiyor → tek sayfaya bakıp "stale". |
 | `kykyemek` | kykyemek.com | yoklama | 401 (giriş istiyor). Verisi kepce ve kyk-yemek-api'den geliyor. |
 | `yurtmenu` | yurtmenu.net | kullanılmıyor | Menüler `/api/`'den, robots yasak. |
+| `ogrenci` | Öğrenci gönderimi (bu depo) | `gonderimler/YYYY-MM/<il>.json`, diskten | Öğrencilerin e-postayla yolladığı pano fotoğraflarından aktarılır (aşağıda "Öğrenci gönderimleri"). Adresi yok; uygulama adını bağlantısız gösterir. "Tam" kaynak: dosyada olmayan öğün arşivden de kalkar. |
 
 Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde ortak günlerde %95–100 uyuşuyorlar. Bilinen hata: kykmenu.com.tr Sakarya ve Sivas'ta akşam yemeği yerine kahvaltı yazıyor (Kasım); çoğunluk bunu eliyor.
 
 ## Karar kuralları (V2)
 - **Benzerlik** (`lib/normalize.mjs`): her öğün kelime köklerine çevrilir (Türkçe harf sadeleştirme, "çorba/yemek/su/ekmek/çay" gibi genel kelimeler sayılmaz, ek kırpma, ilk 6 harf). İki öğünün benzerliği = küçük kümenin büyükte bulunan oranı. **Eşik 0,7**: Kasım ölçümünde aynı gün farklı kaynaklar kahvaltıda %99, akşamda %95 eşiğin üstünde; bir gün kaymış menüler %0.
-- **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemekNet → kykyemekliste → tokat → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
+- **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat/ogrenci 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemekNet → kykyemekliste → tokat → ogrenci → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
 - **Güven puanı**: en az iki bağımsız oyun olduğu öğünlerde kazanan grupta olma oranı, 10 öğünlük ağırlıkla başlangıç puanına çekilir. Her çalışmada arşivden yeniden hesaplanır (iki tur: önce başlangıç puanlarıyla, sonra hesaplananla).
-- **Arşiv** (`lib/merge.mjs`, `data/months/YYYY-MM.json`): kaynak başına gözlem `{ items, kcal?, origin?, seen, changed? }`. Hiçbir şey silinmez; kaynak listeyi değiştirirse güncellenir ve `changed` yazılır. Sadece sıra farkı (liste sırası ya da "A / B" ↔ "B / A") değişiklik sayılmaz, arşivdeki sıra korunur: kepce API'si alternatifleri her istekte farklı sırada verebiliyor (1 Aralık'ta 22 kayıt bu yüzden "değişti" görünmüştü; o işaretler arşivde kaldı). Çalışmadan çalışmaya değişen alan yok: veri değişmedikçe dosya aynı kalır.
+- **Arşiv** (`lib/merge.mjs`, `data/months/YYYY-MM.json`): kaynak başına gözlem `{ items, kcal?, origin?, seen, changed? }`. Hiçbir şey silinmez; kaynak listeyi değiştirirse güncellenir ve `changed` yazılır. Sadece sıra farkı (liste sırası ya da "A / B" ↔ "B / A") değişiklik sayılmaz, arşivdeki sıra korunur: kepce API'si alternatifleri her istekte farklı sırada verebiliyor (1 Aralık'ta 22 kayıt bu yüzden "değişti" görünmüştü; o işaretler arşivde kaldı). Çalışmadan çalışmaya değişen alan yok: veri değişmedikçe dosya aynı kalır. Tek istisna "tam" kaynaklar (`complete: true` döndüren okuyucu, bugün sadece `ogrenci`): bütün dosyaları sorunsuz okunduğu çalışmada, okunan günlerde artık vermediği öğün arşivden kalkar (`retractMissing`; yanlış eklenen menü geri alınabilsin).
 - **Planlayıcı** (`lib/planner.mjs`, `data/state.json`): sayfa sınırı olan sitelerde sıra: yakın 3 günde menüsü olmayan il (+4) → başka kaynağı olmayan il (+2) → hiç bakılmamış sayfa (+1) → en eski bakılan. kykmenu: geçmiş haftalar bir kez, bu/gelecek haftalar 12 saatte bir. kykyemek.net: menüsü olan il 12 saatte bir, olmayan her çalışmada. 429 ya da 403 alan kaynağın sayfa sınırı yarıya iner (en az 2; `limits.lastBlocked`), sorunsuz çalışmalarda 1'er artar. kykyemekliste 1 Aralık öğleden sonra 7 sayfadan sonra 403 verdi.
 - **"Kötüyse yayımlama"** (`lib/output.mjs`): yeni `menus.json` kontrolden geçmezse ya da yayındakiyle ortak günlerde öğün sayısı yarıdan aza düşerse (yayındakinde en az 20 öğün varsa) yazılmaz, çıkış kodu 1 olur (GitHub e-posta atar).
 
@@ -48,10 +50,44 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde or
 - `lib/source.mjs`: okuyucu sonucu (`ok/empty/stale/blocked/disallowed/needs-reader/disabled/error`), `pickForThisRun` (sayfaları 6 saatlik çalışma dilimlerine dağıtır; `full` ise hepsi).
 - `lib/nextData.mjs`: Next.js sayfalarına gömülü veriyi metin olarak okur (kod çalıştırmaz).
 - `lib/collect.mjs`: bütün okuyucuları paralel çalıştırır; biri çökerse diğerleri devam eder.
-- `sources/*.mjs`: her kaynak bir dosya; `sources/index.mjs` listesi. Saf `parse...` fonksiyonları test edilir.
+- `sources/*.mjs`: her kaynak bir dosya; `sources/index.mjs` listesi. Saf `parse...` fonksiyonları test edilir. `sources/ogrenci.mjs`: öğrenci gönderimleri (`parseSubmission`, `forbiddenText`: yemeklerde bağlantı/e-posta/telefon olmasın, `readSubmission`: BOM'lu dosyayı da okur; klasör `ctx.submissionsDir` ile değiştirilebilir).
 - `lib/normalize.mjs`, `lib/compare.mjs`, `lib/merge.mjs`, `lib/planner.mjs`, `lib/output.mjs`: karar kuralları yukarıda. `lib/cleanItems.mjs`: uygulamadaki `cleanItems`'in aynısı (kyk-yemek-api listeleri için). `lib/json.mjs`: sıralı, okunaklı JSON.
 - `index.mjs`: ana komut (`npm run topla`): arşivi ve durumu yükle → oku (planlayıcıyla) → arşive ekle → karar ver → `data/` dosyalarını yaz → 81 il tablosunu ekrana bas.
 - `scripts/kapsam.mjs`: kaynak başına kapsam raporu; ham sonuç `cache/` (git'e girmez).
+- `scripts/gonderim.mjs`: öğrenci gönderimi dosyalarını kontrol eder, gün gün okunaklı yazar (çıkış kodu 1 = sorunlu dosya).
+
+## Öğrenci gönderimleri (V5)
+Menüsü hiçbir sitede olmayan 18 il için tek yol bu: Adıyaman, Ağrı, Aksaray, Ardahan, Artvin, Batman, Bayburt, Bitlis, Gümüşhane, Hakkâri, Iğdır, Kırşehir, Mardin, Muş, Ordu, Şırnak, Van, Yalova (2 Aralık 2026).
+- Bu illerin il müdürlüğü sitelerinde (`<il>.gsb.gov.tr`) menü yayını yok; Balıkesir 2020'de PDF koymuştu, o da güncel değil. yurtmenu.net'te de bu illerde "Veri yok".
+- Menüler yurt panosunda ve yurtların sosyal medya hesaplarında. Sosyal medya otomatik okunmaz.
+- Uygulamadaki "Menü gönder" ekranı e-postayla fotoğraf istiyor. Yönetmeliğe göre menüyü her yurdun komisyonu aylık hazırlıyor, yani bir il için ayda bir fotoğraf yeter.
+
+**İş akışı.** Kullanıcı fotoğrafı getirir, gerisini Claude yapar:
+1. **Fotoğrafı kaydet:** kullanıcı e-postadaki fotoğrafı `gelen/` klasörüne kaydeder (git'e girmez).
+2. **Aktar:** Claude fotoğrafı okuyup (Read aracı resmi görür) `gonderimler/<YYYY-MM>/<il>.json` dosyasını yazar. Biçim `sources/ogrenci.mjs`'nin başında. Aşağıdaki durumlarda eklemez, kullanıcıya söyler:
+   - fotoğraf okunaksız;
+   - ay ya da il belli değil;
+   - gerçek bir yurt menüsü gibi görünmüyor.
+3. **Kontrol et:** `npm run gonderim -- gonderimler/<ay>/<il>.json`. Sorun yoksa gün gün tablo basar. Claude tabloyu fotoğrafla bir kez daha gün gün karşılaştırır, kullanıcıya birkaç günü gösterip onay ister.
+4. **Gönder:** kullanıcı "tamam" deyince commit atılır (ör. "Van Aralık menüsü eklendi (öğrenci gönderimi)") ve gönderilir. `gonderimler/**` değiştiği için GitHub toplamayı hemen çalıştırır (~2 dk). Sonra uygulamada "Kaynak: Öğrenci gönderimi" görünür.
+5. **Fotoğraf:** `gelen/`'de kalabilir ya da silinebilir; depoya asla girmez. Gönderenin adı ve e-postası hiçbir dosyaya yazılmaz.
+
+**Aktarma kuralları:**
+- **Yemek adları:** panoda yazdığı gibi, ama düzgün büyük/küçük harfle ("MERCİMEK ÇORBA" → "Mercimek Çorba"). Bariz yazım hatası düzeltilir; tahminle yemek uydurulmaz.
+- **Seçmeli ve ek yemekler:** seçmeliler tek satırda " / " ile ("Ezogelin Çorba / Brokoli Çorba"); ek yemek "+" ile ("İnegöl Köfte + Piyaz").
+- **Su ve ekmek:** "500 ml Su" ve "Çeyrek Ekmek" diye yazılır; uygulama bunları "Yanında:" satırına alır.
+- **Her gün aynı olanlar:** panoda ayrı yazıyorsa `sharedBreakfast` / `sharedDinner`'a (çay, su, ekmek gibi).
+- **Kalori:** panoda varsa `breakfastKcal` / `dinnerKcal`'a.
+- **Eksik günler:** panoda olmayan gün ya da öğün yazılmaz.
+- **`dorm`:** menünün geldiği yurdun adı (e-postada ya da fotoğrafta varsa). Kişi adı asla yazılmaz.
+- **Aynı ilden ikinci gönderim:** başka bir yurdun menüsü gelirse ilk gelen kalır; değiştirmeden önce kullanıcıya sorulur.
+
+**Geri alma:** dosyayı silmek ya da düzeltmek yeter.
+- `ogrenci` "tam" bir kaynaktır: bütün dosyaların sorunsuz okunduğu çalışmada, okunan günlerde dosyada olmayan öğün arşivden de kalkar (`lib/merge.mjs` → `retractMissing`).
+- Bozuk bir dosya varsa o çalışmada geri çekme yapılmaz: eski sağlam kayıt korunur, `status.json`'da not çıkar.
+- Bugün−3'ten eski günler zaten uygulamada görünmez; onlar arşivde kalır.
+
+**Güven ve gösterim:** başlangıç güven puanı 0,85 (Tokat gibi). Başka kaynak da varsa çoğunluk karar verir. Kaynağın adresi yok: uygulamada "Kaynak: Öğrenci gönderimi" bağlantısız yazar. Hakkında ekranında ilk gerçek gönderimden sonra görünür (`menus.json`'a sadece kullanılan kaynaklar yazılıyor).
 
 ## Çıktılar (`data/`)
 - `menus.json` (uygulama bunu indirir, tek satır): `{ version: 1, generatedAt, from, to, cities: [81 × {slug, name}], sources: { id: { name, url, attribution? } }, menus: { tarih: { il: { breakfast?, dinner? } } } }`. Öğün: `{ items, calories, source, url, confirmedBy: [kaynak kimlikleri] }`. Aralık: bugün−3 → bugün+10. Başka siteden aktarılan veri asıl siteyle gösterilir (kyk-yemek-api → `kykyemek`/`kykyurtmenu`). Alternatifler tek satırda `" / "` ile (uygulama V4'ten beri `splitAlternatives` ile bölüp "ya da" satırlarıyla gösteriyor; sadece boşluklu `" / "` bölünür, "Siyah / Yeşil Zeytin" gibi ortak adlı satırlar bölünmez).
@@ -67,6 +103,7 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde or
 | Kapsam raporu (bugün−3 → bugün+10) | `npm run kapsam` |
 | Belirli aralık / kaynak | `npm run kapsam -- --from 2026-11-01 --to 2026-12-31 --only kepce,tokat` |
 | Sayfa sınırı olmadan (siteleri yorar) | `npm run kapsam -- --tam` |
+| Öğrenci gönderimini kontrol et (argümansız: hepsi) | `npm run gonderim -- gonderimler/2026-12/van.json` |
 
 Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 
@@ -75,10 +112,14 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 - [x] V2: Karşılaştırma motoru, arşiv, planlayıcı, `data/` çıktıları, "kötüyse yayımlama" (1 Aralık 2026). Kasım arşivi V1 taramasından (`--onbellek`) yüklendi. 14 il (Afyonkarahisar, Amasya, Bartın, Bilecik, Bingöl, Edirne, Elazığ, Hatay, Kastamonu, Kırıkkale, Kilis, Tunceli, Yozgat, Zonguldak) sadece kykyurtmenu/kykyemekliste'de var; planlayıcı bunları öne alıyor.
 - [x] V3: GitHub Actions ile günde 4 otomatik çalışma (1 Aralık 2026). Depo herkese açık: `github.com/farukonomist/yurt-menum-veri` (GitHub Desktop'tan yayınlandı; commit e-postası GitHub'ın gizli adresi `farukonomist@users.noreply.github.com`, bu depoda yerel `git config` da öyle). İlk çalışma (yayın push'u tetikledi) 2 dk'da yeşil bitti, bot `data/`'yı commit'ledi; bugün 21/81 il. GitHub sunucularından: kykyurtmenu.com 403 veriyor (planlayıcı sınırı 2'ye indi), kykyemekliste.com çalışıyor, diğerleri sorunsuz. `menus.json` raw adresten ~190 KB, sıkıştırılmış ~18 KB iniyor. Ayrıntılar aşağıda "Otomatik çalışma" bölümünde.
 - [x] V4: Uygulama bağlandı (1 Aralık 2026, uygulama deposunda): `menuSource.ts` yeni adres/biçim, seçmeli yemekler "ya da" satırlarıyla, "Kaynak: kepce.org · 3 kaynak daha doğruluyor", boş günde son kontrol saati ve "Dünün menüsüne bak", Hakkında'da bütün kaynaklar ve kepce atfı. **`data/menus.json` biçimini değiştirirsen uygulamanın `parseMenuData`'sı da değişmeli** (yeni alan eklemek sorun değil; alan silmek/adını değiştirmek eski uygulamaları bozar → `version`'ı artır).
-- [ ] V5: Mobil uygulama geliştiricilerinden erişim gelirse okuyucu; isteğe bağlı OCR (il müdürlüğü görselleri).
+- [ ] V5: Öğrenci gönderimleri ve isteğe bağlı geliştirici e-postaları (plan 2 Aralık 2026). İlk plandaki "il müdürlüğü görsellerinden OCR" için okunacak kaynak çıkmadı (aşağıda "Öğrenci gönderimleri"); OCR'ı gönderilen fotoğraflarda Claude yapıyor.
+  - [x] Adım 1 (2 Aralık 2026): `ogrenci` kaynağı, `npm run gonderim`, geri çekme (`retractMissing`), testler (100), push tetikleyicisine `gonderimler/**`.
+  - [ ] Adım 2: uygulamada "Menü gönder" e-postasının gövdesi, iletişim ve Hakkında ekranı dokunuşları.
+  - [ ] Adım 3: ilk gerçek gönderim (fotoğraf gelince) uçtan uca.
+  - [ ] Adım 4 (isteğe bağlı): kykyurtmenu.com, yurtmenu.net, kykyemek.com ve Play Store'daki KYK menü uygulamalarına e-posta taslakları (kullanıcı gönderir); erişim gelirse tek dosyalık okuyucu.
 
 ## Otomatik çalışma (GitHub Actions)
-- `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `17 3,9,15,21 * * *` = Türkiye 06:17/12:17/18:17/00:17; saat başı GitHub'da yoğun, 2 Aralık 00:00 çalışması hiç gelmedi), elle ("Run workflow") ve kod değişince (`push`, sadece kod dosyaları; botun `data/` kayıtları tetiklemez). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
+- `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `17 3,9,15,21 * * *` = Türkiye 06:17/12:17/18:17/00:17; saat başı GitHub'da yoğun, 2 Aralık 00:00 çalışması hiç gelmedi), elle ("Run workflow") ve kod ya da öğrenci gönderimi değişince (`push`: kod dosyaları ve `gonderimler/**`; botun `data/` kayıtları tetiklemez). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
 - `permissions: contents: write`, `concurrency: topla` (aynı anda tek çalışma), 30 dk sınır. Testler geçmezse toplama hiç çalışmaz.
 - Kaydetme adımı bilgisayarda sahte bir uzak depoyla denendi: aynı anda gelen başka commit'in üstüne doğru ekleniyor, değişiklik yoksa commit atılmıyor.
 - `.gitattributes`: bütün metin dosyaları LF; Windows'taki elle çalıştırma ile GitHub'daki çalışma aynı dosyaları "değişmiş" göstermez.

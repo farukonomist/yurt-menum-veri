@@ -2,6 +2,7 @@
 // (Mobil uygulama geliştiricileri erişim verirse her biri de tek dosyalık bir okuyucu olarak eklenir.)
 import { source as kepce } from './kepce.mjs';
 import { source as kykmenu } from './kykmenu.mjs';
+import { source as ogrenci } from './ogrenci.mjs';
 import { source as kykYemekApi } from './kykYemekApi.mjs';
 import { source as kykyemek } from './kykyemek.mjs';
 import { source as kykyemekliste } from './kykyemekliste.mjs';
@@ -22,4 +23,5 @@ export const SOURCES = Object.freeze([
   kykyemekliste,
   kykyemek,
   yurtmenu,
+  ogrenci,
 ]);

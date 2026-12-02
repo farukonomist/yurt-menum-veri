@@ -1,0 +1,26 @@
+{
+  "city": "ankara",
+  "month": "2026-11",
+  "dorm": "Örnek Öğrenci Yurdu",
+  "sharedBreakfast": ["Çay"],
+  "sharedDinner": ["500 ml Su", "Çeyrek Ekmek"],
+  "days": [
+    {
+      "day": 28,
+      "breakfast": ["Haşlanmış Yumurta", "Beyaz Peynir", "Siyah / Yeşil Zeytin", "Domates Salatalık"],
+      "dinner": ["Ezogelin Çorba", "Tavuk Sote", "Pirinç Pilavı", "Ayran"],
+      "breakfastKcal": 650,
+      "dinnerKcal": 1150
+    },
+    {
+      "day": 29,
+      "breakfast": ["Menemen", "Kaşar Peyniri", "Simit"],
+      "dinner": ["Mercimek Çorba / Domates Çorba", "Etli Kuru Fasulye", "Bulgur Pilavı", "Turşu"]
+    },
+    {
+      "day": 30,
+      "dinner": ["Yayla Çorba", "Fırın Köfte + Patates", "Makarna", "Sütlaç"],
+      "dinnerKcal": 1200
+    }
+  ]
+}

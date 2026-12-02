@@ -18,6 +18,7 @@ Bu resmî bir KYK/GSB projesi değildir. Menüler bilgi amaçlıdır; yemekhaned
 | [kykyemekliste.com](https://kykyemekliste.com) | İl ve öğün sayfalarındaki gömülü veri | |
 | kykyemek.com | Sadece yoklanır | Şu an isteklerimizi kabul etmiyor (401); engel aşılmaz. Verisi kepce.org ve kyk-yemek-api üzerinden geliyor. |
 | yurtmenu.net | Kullanılmıyor | Menü adresini robots.txt botlara kapatıyor. |
+| Öğrenci gönderimi | Bu depodaki `gonderimler/` klasörü | Öğrencilerin uygulamadan e-postayla gönderdiği yurt panosu fotoğraflarından elle aktarılır, eklenmeden önce kontrol edilir. Fotoğraflar ve gönderen bilgileri depoda tutulmaz. |
 
 ## Sitelere saygı
 
@@ -40,11 +41,14 @@ npm run kapsam
 npm run kapsam -- --from 2026-11-01 --to 2026-12-31
 npm run kapsam -- --only kepce,tokat
 npm run kapsam -- --tam     (sayfa sınırı olmadan)
+npm run gonderim -- gonderimler/2026-12/van.json   (öğrenci gönderimini kontrol et)
 ```
 
 `npm run topla` kaynakları okur, hiç silinmeyen ay arşivine ekler (`data/months/`), aynı gün için kaynakları karşılaştırıp çoğunluğun verdiği menüyü seçer ve uygulamanın indirdiği `data/menus.json` dosyasını yazar. `data/kapsam.md` 81 ilin durumunu, `data/status.json` kaynakların durumunu gösterir.
 
 `npm run kapsam` sadece kaynakları okur ve kaynak başına kapsam tablosu yazar: hangi kaynak kaç il ve kaç gün veriyor, hangi illerde hiçbir kaynakta menü yok. Ham sonuçlar `cache/` klasörüne kaydedilir (git'e girmez).
+
+`npm run gonderim` öğrenci gönderimi dosyalarını kontrol eder ve fotoğrafla karşılaştırmak için gün gün yazar; sorunlu dosya yayına girmez. Yanlış eklenmiş bir menüyü kaldırmak için dosyasını silmek ya da düzeltmek yeter: bu kaynağın okuduğu günlerde dosyada artık olmayan öğün arşivden de kalkar. Sitelerden gelen kayıtlar ise hiç silinmez.
 
 ## Otomatik çalışma
 
@@ -55,4 +59,5 @@ GitHub Actions günde 4 kez (Türkiye saatiyle 06:17, 12:17, 18:17, 00:17) `npm 
 - `lib/`: ortak parçalar (saygılı istek, robots.txt, 81 il, tarih, kayıt kontrolü)
 - `sources/`: her kaynak için bir okuyucu. Yeni kaynak eklemek için buraya bir dosya yazılır ve `sources/index.mjs`'e eklenir.
 - `scripts/`: komut satırı araçları
-- `test/`: testler; `test/fixtures/` sitelerden alınmış küçük örnekler (sadece menü kısımları)
+- `gonderimler/`: öğrenci gönderimleri, `YYYY-AA/<il>.json` (biçimi `sources/ogrenci.mjs`'nin başında)
+- `test/`: testler; `test/fixtures/` sitelerden alınmış küçük örnekler (sadece menü kısımları) ve uydurma bir öğrenci gönderimi örneği

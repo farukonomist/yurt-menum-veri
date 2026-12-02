@@ -10,7 +10,8 @@ on:
     # GitHub saat başlarındaki yoğunlukta zamanlanmış çalışmaları geciktirip atlayabiliyor (2 Aralık 00:00 çalışması gelmedi).
     - cron: '17 3,9,15,21 * * *'
   workflow_dispatch: {}
-  # Kod değişince (ilk yayın dahil) bir kez çalışır. Botun data/ kayıtları bunu tetiklemez.
+  # Kod ya da öğrenci gönderimi değişince bir kez çalışır (yeni menü birkaç dakikada yayına girsin).
+  # Botun data/ kayıtları bunu tetiklemez.
   push:
     branches: [main]
     paths:
@@ -18,6 +19,7 @@ on:
       - 'index.mjs'
       - 'lib/**'
       - 'sources/**'
+      - 'gonderimler/**'
       - 'package.json'
       - 'package-lock.json'
 

@@ -10,7 +10,8 @@
   "scripts": {
     "test": "node --test",
     "topla": "node index.mjs",
-    "kapsam": "node scripts/kapsam.mjs"
+    "kapsam": "node scripts/kapsam.mjs",
+    "gonderim": "node scripts/gonderim.mjs"
   },
   "dependencies": {
     "cheerio": "^1.2.0"
