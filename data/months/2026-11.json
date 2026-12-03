@@ -41793,8 +41793,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-01",
-      "items": ["Domates Çorba / Tutmaç Çorba","Mantı (Sos Ve Yoğurt İle) / Tavuk Baget + Fırında Elma Dilim Patates / Karışık Dolma + Yoğurt","Gavurdağ Salata(Ceviz İle)","Kemalpaşa Tatlısı","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-03",
+      "items": ["Domates Çorba / Tutmaç Çorba","Mantı (Sos ve Yoğurt ile) / Karışık Dolma + Yoğurt / Tavuk Baget + Fırında Elma Dilim Patates","Gavurdağ Salata(ceviz ile)","Kemalpaşa Tatlısı","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -41874,7 +41874,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Sıcak Dövme Çorba / Erişteli Yeşil Mercimek Çorbası","Izgara Köfte (Domates Ve Salatalık Söğüş İle) / Ekşili Nohutlu Kabak Yemeği","Tel Şehriyeli Bulgur Pilavı","Ayran","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-03",
+      "items": ["Sıcak Dövme Çorba / Erişteli Yeşil Mercimek Çorbası","Izgara Köfte (Domates ve Salatalık Söğüş ile) / Ekşili Nohutlu Kabak Yemeği","Tel Şehriyeli Bulgur Pilavı","Ayran","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -42735,7 +42736,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Ezogelin Çorba / Mantar Çorba","Fırında Köfte Patates Y. / Etsiz Güveç / Sebzeli Tavuk Haşlama","Nohutlu Pirinç Pilavı","Tulumba Tatlısı","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-03",
+      "items": ["Ezogelin Çorba / Mantar Çorba","Fırında Köfte Patates Y / Etsiz Güveç / Sebzeli Tavuk Haşlama","Nohutlu Pirinç Pilavı","Tulumba Tatlısı","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
