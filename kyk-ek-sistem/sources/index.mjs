@@ -1,0 +1,54 @@
+// Ek sistemin bütün otomatik kaynak okuyucuları (15 bağımsız/tamamlayıcı okuyucu).
+import { source as localArchive } from './localMonthsArchive.mjs';
+import { source as kepce } from './kepceUnlocked.mjs';
+import { source as kykyemek } from './kykyemekHtml.mjs';
+import { manisaGithubSource, manisaKulaSource } from './manisaGithub.mjs';
+import { source as ispartaGithub } from './ispartaGithub.mjs';
+import { source as kykgunlukyemek } from './kykgunlukyemek.mjs';
+import { source as kykYemekApi } from './kykYemekApiUnlocked.mjs';
+import { source as yurtmenu } from './yurtmenuHtml.mjs';
+import { source as ogrenciyemek } from './ogrenciyemek.mjs';
+import { source as kykmenu } from './kykmenuSmart.mjs';
+import { source as kykyemekNet } from './kykyemekNetFull.mjs';
+import { source as kykyemekliste } from './kykyemeklisteTargeted.mjs';
+import { source as kykyurtmenu } from './kykyurtmenuArchive.mjs';
+import { source as githubDiscovery } from './githubDiscovery.mjs';
+
+export const SOURCES = Object.freeze([
+  localArchive,
+  kykyemek,
+  manisaGithubSource,
+  manisaKulaSource,
+  ispartaGithub,
+  kykgunlukyemek,
+  kykYemekApi,
+  yurtmenu,
+  ogrenciyemek,
+  kykmenu,
+  kykyemekNet,
+  kykyemekliste,
+  kykyurtmenu,
+  kepce,
+  githubDiscovery,
+]);
+
+export const SOURCE_CATALOG = new Map([
+  ...SOURCES.map((s) => [s.id, s]),
+  [
+    'ogrenci',
+    {
+      id: 'ogrenci',
+      name: 'Öğrenci gönderimi',
+      homepage: null,
+      attribution: 'Öğrencilerin gönderdiği yurt panosu fotoğraflarından aktarıldı.',
+    },
+  ],
+  [
+    'kykyemekmenu',
+    {
+      id: 'kykyemekmenu',
+      name: 'kykyemekmenu.com',
+      homepage: 'https://kykyemekmenu.com',
+    },
+  ],
+]);

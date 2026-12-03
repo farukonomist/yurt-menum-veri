@@ -19,6 +19,7 @@ on:
       - 'index.mjs'
       - 'lib/**'
       - 'sources/**'
+      - 'kyk-ek-sistem/**'
       - 'gonderimler/**'
       - 'package.json'
       - 'package-lock.json'
@@ -57,8 +58,14 @@ jobs:
         continue-on-error: true
         run: npm run topla
 
+      - name: Eksik ve yarım illeri tamamla (Ek Sistem)
+        id: ek_topla
+        if: ${{ !cancelled() }}
+        continue-on-error: true
+        run: node kyk-ek-sistem/index.mjs --uygula
+
       - name: Değişen verileri kaydet
-        if: ${{ !cancelled() && steps.topla.outcome != 'skipped' }}
+        if: ${{ !cancelled() && (steps.topla.outcome != 'skipped' || steps.ek_topla.outcome != 'skipped') }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -80,7 +87,7 @@ jobs:
           exit 1
 
       - name: Toplama sorunu varsa uyar
-        if: ${{ steps.topla.outcome == 'failure' }}
+        if: ${{ steps.topla.outcome == 'failure' && steps.ek_topla.outcome == 'failure' }}
         run: |
           echo "::error::Toplama hata verdi ya da yeni menü dosyası yayımlanmadı. Ayrıntı için data/status.json dosyasına bakın."
           exit 1
