@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-03T02:29:05.789Z",
+ "generatedAt": "2026-12-03T19:58:30.535Z",
  "today": "2026-12-03",
  "window": {
   "from": "2026-11-30",
@@ -7,26 +7,27 @@
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 53,
+  "citiesWithMenuToday": 57,
   "citiesWithMenuInWindow": 60,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Manisa","Mardin","Muş","Ordu","Sinop","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 903,
-   "changed": 66,
-   "unchanged": 828
+   "added": 573,
+   "changed": 90,
+   "unchanged": 1660,
+   "removed": 0
   }
  },
  "sources": {
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 464,
+   "records": 529,
    "cities": 25,
    "notes": [],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.997,
-   "seconds": 49
+   "seconds": 54
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -35,7 +36,7 @@
    "cities": 0,
    "notes": ["https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403)"],
    "trust": 0.997,
-   "seconds": 11
+   "seconds": 12
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
@@ -43,34 +44,34 @@
    "records": 179,
    "cities": 40,
    "notes": [],
-   "trust": 0.945,
-   "seconds": 189
+   "trust": 0.944,
+   "seconds": 190
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
    "status": "ok",
-   "records": 682,
+   "records": 1042,
    "cities": 41,
    "notes": [],
    "trust": 0.997,
-   "seconds": 135
+   "seconds": 138
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 432,
-   "cities": 24,
-   "notes": ["Kaynağın son güncellemesi: 2026-12-02T09:28:40.244456+03:00"],
+   "records": 497,
+   "cities": 27,
+   "notes": ["Kaynağın son güncellemesi: 2026-12-03T13:56:19.816671+03:00"],
    "trust": 0.997,
    "seconds": 4
   },
   "tokat": {
    "name": "Tokat KYK Menü (GitHub)",
    "status": "ok",
-   "records": 2,
+   "records": 28,
    "cities": 1,
    "notes": [],
-   "trust": 0.979,
+   "trust": 0.984,
    "seconds": 5
   },
   "kykyemekmenu": {
@@ -85,11 +86,11 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 38,
+   "records": 48,
    "cities": 5,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.987,
-   "seconds": 81
+   "seconds": 83
   },
   "kykyemek": {
    "name": "kykyemek.com",
@@ -108,49 +109,58 @@
    "notes": ["Menüler sitenin /api/ adresinden yükleniyor ve robots.txt bu adresi botlara kapatıyor; kullanılmıyor."],
    "trust": null,
    "seconds": 0
+  },
+  "ogrenci": {
+   "name": "Öğrenci gönderimi",
+   "status": "empty",
+   "records": 0,
+   "cities": 0,
+   "notes": [],
+   "trust": null,
+   "seconds": 0
   }
  },
  "trust": {
   "kykyurtmenu": {
    "score": 0.997,
-   "agree": 481,
-   "total": 481
+   "agree": 498,
+   "total": 498
   },
   "kykyemekliste": {
    "score": 0.987,
-   "agree": 509,
-   "total": 514
+   "agree": 523,
+   "total": 528
   },
   "kykmenu": {
-   "score": 0.945,
-   "agree": 1364,
-   "total": 1442
+   "score": 0.944,
+   "agree": 1369,
+   "total": 1448
   },
   "kykyemek": {
    "score": 0.997,
-   "agree": 1850,
-   "total": 1855
+   "agree": 1915,
+   "total": 1920
   },
   "kepce": {
    "score": 0.997,
-   "agree": 1909,
-   "total": 1914
+   "agree": 1974,
+   "total": 1979
   },
   "tokat": {
-   "score": 0.979,
-   "agree": 60,
-   "total": 60
+   "score": 0.984,
+   "agree": 86,
+   "total": 86
   },
   "kykyemekNet": {
    "score": 0.997,
-   "agree": 588,
-   "total": 588
+   "agree": 670,
+   "total": 670
   }
  },
  "hosts": {
   "kepce.org": {
-   "requests": 44,
-   "ok": 43,
+   "requests": 47,
+   "ok": 46,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -190,8 +200,8 @@
   },
   "raw.githubusercontent.com": {
    "requests": 5,
-   "ok": 3,
-   "notFound": 1,
+   "ok": 4,
+   "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
@@ -239,14 +249,6 @@
    "tie": false
   },
   {
-   "date": "2026-12-01",
-   "city": "istanbul",
-   "meal": "breakfast",
-   "chosen": ["kepce","kykyemekNet","kykyemek"],
-   "outvoted": ["kykyemekliste"],
-   "tie": false
-  },
-  {
    "date": "2026-12-03",
    "city": "canakkale",
    "meal": "dinner",
@@ -258,9 +260,9 @@
    "date": "2026-12-03",
    "city": "denizli",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kykyemekNet","kykyurtmenu"],
    "outvoted": ["kykmenu"],
-   "tie": true
+   "tie": false
   },
   {
    "date": "2026-12-03",
@@ -274,17 +276,17 @@
    "date": "2026-12-03",
    "city": "erzincan",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kepce","kykyemekNet","kykyemek"],
    "outvoted": ["kykmenu"],
-   "tie": true
+   "tie": false
   },
   {
    "date": "2026-12-03",
    "city": "erzurum",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kepce","kykyemekNet","kykyemek"],
    "outvoted": ["kykmenu"],
-   "tie": true
+   "tie": false
   },
   {
    "date": "2026-12-03",
@@ -354,7 +356,15 @@
    "date": "2026-12-03",
    "city": "kayseri",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kykyemekNet","kykyurtmenu"],
+   "outvoted": ["kykmenu"],
+   "tie": false
+  },
+  {
+   "date": "2026-12-03",
+   "city": "kocaeli",
+   "meal": "dinner",
+   "chosen": ["kykyurtmenu"],
    "outvoted": ["kykmenu"],
    "tie": true
   },
@@ -386,9 +396,9 @@
    "date": "2026-12-03",
    "city": "mugla",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kykyemekNet","kykyurtmenu"],
    "outvoted": ["kykmenu"],
-   "tie": true
+   "tie": false
   },
   {
    "date": "2026-12-03",
@@ -426,9 +436,9 @@
    "date": "2026-12-03",
    "city": "samsun",
    "meal": "dinner",
-   "chosen": ["kykyemekNet"],
+   "chosen": ["kykyemekNet","kykyurtmenu"],
    "outvoted": ["kykmenu"],
-   "tie": true
+   "tie": false
   },
   {
    "date": "2026-12-03",

@@ -41402,6 +41402,11 @@
      }
     },
     "dinner": {
+     "kykyemekliste": {
+      "items": ["Şehriye Çorba / Mahluta Çorba","Şiş Köfte / Barbunya Yemeği","Sebzeli Bulgur Pilavı","Revani"],
+      "kcal": 1027,
+      "seen": "2026-12-03"
+     },
      "kykyurtmenu": {
       "items": ["Şehriye Çorba","Şiş Köfte","Sebzeli Bulgur Pilavı","Revani"],
       "seen": "2026-12-01"
@@ -41468,6 +41473,11 @@
      "kykyemekNet": {
       "items": ["Haşlanmış Yumurta","Patates Salatası","Sade Poğaça","Kaşar Peynir"],
       "seen": "2026-12-02"
+     },
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Salatası","Sade Poğaça","Kaşar Peynir"],
+      "kcal": 642,
+      "seen": "2026-12-03"
      }
     },
     "dinner": {
@@ -41485,6 +41495,11 @@
      "kykyemekNet": {
       "items": ["Ezogelin Çorba","Izgara Köfte","Şehriyeli Pirinç Pilavı","Yoğurt Tatlısı"],
       "seen": "2026-12-02"
+     },
+     "kykyemekliste": {
+      "items": ["Ezogelin Çorba / Sebze Çorba","Izgara Köfte / Biber Dolma + Yoğurt","Şehriyeli Pirinç Pilavı","Yoğurt Tatlısı"],
+      "kcal": 828,
+      "seen": "2026-12-03"
      }
     }
    },
@@ -41710,6 +41725,11 @@
    },
    "elazig": {
     "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Salatası","Sade Poğaça","Kaşar Peynir"],
+      "kcal": 642,
+      "seen": "2026-12-03"
+     },
      "kykyurtmenu": {
       "items": ["Haşlanmış Yumurta","Patates Salatası","Sade Poğaça","Kaşar Peynir"],
       "seen": "2026-12-01"
