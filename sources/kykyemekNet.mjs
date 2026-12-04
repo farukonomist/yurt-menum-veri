@@ -5,7 +5,7 @@
 // robots.txt sadece /wp-admin/'i kapatıyor.
 import * as cheerio from 'cheerio';
 import { toCitySlug } from '../lib/cities.mjs';
-import { monthOf, parseTurkishDate } from '../lib/dates.mjs';
+import { daysInMonth, monthOf, parseTurkishDate } from '../lib/dates.mjs';
 import { cleanText } from '../lib/record.mjs';
 import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
 
@@ -95,12 +95,16 @@ async function collect(ctx) {
   const month = monthOf(ctx.today);
   if (!ctx.months.includes(month)) return run.finish();
 
-  // Bu ayın menüsü elimizde olan illerin sayfası 12 saatte bir yeniden okunur (düzeltmeler için);
-  // menüsü henüz olmayan illere her çalışmada bakılır, yayınlandığı gün alınsın diye.
+  // Bu ayın menüsü elimizde tam olan illerin sayfası 12 saatte bir yeniden okunur (düzeltmeler için).
+  // Ay eksikse 3 saatte bir (çalışmalar 6 saat arayla geldiği için pratikte her çalışmada): site ayın ikinci
+  // yarısını sonradan ekleyebiliyor (5 Aralık 2026: 15–30 Aralık sonradan geldi, 12 saat beklemek yüzünden
+  // yayında yarım gün eksik kaldı). Menüsü hiç olmayan illere her çalışmada bakılır.
+  const fullMonth = daysInMonth(month) - 1; // site bazen ayın son gününü vermiyor (Aralık: 1–30)
   let skipped = 0;
   for (const { citySlug, theirSlug } of cities) {
     const key = `${source.id}|${citySlug}|${month}`;
-    if (ctx.storedDays(citySlug, month) > 0 && ctx.isFresh(key, 12)) {
+    const stored = ctx.storedDays(citySlug, month);
+    if (stored > 0 && ctx.isFresh(key, stored >= fullMonth ? 12 : 3)) {
       skipped += 1;
       continue;
     }

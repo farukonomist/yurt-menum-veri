@@ -248,6 +248,23 @@ describe('kykyemek.net', () => {
     assert.equal(recordsOf(result, 'istanbul').length, 2); // sadece bugünün sayfasından
     assert.equal(recordsOf(result, 'kayseri').length, 0);
   });
+
+  it('ayı tam olan ilin sayfasını 12 saat bekletir, ayı eksik olanı 3 saatte bir yeniden okur', async () => {
+    const base = 'https://kykyemek.net';
+    const http = fakeHttp({ [`${base}/today-menu/`]: { body: fixture('kykyemekNet/today-menu.html') } });
+    // Hepsine 5 saat önce bakılmış. Ankara'nın 31 günü var, Antalya'nın 14 günü, İstanbul'un hiç yok.
+    const tools = {
+      pick: (pages, n) => pages.slice(0, n),
+      markChecked() {},
+      isFresh: (key, hours) => 5 < hours,
+      storedDays: (citySlug) => ({ ankara: 31, antalya: 14 })[citySlug] ?? 0,
+      pageBudget: (n) => n,
+    };
+    await kykyemekNet.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31', today: '2026-12-05', tools }));
+    assert.ok(!http.requested.includes(`${base}/ankara/`));
+    assert.ok(http.requested.includes(`${base}/antalya/`));
+    assert.ok(http.requested.includes(`${base}/istanbul/`));
+  });
 });
 
 describe('kyk-yemek-api (GitHub)', () => {
