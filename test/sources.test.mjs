@@ -23,7 +23,7 @@ import { parseArchive, parseCityList, source as kykyurtmenu } from '../sources/k
 import { SOURCES } from '../sources/index.mjs';
 import { forbiddenText, parseSubmission, source as ogrenci } from '../sources/ogrenci.mjs';
 import { parseTokatMonth, source as tokat } from '../sources/tokat.mjs';
-import { source as yurtmenu } from '../sources/yurtmenu.mjs';
+import { parseDayPage as parseYurtmenuDay, source as yurtmenu } from '../sources/yurtmenu.mjs';
 import { ctxFor, fakeHttp, fixture, fixtureJson } from './helpers.mjs';
 
 const recordsOf = (result, citySlug) => result.records.filter((r) => r.citySlug === citySlug);
@@ -554,20 +554,70 @@ describe('kapalı ve kullanılmayan siteler', () => {
     assert.equal(open.status, 'needs-reader');
   });
 
-  it('yurtmenu.net hiç istenmez', async () => {
+});
+
+describe('yurtmenu.net (kykyemek.com kopyası, yedek)', () => {
+  it('günün sayfasını okur; verisi olmayan günde öğün almaz', () => {
+    const day = parseYurtmenuDay(fixture('yurtmenu/ankara-2026-12-04.html'));
+    assert.equal(day.date, '2026-12-04');
+    assert.deepEqual(day.meals.map((m) => [m.meal, m.items.length, m.calories]), [['breakfast', 7, 864], ['dinner', 6, 1500]]);
+    assert.deepEqual(day.meals[1].items.slice(0, 2), ['Tarhana Çorbası / Mısır Çorbası', 'Tavuk Şinitzel + Patates Püresi / Ispanak Kavurma']);
+    assert.deepEqual(parseYurtmenuDay(fixture('yurtmenu/van-2026-12-04.html')), { date: '2026-12-04', meals: [] });
+  });
+
+  it('verisi olan ilde bugünü ve yarını ister; kayıtlar asıl site (kykyemek) adına; tarihi tutmayan sayfa alınmaz', async () => {
+    const requested = [];
+    const http = {
+      setDelay() {},
+      report: () => ({}),
+      async get(url) {
+        requested.push(url);
+        const name = url.startsWith('https://yurtmenu.net/ankara?') ? 'ankara-2026-12-04' : 'van-2026-12-04';
+        return { ok: true, status: 200, body: fixture(`yurtmenu/${name}.html`), url };
+      },
+    };
+    // Ankara'nın bu ay verisi var (bugün + yarın); Van'ın yok (sadece bugün, haftada bir).
+    const tools = {
+      pick: (pages, n) => pages.filter((p) => ['ankara', 'van'].includes(p.citySlug)).slice(0, n),
+      markChecked() {},
+      isFresh: () => false,
+      storedDays: (citySlug) => (citySlug === 'ankara' ? 3 : 0),
+      pageBudget: (n) => n,
+    };
+    const result = await yurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31', today: '2026-12-04', tools }));
+    assert.deepEqual(requested, [
+      'https://yurtmenu.net/ankara?date=2026-12-04',
+      'https://yurtmenu.net/ankara?date=2026-12-05',
+      'https://yurtmenu.net/van?date=2026-12-04',
+    ]);
+    assert.deepEqual(result.records.map((r) => `${r.citySlug} ${r.date} ${r.meal} ${r.origin}`), [
+      'ankara 2026-12-04 breakfast kykyemek',
+      'ankara 2026-12-04 dinner kykyemek',
+    ]);
+    // Yarının sayfası bugünün tarihiyle geldi: alınmadı.
+    assert.ok(result.notes.some((n) => n.includes('ankara?date=2026-12-05') && n.includes('uyuşmuyor')));
+  });
+
+  it('çalışma başına en çok 12 sayfa; /api/ adresine hiç gitmez', async () => {
     const http = fakeHttp({});
-    const result = await yurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-02' }));
-    assert.equal(result.status, 'disabled');
-    assert.equal(http.requested.length, 0);
+    await yurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31', today: '2026-12-04' }));
+    assert.equal(http.requested.length, 12);
+    assert.ok(http.requested.every((url) => /^https:\/\/yurtmenu\.net\/[a-z]+\?date=2026-12-04$/.test(url)));
   });
 });
 
 describe('hepsini birlikte çalıştırma', () => {
   it('bir okuyucu çökerse diğerleri etkilenmez', async () => {
     const broken = { id: 'bozuk', name: 'Bozuk', homepage: 'https://bozuk.test', collect: async () => { throw new Error('sayfa değişti'); } };
-    const run = await collectAll({ sources: [broken, yurtmenu], http: fakeHttp({}), from: '2026-12-01', to: '2026-12-02', today: '2026-12-01' });
+    const closed = {
+      id: 'kapali',
+      name: 'Kapalı',
+      homepage: 'https://kapali.test',
+      collect: async () => ({ status: 'disabled', records: [], rejected: 0, problems: [], notes: ['bilerek kullanılmıyor'] }),
+    };
+    const run = await collectAll({ sources: [broken, closed], http: fakeHttp({}), from: '2026-12-01', to: '2026-12-02', today: '2026-12-01' });
     assert.equal(run.sources.bozuk.status, 'error');
     assert.match(run.sources.bozuk.notes[0], /sayfa değişti/);
-    assert.equal(run.sources.yurtmenu.status, 'disabled');
+    assert.equal(run.sources.kapali.status, 'disabled');
   });
 });
