@@ -7193,6 +7193,12 @@
      "kykyemekNet": {
       "items": ["Peynirli Omlet","Karışık Kızartma","Peynirli/Ispanaklı Börek","Labne Peynir","Siyah/Yeşil Zeytin"],
       "seen": "2026-12-01"
+     },
+     "yurtmenu": {
+      "items": ["Peynirli Omlet","Karışık Kızartma","Peynirli / Ispanaklı Börek","Labne Peyniri","Siyah / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-05"
      }
     },
     "dinner": {
@@ -7226,6 +7232,12 @@
      "kykyemekNet": {
       "items": ["Mercimek Çorbası/Kremalı Sebze Çorbası","Ankara Tava/Karışık Dolma+Yoğurt","Barbunya Pilaki","Hoşaf-Komposto"],
       "seen": "2026-12-01"
+     },
+     "yurtmenu": {
+      "items": ["Mercimek Çorbası / Kremalı Sebze Çorbası","Ankara Tava / Karışık Dolma + Yoğurt","Barbunya Pilaki","Hoşaf-Komposto","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-05"
      }
     }
    },

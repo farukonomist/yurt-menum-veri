@@ -1,6 +1,6 @@
 # Menü kapsamı
 
-Son kontrol: 2026-12-04 22:20 (UTC) · Bugün: 2026-12-05 · Aralık: 2026-12-01 → 2026-12-31
+Son kontrol: 2026-12-04 22:36 (UTC) · Bugün: 2026-12-05 · Aralık: 2026-12-01 → 2026-12-31
 
 - Bugün menüsü olan il: **61/81**
 - Aralıkta en az bir günü olan il: **61/81**
@@ -103,10 +103,10 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Tokat KYK Menü (GitHub) | ok | 62 | 0.989 |  |
 | kykyemekmenu.com | stale | 0 | — | Sitedeki menüler eski (2026-09-14); diğer sayfalar istenmedi. |
 | kykyemekliste.com | ok | 20 | 0.988 | Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda. |
-| kykyemek.com | ok | 248 | 0.998 | 30 sayfa yakın zamanda okunduğu için tekrar istenmedi. |
-| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 69 sayfa sonraki çalışmalarda. |
+| kykyemek.com | ok | 31 | 0.998 | 37 sayfa yakın zamanda okunduğu için tekrar istenmedi. |
+| yurtmenu.net | ok | 2 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 57 sayfa sonraki çalışmalarda. |
 | Manisa KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | GSB Manisa Kula KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | Isparta KYK Menü (GitHub) | ok | 31 | 0.939 |  |
-| kykgunlukyemek (GitHub) | ok | 45 | — | Bu çalışmada 38 il dosyasının 20 tanesi okundu; kalanlar sonraki çalışmalarda. |
+| kykgunlukyemek (GitHub) | stale | 0 | — | İlk 3 il dosyasında istenen günlerden menü yok; depo güncellenmiyor olabilir, bu çalışmada bırakıldı. |
 | Öğrenci gönderimi | empty | 0 | — |  |
