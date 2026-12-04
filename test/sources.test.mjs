@@ -5,6 +5,7 @@ import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { describe, it } from 'node:test';
 import { collectAll } from '../lib/collect.mjs';
+import { decide } from '../lib/compare.mjs';
 import { kepceItems, parseKepceCities, parseKepceDays, parseKepceRange, source as kepce } from '../sources/kepce.mjs';
 import { parseCities, parseDates, parseWeek, source as kykmenu } from '../sources/kykmenu.mjs';
 import { parseKykYemekApi, source as kykYemekApi } from '../sources/kykYemekApi.mjs';
@@ -14,6 +15,9 @@ import {
   parseTitle as parseKykyemekTitle,
   source as kykyemek,
 } from '../sources/kykyemek.mjs';
+import { parseIspartaFile, source as isparta } from '../sources/isparta.mjs';
+import { parseCityFile as parseKgyCity, parseIndex as parseKgyIndex, source as kykgunlukyemek } from '../sources/kykgunlukyemek.mjs';
+import { kulaSource as manisaKula, onurkanFile, parseArdaPage, parseOnurkanMonth, shortenDishName, source as manisa, upperCalories } from '../sources/manisa.mjs';
 import { probeSource } from '../sources/_probe.mjs';
 import { mergeRows, parseCityLinks, parseMenuPage, source as kykyemekliste } from '../sources/kykyemekliste.mjs';
 import { pickForThisRun } from '../lib/source.mjs';
@@ -305,6 +309,183 @@ describe('Tokat (GitHub)', () => {
     assert.equal(result.status, 'ok');
     assert.equal(result.records.length, 6);
     assert.ok(result.records.every((r) => r.origin === null));
+  });
+});
+
+describe('Manisa (iki GitHub deposu)', () => {
+  const ONURKAN = 'https://raw.githubusercontent.com/Onurkan-Demir/kyk_yemek/main';
+  const ARDA = 'https://raw.githubusercontent.com/ArdaaaU/KykYemek/main/index.html';
+
+  it('aylık dosyanın adı Türkçe ay adından', () => {
+    assert.equal(onurkanFile('2026-12'), 'aralik-2026.js');
+    assert.equal(onurkanFile('2027-01'), 'ocak-2027.js');
+  });
+
+  it('kalori aralığının üst sınırını alır', () => {
+    assert.equal(upperCalories('1055–1235 kcal'), 1235);
+    assert.equal(upperCalories('1000-1170'), 1170);
+    assert.equal(upperCalories('835'), 835);
+    assert.equal(upperCalories(''), null);
+  });
+
+  it('Onurkan-Demir: çorbaları ve ana yemekleri seçmeli birleştirir, su/ekmeği çevirir, çayı atlar', () => {
+    const records = parseOnurkanMonth(fixture('manisa/aralik-2026.js'), '2026-12');
+    assert.equal(records.length, 4);
+    const dinner = records.find((r) => r.date === '2026-12-01' && r.meal === 'dinner');
+    assert.deepEqual(dinner.items, [
+      'Tarhana çorba / Yoğurt çorba',
+      'Çıtır tavuk burger / Karnabahar kızartması',
+      'Fırın makarna',
+      'Kaşık salata / ayran',
+      '500 ml Su',
+      'Çeyrek Ekmek',
+    ]);
+    assert.equal(dinner.calories, 1235);
+    const breakfast = records.find((r) => r.date === '2026-12-01' && r.meal === 'breakfast');
+    assert.ok(!breakfast.items.some((item) => /çay/i.test(item)));
+    assert.equal(breakfast.calories, 1005);
+  });
+
+  it('Onurkan-Demir: tarif parantezlerini ve uzun notları atar, kısa notları bırakır', () => {
+    assert.equal(shortenDishName('Çıtır tavuk burger (hamburger ekmeği + 50 g patates kızartması + domates + marul)'), 'Çıtır tavuk burger');
+    assert.equal(shortenDishName('Mücver (yoğurt ile)'), 'Mücver (yoğurt ile)');
+    assert.equal(shortenDishName('Pişi + havuç + turp + yeşillik (roka / maydanoz)'), 'Pişi + havuç + turp + yeşillik (roka / maydanoz)');
+    assert.equal(shortenDishName('Peynirli Omlet veya Sebzeli Omlet (HER İKİ ALTERNATİF DE ÇIKARILACAK)'), 'Peynirli Omlet veya Sebzeli Omlet');
+    // Kaynakta kapanmamış parantez (28 Aralık 2026)
+    assert.equal(
+      shortenDishName('Ekmek arası köfte (ekmek veya lavaş + domates + 50 g patates kızartması / ekmek arası tavuk ızgara (ekmek veya lavaş + domates'),
+      'Ekmek arası köfte / ekmek arası tavuk ızgara'
+    );
+  });
+
+  it('Onurkan-Demir: dosyadaki başka ayın günlerini almaz, bozuk dosyada boş döner', () => {
+    assert.equal(parseOnurkanMonth(fixture('manisa/aralik-2026.js'), '2026-11').length, 0);
+    assert.equal(parseOnurkanMonth('const KYK_MENU_DATA = { bozuk', '2026-12').length, 0);
+  });
+
+  it('ArdaaaU: bütün alanları sırayla okur (s ve y dahil), akşamda iki ana yemeği seçmeli birleştirir', () => {
+    const records = parseArdaPage(fixture('manisa/kula.html'));
+    assert.equal(records.length, 4);
+    const dinner = records.find((r) => r.date === '2026-12-01' && r.meal === 'dinner');
+    assert.deepEqual(dinner.items, [
+      'Tarhana Çorba / Yoğurt Çorba',
+      'Çıtır Tavuk Burger (Patates Kızartması İle) / Karnabahar Kızartması',
+      'Fırın Makarna',
+      'Kaşık Salata / Ayran',
+      '500 ml Su',
+    ]);
+    assert.equal(dinner.calories, 1235);
+    const breakfast = records.find((r) => r.date === '2026-12-05' && r.meal === 'breakfast');
+    assert.deepEqual(breakfast.items, ['Peynirli Omlet', 'Menemen Sosu', 'Pişi + Havuç-Turp-Yeşillik', 'Labne Peynir', 'Zeytin', 'Çeyrek Ekmek']);
+  });
+
+  it('ArdaaaU: gün adı tarihle uyuşmayan satırı (eski yılın sayfası) almaz', () => {
+    const lastYear = fixture('manisa/kula.html').replaceAll('Aralık 2026', 'Aralık 2025');
+    assert.equal(parseArdaPage(lastYear).length, 0);
+  });
+
+  it('iki depo aynı menüyü veriyor: karar motoru ikisini aynı menü sayar', () => {
+    const a = parseOnurkanMonth(fixture('manisa/aralik-2026.js'), '2026-12');
+    const b = parseArdaPage(fixture('manisa/kula.html'));
+    for (const record of a) {
+      const other = b.find((r) => r.date === record.date && r.meal === record.meal);
+      const decision = decide([
+        { source: 'manisa', items: record.items },
+        { source: 'manisaKula', items: other.items },
+      ]);
+      assert.deepEqual(decision.voters.sort(), ['manisa', 'manisaKula'], `${record.date} ${record.meal}`);
+      assert.equal(decision.chosen.source, 'manisaKula'); // yazımı düzgün olan gösterilir
+    }
+  });
+
+  it('okuyucular: henüz eklenmemiş ayı (404) hata saymaz, sadece istenen günleri yazar', async () => {
+    const http = fakeHttp({ [`${ONURKAN}/aralik-2026.js`]: { body: fixture('manisa/aralik-2026.js') }, [ARDA]: { body: fixture('manisa/kula.html') } });
+    const ctx = ctxFor({ http, from: '2026-12-02', to: '2027-01-10' });
+    const first = await manisa.collect(ctx);
+    assert.equal(first.status, 'ok');
+    assert.deepEqual([...new Set(first.records.map((r) => r.date))], ['2026-12-05']);
+    assert.ok(http.requested.includes(`${ONURKAN}/ocak-2027.js`));
+    const second = await manisaKula.collect(ctx);
+    assert.equal(second.status, 'ok');
+    assert.equal(second.records.length, 2);
+  });
+
+  it('ArdaaaU sayfası eski ayda kalmışsa durum "stale"', async () => {
+    const http = fakeHttp({ [ARDA]: { body: fixture('manisa/kula.html') } });
+    const result = await manisaKula.collect(ctxFor({ http, from: '2027-01-01', to: '2027-01-31' }));
+    assert.equal(result.status, 'stale');
+  });
+});
+
+describe('Isparta (Syrblo, GitHub)', () => {
+  const URL = 'https://raw.githubusercontent.com/Syrblo/telegram-kyk-menu-botu/main/kyk_yemek.json';
+
+  it('yılı tarih aralığından bulur, gün adı satırını atar', () => {
+    const { records, wrongWeekday } = parseIspartaFile(fixtureJson('isparta/kyk_yemek.json'), '2026-12-01', '2026-12-31');
+    assert.equal(records.length, 5);
+    assert.equal(wrongWeekday, 0);
+    assert.deepEqual(records.find((r) => r.date === '2026-12-03').items, [
+      'Şehriye Çorba / Toyga Çorba',
+      'Karnıyarık / Tavuk Haşlama (Kemikli) / Havuçlu Bezelye Yemeği',
+      'Domatesli Bulgur Pilavı',
+      'Akdeniz Salata',
+      'Çeyrek Ekmek',
+      '500 ml Su',
+    ]);
+    assert.ok(records.every((r) => r.citySlug === 'isparta' && r.meal === 'dinner'));
+  });
+
+  it('gün adı tarihle uyuşmuyorsa (geçen yılın dosyası) ya da hiç yazılmamışsa almaz', () => {
+    const lastYear = parseIspartaFile(fixtureJson('isparta/kyk_yemek.json'), '2025-12-01', '2025-12-31');
+    assert.equal(lastYear.records.length, 0);
+    assert.equal(lastYear.wrongWeekday, 5);
+    const noWeekday = parseIspartaFile({ '12-03': 'Mercimek Çorba\nPilav' }, '2026-12-01', '2026-12-31');
+    assert.equal(noWeekday.records.length, 0);
+  });
+
+  it('dosyanın hiçbir günü doğrulanamazsa durum "stale"', async () => {
+    const http = fakeHttp({ [URL]: { body: fixtureJson('isparta/kyk_yemek.json') } });
+    const result = await isparta.collect(ctxFor({ http, from: '2025-12-01', to: '2025-12-31' }));
+    assert.equal(result.status, 'stale');
+    assert.equal(result.records.length, 0);
+    const now = await isparta.collect(ctxFor({ http, from: '2026-12-03', to: '2026-12-31' }));
+    assert.equal(now.status, 'ok');
+    assert.equal(now.records.length, 3);
+  });
+});
+
+describe('kykgunlukyemek (kykyemekliste kopyası, GitHub)', () => {
+  const BASE = 'https://raw.githubusercontent.com/ramazanberatyildiz-create/kykgunlukyemek/main/data';
+
+  it('il listesini ve il dosyasını okur', () => {
+    assert.deepEqual(parseKgyIndex(fixtureJson('kykgunlukyemek/index.json')).map((c) => c.citySlug), ['ankara', 'isparta', 'istanbul']);
+    const records = parseKgyCity(fixtureJson('kykgunlukyemek/isparta.json'), 'isparta');
+    assert.equal(records.length, 4);
+    assert.equal(records[0].calories, 558);
+    // Dosyadaki il istenen il değilse hiçbir şey alınmaz.
+    assert.equal(parseKgyCity(fixtureJson('kykgunlukyemek/isparta.json'), 'ankara').length, 0);
+  });
+
+  it('kayıtlar kykyemekliste adına sayılır (ayrı oy değil), bağlantı kykyemekliste sayfası', async () => {
+    const http = fakeHttp({
+      [`${BASE}/index.json`]: { body: fixtureJson('kykgunlukyemek/index.json') },
+      [`${BASE}/isparta.json`]: { body: fixtureJson('kykgunlukyemek/isparta.json') },
+    });
+    const result = await kykgunlukyemek.collect(ctxFor({ http, from: '2026-11-25', to: '2026-12-10' }));
+    assert.equal(result.status, 'ok');
+    assert.equal(result.records.length, 4);
+    assert.ok(result.records.every((r) => r.origin === 'kykyemekliste'));
+    assert.equal(result.records.find((r) => r.meal === 'dinner').url, 'https://kykyemekliste.com/isparta/aksam');
+  });
+
+  it('il dosyaları eski kalmışsa ilk birkaç dosyadan sonra bırakır', async () => {
+    const isp = fixtureJson('kykgunlukyemek/isparta.json');
+    const routes = { [`${BASE}/index.json`]: { body: fixtureJson('kykgunlukyemek/index.json') } };
+    for (const slug of ['ankara', 'isparta', 'istanbul']) routes[`${BASE}/${slug}.json`] = { body: { ...isp, slug } };
+    const http = fakeHttp(routes);
+    const result = await kykgunlukyemek.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31' }));
+    assert.equal(result.status, 'stale');
+    assert.equal(result.records.length, 0);
   });
 });
 

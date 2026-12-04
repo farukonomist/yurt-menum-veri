@@ -18,6 +18,10 @@ Bu resmî bir KYK/GSB projesi değildir. Menüler bilgi amaçlıdır; yemekhaned
 | [kykyemekliste.com](https://kykyemekliste.com) | İl ve öğün sayfalarındaki gömülü veri | |
 | [kykyemek.com](https://kykyemek.com) | Ana sayfa, sitenin kendi il seçimi çereziyle | 19 il; her il ve öğün için ayın tamamı. Menü adresi isteklerimizi kabul etmiyor (401), ona gidilmez. |
 | [yurtmenu.net](https://yurtmenu.net) | Günlük il sayfaları (robots.txt'nin kapattığı `/api/` adresine gidilmez) | kykyemek.com'un kopyası; yedek olarak okunur, menüler kykyemek.com adına sayılır. |
+| [Manisa KYK Menü](https://github.com/Onurkan-Demir/kyk_yemek) | GitHub'daki aylık dosyalar | Sadece Manisa. |
+| [GSB Manisa Kula KYK Menü](https://github.com/ArdaaaU/KykYemek) | GitHub'daki sayfaya gömülü veri | Sadece Manisa; menüsü Manisa'nın genel listesiyle aynı. |
+| [Isparta KYK Menü](https://github.com/Syrblo/telegram-kyk-menu-botu) | GitHub'daki JSON dosyası | Sadece Isparta akşam yemeği. Tarihlerde yıl olmadığı için gün adı tarihle uyuşmayan günler alınmaz. |
+| [kykgunlukyemek](https://github.com/ramazanberatyildiz-create/kykgunlukyemek) | GitHub'daki il dosyaları | kykyemekliste.com'un kopyası; menüler kykyemekliste.com adına sayılır. |
 | ogrenciyemek.com | Kullanılmıyor | Menüsü olmayan illerde başka bir ilin menüsünü gösteriyor (4 Aralık 2026'da gözlendi); bu tür veri gerçek il menüsü gibi gösterilmez. |
 | Öğrenci gönderimi | Bu depodaki `gonderimler/` klasörü | Öğrencilerin uygulamadan e-postayla gönderdiği yurt panosu fotoğraflarından elle aktarılır, eklenmeden önce kontrol edilir. Fotoğraflar ve gönderen bilgileri depoda tutulmaz. |
 

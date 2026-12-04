@@ -1,0 +1,47 @@
+{
+  "city": "Isparta",
+  "slug": "isparta",
+  "updatedAt": "2026-11-26T02:49:42.983274+00:00",
+  "menus": {
+    "2026-11-28": {
+      "kahvalti": {
+        "items": [
+          "Haşlanmış Yumurta",
+          "Salçalı ve Kekik Soslu Sucuk",
+          "Peynirli / Ispanaklı Börek",
+          "Labne Peynir"
+        ],
+        "calories": 558
+      },
+      "aksam": {
+        "items": [
+          "Yüksük Çorba / Mercimek Çorba",
+          "Macar Gulaş / Çıtır Tavuk Pane / Taze Fasulye",
+          "Sebzeli Bulgur Pilavı",
+          "Yoğurt"
+        ],
+        "calories": 820
+      }
+    },
+    "2026-11-29": {
+      "kahvalti": {
+        "items": [
+          "Menemen",
+          "Patates Kızartması",
+          "Peynirli Milföy Börek",
+          "Beyaz Peynir"
+        ],
+        "calories": 748
+      },
+      "aksam": {
+        "items": [
+          "Ezogelin Çorba / Cennet Çorba",
+          "Kremalı Mantarlı Tavuk / Biber / Patlıcan / Kabak Dolma",
+          "Köri Soslu Makarna",
+          "Haydari"
+        ],
+        "calories": 864
+      }
+    }
+  }
+}
