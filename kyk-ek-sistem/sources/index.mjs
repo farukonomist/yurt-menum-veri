@@ -1,4 +1,4 @@
-// Ek sistemin bütün otomatik kaynak okuyucuları (15 bağımsız/tamamlayıcı okuyucu).
+// Ek sistemin bütün otomatik kaynak okuyucuları (14 bağımsız/tamamlayıcı okuyucu).
 import { source as localArchive } from './localMonthsArchive.mjs';
 import { source as kepce } from './kepceUnlocked.mjs';
 import { source as kykyemek } from './kykyemekHtml.mjs';
@@ -12,7 +12,9 @@ import { source as kykmenu } from './kykmenuSmart.mjs';
 import { source as kykyemekNet } from './kykyemekNetFull.mjs';
 import { source as kykyemekliste } from './kykyemeklisteTargeted.mjs';
 import { source as kykyurtmenu } from './kykyurtmenuArchive.mjs';
-import { source as githubDiscovery } from './githubDiscovery.mjs';
+// githubDiscovery (GitHub'da "<il>-kyk-menu" adlı depoları kendiliğinden kaynak yapan okuyucu) 4 Aralık 2026'da
+// kaldırıldı: herkes sahte bir depo açıp uygulamaya menü sokabiliyordu ve bu depolar "Tokat KYK Menü" adıyla
+// gösteriliyordu. Tokat'ı ana toplayıcı zaten okuyor; yeni il depoları elle incelenip eklenir.
 
 export const SOURCES = Object.freeze([
   localArchive,
@@ -29,7 +31,6 @@ export const SOURCES = Object.freeze([
   kykyemekliste,
   kykyurtmenu,
   kepce,
-  githubDiscovery,
 ]);
 
 export const SOURCE_CATALOG = new Map([

@@ -86,8 +86,9 @@ jobs:
           done
           exit 1
 
+      # İkisinden biri bile bozulursa çalışma kırmızı biter ve GitHub e-posta atar.
       - name: Toplama sorunu varsa uyar
-        if: ${{ steps.topla.outcome == 'failure' && steps.ek_topla.outcome == 'failure' }}
+        if: ${{ steps.topla.outcome == 'failure' || steps.ek_topla.outcome == 'failure' }}
         run: |
           echo "::error::Toplama hata verdi ya da yeni menü dosyası yayımlanmadı. Ayrıntı için data/status.json dosyasına bakın."
           exit 1
