@@ -66,8 +66,8 @@
    "ankara": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -114,8 +114,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kapya Biberli Omlet","Salçalı Sosis","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kapya Biberli Omlet","Salçalı Sosis","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -233,8 +233,8 @@
    "bolu": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -317,8 +317,8 @@
    "canakkale": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -348,6 +348,22 @@
      "kykyemekNet": {
       "items": ["Terbiyeli Şehriye Çorba/Mahluta Çorba","Tavuk Fajita/Et Fajita/İmam Bayıldı","Spagetti Napoliten","Çoban Salata"],
       "seen": "2026-12-01"
+     }
+    }
+   },
+   "corum": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Kaşarlı Omlet","Sosis Kızartma","Dere Otlu Poğaça","Beyaz Peynir"],
+      "kcal": 957,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Mahluta Çorba / Mısır Çorba","Tavuk Şinitzel + Sebze Sote / Mevsim Türlü","Salçalı Makarna","Karnabahar Brokoli Salatası"],
+      "kcal": 1274,
+      "seen": "2026-12-04"
      }
     }
    },
@@ -444,7 +460,9 @@
    "erzurum": {
     "breakfast": {
      "kepce": {
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 960,
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -479,8 +497,8 @@
    "eskisehir": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -517,8 +535,8 @@
    "gaziantep": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -535,8 +553,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Süzme Mercimek Çorba / Salçalı Arpa Şehriye Çorbası","Tavuk Kavurma (Patates Püresi İle) / Sebze Graten","Kekikli Köri Soslu Makarna","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Süzme Mercimek Çorba / Salçalı Arpa Şehriye Çorbası","Tavuk Kavurma (Patates Püresi ile) / Sebze Graten","Kekikli Köri Soslu Makarna","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -552,11 +570,36 @@
      }
     }
    },
+   "giresun": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Kaşarlı Omlet","Sosis Kızartma","Dere Otlu Poğaça","Beyaz Peynir"],
+      "kcal": 957,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Mercimek Çorba / Domates Çorba","Şehriyeli Çıtır Tavuk / Bezelye Yemeği","Salçalı Makarna","Karnabahar Brokoli Salata"],
+      "kcal": 1040,
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "hatay": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Kaşarlı Omlet","Sosis Kızartma","Dere Otlu Poğaça","Beyaz Peynir"],
+      "kcal": 957,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "isparta": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -593,8 +636,8 @@
    "istanbul": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -636,8 +679,8 @@
    "izmir": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kavurma","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kavurma","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -673,8 +716,8 @@
    "kahramanmaras": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -691,8 +734,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Dövmeli Mercimek / Terb. Arpa Şehriye","Körili Mantarlı Tavuk Sote (100 G Et)","Tereyağlı Penne Makarna","Karışık Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Dövmeli Mercimek / Terb. Arpa Şehriye","Körili Mantarlı Tavuk Sote (100 g Et)","Tereyağlı Penne Makarna","Karışık Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -711,8 +754,8 @@
    "karabuk": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -814,7 +857,8 @@
    "kirklareli": {
     "breakfast": {
      "kepce": {
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -850,8 +894,8 @@
    "konya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -868,8 +912,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Kremalı Sebze Çorbası","Tavuk Sarma (Ispanak Ve Kaşar Dolgulu) + Fırın Sebze / Lahana Sarma + Yoğurt","Salçalı Makarna","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Kremalı Sebze Çorbası","Tavuk Sarma (Ispanak ve Kaşar Dolgulu) + Fırın Sebze / Lahana Sarma + Yoğurt","Salçalı Makarna","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -972,8 +1016,8 @@
    "sakarya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -1038,8 +1082,8 @@
    "sivas": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -1119,8 +1163,8 @@
    "trabzon": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 960,
       "seen": "2026-12-03"
      },
@@ -1601,6 +1645,22 @@
      }
     }
    },
+   "corum": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kavurması","Simit","Çeçil Peyniri"],
+      "kcal": 692,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Ezogelin Çorba / Tutmaç Çorba","Etsiz Kuru Fasulye / İmam Bayıldı","Şehriyeli Pirinç Pilavı","Cevizli Baklava / Turşu"],
+      "kcal": 852,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "denizli": {
     "breakfast": {
      "kykYemekApi": {
@@ -1794,8 +1854,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Alaca Çorba / Yayla Çorbası","Acılı Nohut / Çiğ Köfte / Karışık Kızartma Dürümü (Piyaz + Cips Ve Süs Biber Turşusu İle)","Karışık Salata","Cevizli Baklava","Karışık Turşu","Ayran","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Alaca Çorba / Yayla Çorbası","Acılı Nohut / Çiğ Köfte / Karışık Kızartma Dürümü (Piyaz + Cips ve Süs Biber Turşusu ile)","Karışık Salata","Cevizli Baklava","Karışık Turşu","Ayran","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -1808,6 +1868,31 @@
      "kykyemekNet": {
       "items": ["Alaca Çorba/Yayla Çorbası","Acılı Nohut/Çiğ Köfte/Karışık Kızartma Dürümü(Piyaz+Cips Ve Süs Biber Turşusu İle)","Karışık Salata","Cevizli Baklava","Karışık Turşu","Ayran"],
       "seen": "2026-12-01"
+     }
+    }
+   },
+   "giresun": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kavurması","Simit","Yöresel Peynir"],
+      "kcal": 662,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Ezogelin Çorba / Sebze Çorba","Etle Nohut Yemeği / Karışık Sebze Graten","Pirinç Pilavı","Turşu"],
+      "kcal": 675,
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "hatay": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kavurması","Simit","Çörek Otlu Sepet Peynir"],
+      "kcal": 542,
+      "seen": "2026-12-04"
      }
     }
    },
@@ -1981,8 +2066,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Kremalı Tavuk Çorbası","Nohut Yemeği / Mevsim Türlü","Tereyağlı Pirinç Pilavı","Baklava-Kadayıf(Cevizli / Fındıklı)","Turşu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Kremalı Tavuk Çorbası","Nohut Yemeği / Mevsim Türlü","Tereyağlı Pirinç Pilavı","Baklava-Kadayıf(cevizli / Fındıklı)","Turşu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -2088,7 +2173,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Mercimek Çorbası","Etsiz Kuru Fasulye / Yoğurtlu Karnabahar Kızartması","Şehriye Pirinç Pilavı","Cevizli Baklava","Karışık Turşu(Susuz)","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Mercimek Çorbası","Etsiz Kuru Fasulye / Yoğurtlu Karnabahar Kızartması","Şehriye Pirinç Pilavı","Cevizli Baklava","Karışık Turşu(susuz)","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -2140,8 +2226,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Yayla Çorbası / Tarhana Çorba","Nohut Yemeği / Patlıcan Çığırtma","Şehriyeli Pirinç Pilavı","Kadayıf(Cevizli / Fındıklı)","Turşu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Yayla Çorbası / Tarhana Çorba","Nohut Yemeği / Patlıcan Çığırtma","Şehriyeli Pirinç Pilavı","Kadayıf(cevizli / Fındıklı)","Turşu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -2424,8 +2510,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Şehriyeli Tavuk Suyu Çorba","Nohut Yemeği Veya Fırında Nohut Tava / Mantı","Salçalı Bulgur Pilavı / Tepsi Böreği","Cevizli Baklava","Turşu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Şehriyeli Tavuk Suyu Çorba","Nohut Yemeği veya Fırında Nohut Tava / Mantı","Salçalı Bulgur Pilavı / Tepsi Böreği","Cevizli Baklava","Turşu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -2906,11 +2992,23 @@
     }
    },
    "corum": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Sucuklu Omlet","Mevsim Sebzeleri Söğüş","Çikolatalı Milföy Börek","Kaşar Peynir"],
+      "kcal": 340,
+      "seen": "2026-12-04"
+     }
+    },
     "dinner": {
      "kykmenu": {
       "items": ["←Çorum KYK Yemek Listesi","- Kahvaltı Menüsü","KahvaltıAkşam"],
       "kcal": 540,
       "seen": "2026-12-03"
+     },
+     "kykyemekliste": {
+      "items": ["Yayla Çorba / Sebze Çorba","İzmir Köfte / Fırın Tavuk Pirzola / Patates Köftesi","Peynirli Makarna","Karışık Salata"],
+      "kcal": 778,
+      "seen": "2026-12-04"
      }
     }
    },
@@ -3154,11 +3252,32 @@
     }
    },
    "giresun": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Sucuklu Omlet","Mevsim Sebzeleri Söğüş","Çikolatalı Milföy Börek","Kaşar Peynir"],
+      "kcal": 515,
+      "seen": "2026-12-04"
+     }
+    },
     "dinner": {
      "kykmenu": {
       "items": ["←Giresun KYK Yemek Listesi","- Kahvaltı Menüsü","KahvaltıAkşam"],
       "kcal": 540,
       "seen": "2026-12-03"
+     },
+     "kykyemekliste": {
+      "items": ["Mercimek Çorba / Tarhana Çorba","Tavuk Fajita / Ispanak Yemeği","Salçalı Bulgur Pilavı","Karışık Salata"],
+      "kcal": 730,
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "hatay": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Sucuklu Omlet","Peynirli Milföy Börek","Kaşar Peynir","Mevsim Sebzeleri Söğüş"],
+      "kcal": 340,
+      "seen": "2026-12-04"
      }
     }
    },
@@ -3311,8 +3430,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Erişteli Yeşil Mercimek / Yayla Çorbası","İzmir Köfte / Ratatuy","Şehriyeli Bulgur Pilavı","Havuç Aysberg Salata( + Mor Lahana Turşusu İle)","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Erişteli Yeşil Mercimek / Yayla Çorbası","İzmir Köfte / Ratatuy","Şehriyeli Bulgur Pilavı","Havuç Aysberg Salata( + Mor Lahana Turşusu ile)","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -3458,7 +3577,8 @@
    "kirklareli": {
     "breakfast": {
      "kepce": {
-      "items": ["Sucuklu Omlet","Söğüş(Lahana-Havuç-Turp)","Peynirli Milföy Böreği","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Sucuklu Omlet","Söğüş(lahana-Havuç-Turp)","Peynirli Milföy Böreği","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-03"
      },
@@ -3515,8 +3635,8 @@
    "konya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Sucuklu Omlet","Mevsim Sebzeleri Söğüş","Milföy Börek(Çikolatalı)","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Sucuklu Omlet","Mevsim Sebzeleri Söğüş","Milföy Börek(çikolatalı)","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -4349,6 +4469,22 @@
      }
     }
    },
+   "corum": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kızartması","Karışık Pizza","Beyaz Peynir"],
+      "kcal": 770,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Şehriye Çorba / Düğün Çorba","Tavuk Döner / Bezelye Yemeği","Tel Şehriyeli Pirinç Pilavı","Ayran"],
+      "kcal": 911,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "denizli": {
     "breakfast": {
      "kykyemekNet": {
@@ -4549,6 +4685,31 @@
      }
     }
    },
+   "giresun": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kızartması","Karışık Pizza","Beyaz Peynir"],
+      "kcal": 770,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Ezogelin Çorba / Erişteli Yeşil Mercimek Çorba","Köri Soslu Tavuk / Karışık Dolma","Domates Soslu Makarna","Haydari"],
+      "kcal": 722,
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "hatay": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Haşlanmış Yumurta","Patates Kızartması","Karışık Pizza","Beyaz Peynir"],
+      "kcal": 770,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "isparta": {
     "breakfast": {
      "kepce": {
@@ -4569,8 +4730,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Domates Çorba / Tutmaç Çorba","Beşamel Soslu tavuk / Kabak Mücver + Yoğurt","Cevizli Erişte","Acılı Ezme","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Domates Çorba / Tutmaç Çorba","Beşamel Soslu Tavuk / Kabak Mücver + Yoğurt","Cevizli Erişte","Acılı Ezme","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -4683,8 +4844,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ekşili Çorba / Lebeniye Çorba","Kemikli Tavuk Pirzola (150 G Et + Köz Sebze İle) / Mücver","Spagetti Napoliten","Haydari","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ekşili Çorba / Lebeniye Çorba","Kemikli Tavuk Pirzola (150 g Et + Köz Sebze ile) / Mücver","Spagetti Napoliten","Haydari","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -4852,8 +5013,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Şehriye Çorbası / Anadolu Çorba","Beşamel Soslu tavuk / Karnabahar Kızartması + Yoğurt","Soslu Makarna","Sebzeli Kuskus Salatası(Dereotlu)","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Şehriye Çorbası / Anadolu Çorba","Beşamel Soslu Tavuk / Karnabahar Kızartması + Yoğurt","Soslu Makarna","Sebzeli Kuskus Salatası(dereotlu)","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -5553,6 +5714,22 @@
      }
     }
    },
+   "corum": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Peynirli Omlet","Karışık Kızartma","Pişi","Labne Peynir"],
+      "kcal": 787,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Tarhana Çorba / Mantar Çorba","Et Çökertme / Tavuk Çökertme / Taze Fasulye","Soslu Spagetti","Cacık"],
+      "kcal": 960,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "denizli": {
     "breakfast": {
      "kykyemekNet": {
@@ -5751,6 +5928,31 @@
      }
     }
    },
+   "giresun": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Peynirli Omlet","Karışık Kızartma","Pişi","Labne Peynir"],
+      "kcal": 787,
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kykyemekliste": {
+      "items": ["Mercimek Çorba / Toyga Çorba","Et Sote / Tavuk Sote / Mevsim Türlü","Pirinç Pilavı","Cacık"],
+      "kcal": 811,
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "hatay": {
+    "breakfast": {
+     "kykyemekliste": {
+      "items": ["Peynirli Omlet","Karışık Kızartma","Pişi","Labne Peynir"],
+      "kcal": 787,
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "isparta": {
     "breakfast": {
      "kepce": {
@@ -5886,8 +6088,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Süzme Mercimek Çorba / Mısır Çorba","Elbistan Tava (90 G Et) / Bezelye Yemeği","Şehriyeli Pirinç Pilavı","Cacık","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Süzme Mercimek Çorba / Mısır Çorba","Elbistan Tava (90 g Et) / Bezelye Yemeği","Şehriyeli Pirinç Pilavı","Cacık","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -6749,8 +6951,8 @@
    "eskisehir": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Haşlanmış Yumurta","Menemen(Yumurtasız)","Peynirli Börek / Ispanaklı Börek","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Haşlanmış Yumurta","Menemen(yumurtasız)","Peynirli Börek / Ispanaklı Börek","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-03"
      },
@@ -6804,8 +7006,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Alaca Çorba / Yoğurtlu Tarhana Çorba","Tavuk Çöp Şiş (Tavuk Sarmadan Yapılacaktır)(Elma Dilim Patates İle) / Ekşili Ufak Köfte","Yoğurtlu Makarna","Çikolatalı Islak Kek","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Alaca Çorba / Yoğurtlu Tarhana Çorba","Tavuk Çöp Şiş (Tavuk Sarmadan Yapılacaktır)(elma Dilim Patates ile) / Ekşili Ufak Köfte","Yoğurtlu Makarna","Çikolatalı Islak Kek","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -6951,8 +7153,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Kaşarlı Domates Çorbası / Tarhana Çorba","Tavuk Fajita (100 G Et + Küp Patates İle) / Bamya Yemeği","Mercimekli Bulgur Pilavı","Muzlu Çikolatalı Yaş Pasta","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Kaşarlı Domates Çorbası / Tarhana Çorba","Tavuk Fajita (100 g Et + Küp Patates ile) / Bamya Yemeği","Mercimekli Bulgur Pilavı","Muzlu Çikolatalı Yaş Pasta","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -7472,8 +7674,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Sebzeli Omlet(Maydanoz + Dereotu + Taze Soğan)","Patates Salatası","Zeytinli Açma","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Sebzeli Omlet(maydanoz + Dereotu + Taze Soğan)","Patates Salatası","Zeytinli Açma","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -8079,8 +8281,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Arabaşı Çorba / Kremalı Mantar Çorba","Kurufasulye Yemeği / İmam Bayıldı","Bulgur Pilavı","Yoğurt","Şekerpare","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Arabaşı Çorba / Kremalı Mantar Çorba","Kuru Fasulye Yemeği / İmam Bayıldı","Bulgur Pilavı","Yoğurt","Şekerpare","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -8344,8 +8546,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Mercimek Çorbası / Şehriyeli Tavuk Suyu Çorba","Kurufasulye Yemeği / Karnabahar Kızartması","Pirinç Pilavı / Makarna","Yoğurt","Revani","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Mercimek Çorbası / Şehriyeli Tavuk Suyu Çorba","Kuru Fasulye Yemeği / Karnabahar Kızartması","Pirinç Pilavı / Makarna","Yoğurt","Revani","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -8785,8 +8987,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Terbiyeli Mercimek Çorba / Salçalı Arpa Şehriye Çorbası","Tavuk Tantuni (Pişmiş Domates, Biber, Soğan Piyazı Ve Dilimlenmiş Limon İle) / Soslu Karışık Kızartma","Soslu Spagetti","Rus Salatası","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Terbiyeli Mercimek Çorba / Salçalı Arpa Şehriye Çorbası","Tavuk Tantuni (Pişmiş Domates, Biber, Soğan Piyazı ve Dilimlenmiş Limon ile) / Soslu Karışık Kızartma","Soslu Spagetti","Rus Salatası","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -8932,8 +9134,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Arpa Şehriye / Yayla Çorbası","Tavuk Şinitzel (100 G Et-Mevsim Salata İle) / Karnabahar Kızartması","Mantı (Yoğurt + Sos)","Çiğ Köfte","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Arpa Şehriye / Yayla Çorbası","Tavuk Şinitzel (100 g Et-Mevsim Salata ile) / Karnabahar Kızartması","Mantı (Yoğurt + Sos)","Çiğ Köfte","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -9017,7 +9219,8 @@
    "kirklareli": {
     "breakfast": {
      "kepce": {
-      "items": ["Haşlanmış Yumurta","Söğüş(Mor Lahana-Havuç-Turp)","Pankek + Bal + Tereyağ","Örgü Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Haşlanmış Yumurta","Söğüş(mor Lahana-Havuç-Turp)","Pankek + Bal + Tereyağ","Örgü Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-03"
      },
@@ -9687,6 +9890,7 @@
     "breakfast": {
      "kepce": {
       "items": ["Menemen","Patates Kızartması","Çikolatalı Milföy Börek","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 840,
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -9702,7 +9906,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Düğün Çorba / 500 ml Su","Et Haşlama (Patates Ve Havuç İle) / Tavuk Pirzola + Garnitür","Tel Şehriyeli Bulgur Pilavı","Sütlaç","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Düğün Çorba / 500 ml Su","Et Haşlama (Patates ve Havuç ile) / Tavuk Pirzola + Garnitür","Tel Şehriyeli Bulgur Pilavı","Sütlaç","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -9919,8 +10124,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Yüksük Çorbası / Ayran Aşı Çorba","Çökertme Kebabı (90 G Et) / Barbunya Pilaki","Şehriyeli Pirinç Pilavı","Bisküvili Pasta","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Yüksük Çorbası / Ayran Aşı Çorba","Çökertme Kebabı (90 g Et) / Barbunya Pilaki","Şehriyeli Pirinç Pilavı","Bisküvili Pasta","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -10020,7 +10225,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Ezogelin Çorba","Et Tantuni (Lavaş-Domates-Soğan) / Soslu Karışık Kızartma / Tavuk Tantuni (Lavaş-Domates-Soğan)","Şehriyeli Pirinç Pilavı","Supangle(Kekli)","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba","Et Tantuni (Lavaş-Domates-Soğan) / Soslu Karışık Kızartma / Tavuk Tantuni (Lavaş-Domates-Soğan)","Şehriyeli Pirinç Pilavı","Supangle(kekli)","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -10039,8 +10245,8 @@
    "konya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Menemen","Patates Kızartması","Milföy Börek(Çikolatalı)","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Menemen","Patates Kızartması","Milföy Börek(çikolatalı)","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -10457,8 +10663,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Tarhana Çorba / Ayran Aşı Çorba","Tavuk Tantuni + Söğüş(Soğansız) / Karnabahar Kızartma + Yoğurt","Fırın Makarna","Coleslaw Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Tarhana Çorba / Ayran Aşı Çorba","Tavuk Tantuni + Söğüş(soğansız) / Karnabahar Kızartma + Yoğurt","Fırın Makarna","Coleslaw Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -10572,8 +10778,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Çeşmi Nigar Çorba / Sebze Çorbası","Beşamel Soslu tavuk / Karışık Dolma + Yoğurt / Sebze Musakka","Salçalı Makarna","Kaşık Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Çeşmi Nigar Çorba / Sebze Çorbası","Beşamel Soslu Tavuk / Karışık Dolma + Yoğurt / Sebze Musakka","Salçalı Makarna","Kaşık Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -10674,6 +10880,7 @@
     "breakfast": {
      "kepce": {
       "items": ["Haşlanmış Yumurta","Salçalı Sosis","Simit","Labne Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 697,
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -10761,8 +10968,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Tutmaç Çorba","Soslu Tavuk Biftek (Pişmiş Domates, Soğan, Biber İle) / Mevsim Türlü","Yoğurtlu Cevizli Erişte Makarna","Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Tutmaç Çorba","Soslu Tavuk Biftek (Pişmiş Domates, Soğan, Biber ile) / Mevsim Türlü","Yoğurtlu Cevizli Erişte Makarna","Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -10908,8 +11115,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Sebzeli Mercimek Çorba / Düğün Çorba","Kemikli Sebzeli Tavuk But Haşlama (150 G Et-Kıska Soğan, Patates, Havuç İle) / Yoğurtlu Sömelek Köfte","Bulgur Pilavı / Soslu Makarna","Brokolili Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Sebzeli Mercimek Çorba / Düğün Çorba","Kemikli Sebzeli Tavuk But Haşlama (150 g Et-Kıska Soğan, Patates, Havuç ile) / Yoğurtlu Sömelek Köfte","Bulgur Pilavı / Soslu Makarna","Brokolili Karışık Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -10945,8 +11152,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Toyga Çorba","Beşamel Soslu tavuk / İzmir Köfte / Karışık Sebze Graten","Spagetti","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Toyga Çorba","Beşamel Soslu Tavuk / İzmir Köfte / Karışık Sebze Graten","Spagetti","Çoban Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -11311,8 +11518,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Şehriye Çorbası","Şinitzel + Rus Salatası / İmam Bayıldı","Bulgur Pilavı / Penne Makarna (Sos Seçeneği İle)","Gavurdağı Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Şehriye Çorbası","Şinitzel + Rus Salatası / İmam Bayıldı","Bulgur Pilavı / Penne Makarna (Sos Seçeneği ile)","Gavurdağı Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -11406,8 +11613,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Şehriye Çorbası / Tutmaç Çorba","Hamburger (80-100 Gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu İle) / Halep Dolma + Yoğurt","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Şehriye Çorbası / Tutmaç Çorba","Hamburger (80-100 gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu ile) / Halep Dolma + Yoğurt","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -11675,7 +11882,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Mercimek Çorbası / Domates Çorba","Hamburger (90 G Hamburger Ekmeği + Domates + Marul + Turşu) / Mevsim Türlü","Patates Kızartması + Paket Ketçap + Mayonez","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Mercimek Çorbası / Domates Çorba","Hamburger (90 g Hamburger Ekmeği + Domates + Marul + Turşu) / Mevsim Türlü","Patates Kızartması + Paket Ketçap + Mayonez","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -11748,8 +11956,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Süzme Mercimek Çorba / Brokoli Çorba","Hamburger (Karamelize Soğan, Domates, Marul Ve Turşu İle) / Yoğurtlu Yuvalama","Patates Kızartması / Arpa Şehriyeli Pirinç Pilavı","Ayran Veya Kola(İsteğe Göre Gazlı İçecek Verilebilir)","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Süzme Mercimek Çorba / Brokoli Çorba","Hamburger (Karamelize Soğan, Domates, Marul ve Turşu ile) / Yoğurtlu Yuvalama","Patates Kızartması / Arpa Şehriyeli Pirinç Pilavı","Ayran veya Kola(isteğe Göre Gazlı İçecek Verilebilir)","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -11895,8 +12103,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Toyga Çorba","Et Burger (%40-90 G Et)-Tavuk Burger(%40-100 G Et) + Ketçap-Mayonez / Domates Soslu Karışık Kızartma","Tereyağlı Makarna","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Toyga Çorba","Et Burger (%40-90 g Et)-Tavuk Burger(%40-100 g Et) + Ketçap-Mayonez / Domates Soslu Karışık Kızartma","Tereyağlı Makarna","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -12660,7 +12868,8 @@
     },
     "dinner": {
      "kepce": {
-      "items": ["Ayran Aşı Çorba / Şehriye Çorbası","Tavuk Şiş + Fırında Elma Dilim Patates / Karnabahar Kızartması / Mantı (Sos Ve Yoğurt İle)","Karışık Salata","Supangle","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ayran Aşı Çorba / Şehriye Çorbası","Tavuk Şiş + Fırında Elma Dilim Patates / Karnabahar Kızartması / Mantı (Sos ve Yoğurt ile)","Karışık Salata","Supangle","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -12752,8 +12961,8 @@
    "isparta": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Haşlanmış Yumurta","Sucuk Veya Sosis Kokteyl(Salçalı-Baharatlı)","Peynirli Börek / Ispanaklı Börek","Krem Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Haşlanmış Yumurta","Sucuk veya Sosis Kokteyl(salçalı-Baharatlı)","Peynirli Börek / Ispanaklı Börek","Krem Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
       "kcal": 850,
       "seen": "2026-12-03"
      },
@@ -12806,8 +13015,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Mısır Çorba","Konak kebabı / Ispanak Yemeği + Yoğurt / Piliç Roti + Elma Dilim Patates + Ketçap + Mayonez","Makarna (Seçmeli Soslarla)","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Mısır Çorba","Konak Kebabı / Ispanak Yemeği + Yoğurt / Piliç Roti + Elma Dilim Patates + Ketçap + Mayonez","Makarna (Seçmeli Soslarla)","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-02"
      },
@@ -12879,8 +13088,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Erişteli Yeşil Mercimek / Tarhana Çorba","Haşlanmış Tavuk (100 G Et-Mevsim Salata İle) / Sebze Graten","Nohutlu Pirinç Pilavı","Karışık Turşu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Erişteli Yeşil Mercimek / Tarhana Çorba","Haşlanmış Tavuk (100 g Et-Mevsim Salata ile) / Sebze Graten","Nohutlu Pirinç Pilavı","Karışık Turşu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-02"
      },
@@ -13282,8 +13491,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ezogelin Çorba / Domates Çorba","Tavuk Fajita + Tortilla Ekmeği / Ispanak Veya Pazı Kavurması / Kuşbaşılı Patlıcan Kebabı","Salçalı Bulgur Pilavı / Makarna (Seçenekli Soslu)","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ezogelin Çorba / Domates Çorba","Tavuk Fajita + Tortilla Ekmeği / Ispanak veya Pazı Kavurması / Kuşbaşılı Patlıcan Kebabı","Salçalı Bulgur Pilavı / Makarna (Seçenekli Soslu)","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -13622,6 +13831,7 @@
     "breakfast": {
      "kepce": {
       "items": ["Sucuklu Omlet","Patates Kroket","Mozaik Kek","Süzme Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 585,
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -13673,8 +13883,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Mercimek Çorbası / Yayla Çorbası","Orman Kebabı / Beşamel Soslu tavuk / Etsiz Nohut Yemeği","Şehriyeli Pirinç Pilavı","Haydari","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Mercimek Çorbası / Yayla Çorbası","Orman Kebabı / Beşamel Soslu Tavuk / Etsiz Nohut Yemeği","Şehriyeli Pirinç Pilavı","Haydari","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -13710,8 +13920,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Salçalı Arpa Şehriye Çorbası / Kremalı Mısır Çorbası","Orman Kebabı / Çıtır Tavuk (Patates Cips İle) / Salçalı Sulu Kabak Yemeği","Tel Şehriyeli Bulgur Pilavı","Yoğurtlu Köz Biber Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Salçalı Arpa Şehriye Çorbası / Kremalı Mısır Çorbası","Orman Kebabı / Çıtır Tavuk (Patates Cips ile) / Salçalı Sulu Kabak Yemeği","Tel Şehriyeli Bulgur Pilavı","Yoğurtlu Köz Biber Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -13856,8 +14066,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-03",
-      "items": ["Ekşili Çorba / Mahluta Çorba","Tas Kebabı (90 G Et)","Garnitürlü Yoğurtlu Makarna","Kakaolu Puding","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-04",
+      "items": ["Ekşili Çorba / Mahluta Çorba","Tas Kebabı (90 g Et)","Garnitürlü Yoğurtlu Makarna","Kakaolu Puding","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-03"
      },
@@ -14306,12 +14516,34 @@
   "2026-12-14": {
    "ankara": {
     "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Al Götür Menü"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah/Yeşil Zeytin"],
       "seen": "2026-12-01"
      }
     },
     "dinner": {
+     "kepce": {
+      "items": ["Tarhana Çorba / Yayla Çorbası","Çıtır Tavuk + Koslov Salata / Ispanak Kavurma + Yoğurt","Penne Napoliten","Portakal","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Tarhana Çorba","Yayla Çorbası","Çıtır Tavuk +Koslov Salata","Ispanak Kavurma +Yoğurt","Penne Napoliten","Portakal","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Tarhana Çorba/Yayla Çorbası","Çıtır Tavuk+Koslov Salata/Ispanak Kavurma+Yoğurt","Penne Napoliten","Portakal"],
       "seen": "2026-12-01"
@@ -14320,43 +14552,524 @@
    },
    "antalya": {
     "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Çeri Domates + Salatalık + Havuç","Pankek + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Çeri Domates+Salatalık+Havuç","Pankek+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Haşlanmış Yumurta","Çeri Domates+Salatalık+Havuç","Pankek+Reçel","Kaşar Peyniri","Siyah/Yeşil Zeytin"],
       "seen": "2026-12-01"
      }
     },
     "dinner": {
+     "kepce": {
+      "items": ["Şehriye Çorbası / Mercimek Çorbası","Tavuk Fajita / Tepsi Mücver","Sebzeli Penne Makarna","Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Şehriye Çorbası","Mercimek Çorbası","Tavuk Fajita","Tepsi Mücver","Sebzeli Penne Makarna","Mevsim Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Şehriye Çorbası/Mercimek Çorbası","Tavuk Fajita/Tepsi Mücver","Sebzeli Penne Makarna","Mevsim Salata"],
       "seen": "2026-12-01"
      }
     }
    },
+   "bolu": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Mercimek Çorbası / Yayla Çorbası","Tavuk Gökkuşağı / Biber Dolma + Yoğurt","Salçalı Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası","Yayla Çorbası","Tavuk Gökkuşağı","Biber Dolma +Yoğurt","Salçalı Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "canakkale": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Havuç Çorba","Tavuk Külbastı + Garnitür / Sebze Graten","Makarna (Sos Çeşitleri)","Havuç Tarator","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Havuç Çorba","Tavuk Külbastı +Garnitür","Sebze Graten","Makarna (Sos Çeşitleri)","Havuç Tarator","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "erzincan": {
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorbası","Fırında Soslu Tavuk Fileto / Bezelye Yemeği","Makarna","Lahana Salata","Ekmek","Su"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Gendime Çorba","Fırında Soslu Tavuk Fileto","Bezelye Yemeği","Makarna","Lahana Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "erzurum": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Domates + Salatalık + Mevsim Yeşillikleri","Poğaça + Reçel Çeşitleri","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Domates+Salatalık+Mevsim Yeşillikleri","Poğaça+Reçel Çeşitleri","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Mercimek Çorbası / Kaşarlı Domates Çorbası","Tavuk Haşlama (Patates ve Havuç ile) / Karışık Dolma / Kilis Tava","Yoğurtlu Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası","Kaşarlı Domates Çorbası","Tavuk Haşlama (Patates Ve Havuç İle)","Kilis Tava","Karışık Dolma","Yoğurtlu Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "eskisehir": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Şehriye Çorbası / Anadolu Çorba","Tavuk Külbastı + Patates Kızartması / Ispanak Yemeği + Yoğurt","Erişte","Havuç Aysberg Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Şehriye Çorbası","Anadolu Çorba","Tavuk Külbastı +Patates Kızartması","Ispanak Yemeği +Yoğurt","Erişte","Havuç Aysberg Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "gaziantep": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Kaşarlı Domates Çorbası","Altı Ezmeli Tavuk Biftek / Karışık Kuru Dolma","Yoğurtlu Makarna","Mandalina","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Kaşarlı Domates Çorbası","Altı Ezmeli Tavuk Biftek","Karışık Kuru Dolma","Yoğurtlu Makarna","Mandalina","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "isparta": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Domates-Salatalık-Havuç","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Domates-Salatalık-Havuç","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Domates Çorba / Toyga Çorba","Tavuk Fajita / Taze Fasulye Yemeği","Beşamel Soslu Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Domates Çorba","Toyga Çorba","Tavuk Fajita","Taze Fasulye Yemeği","Beşamel Soslu Makarna","Karışık Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "istanbul": {
     "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Al Götür Menü"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah/Yeşil Zeytin"],
       "seen": "2026-12-01"
      }
     },
     "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Yayla Çorbası","Karnıyarık / Tavuk Pirzola + Elma Dilim Patates + Ketçap + Mayonez / Yeşil Mercimek Yemeği","Pirinç Pilavı","Cacık","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Yayla Çorbası","Karnıyarık","Tavuk Pirzola +Elma Dilim Patates+Ketçap+Mayonez","Yeşil Mercimek Yemeği","Pirinç Pilavı","Cacık","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Ezogelin Çorba/Yayla Çorbası","Karnıyarık/Tavuk Pirzola+Elma Dilim Patates+Ketçap+Mayonez/Yeşil Mercimek Yemeği","Pirinç Pilavı","Cacık"],
       "seen": "2026-12-01"
      }
     }
    },
+   "izmir": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Kesme Aşı Çorbası / Yayla Çorbası","Tavuk Şinitzel + Patates Kroket / Karışık Dolma","Yoğurtlu Makarna","Havuç Salatası","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Kesme Aşı Çorbası","Yayla Çorbası","Tavuk Şinitzel +Patates Kroket","Karışık Dolma","Yoğurtlu Makarna","Havuç Salatası","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "kahramanmaras": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Süzme Mercimek Çorba / Ter. Şehriye","Tavuk Tantuni (100 g Et-Lavaş ile) / Mantar Sote","Mısırlı Pirinç Pilavı","Tablacı Salatası","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Süzme Mercimek Çorba","Ter. Şehriye","Tavuk Tantuni (100 G Et-Lavaş İle)","Mantar Sote","Mısırlı Pirinç Pilavı","Tablacı Salatası","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "karabuk": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Sebze Çorbası","Köri Soslu Tavuk / Çökertme Kebabı / Karışık Dolma","Sade-Salçalı Makarna","Bahçe Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Sebze Çorbası","Köri Soslu Tavuk","Çökertme Kebabı","Karışık Dolma","Sade-Salçalı Makarna","Bahçe Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "kirklareli": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Söğüş(lahana-Havuç-Turp)","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Söğüş(Lahana-Havuç-Turp)","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Mercimek Çorbası / Kremalı Tavuk Çorbası","Köri Soslu Tavuk / Sebzeli Mantar Sote","Spagetti Napoliten","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası","Kremalı Tavuk Çorbası","Köri Soslu Tavuk","Sebzeli Mantar Sote","Spagetti Napoliten","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "konya": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Al Götür Menü"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Yayla Çorbası / Çeşmi Nigar Çorba","Köri Soslu Tavuk + Fırın Sebze / Falafel + Dip Sos","Soslu Makarna","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Yayla Çorbası","Çeşmi Nigar Çorba","Köri Soslu Tavuk +Fırın Sebze","Falafel +Dip Sos","Soslu Makarna","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
    "sakarya": {
     "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Al Götür Menü"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah/Yeşil Zeytin"],
       "seen": "2026-12-01"
      }
     },
     "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Mısır Çorba","Sebzeli Tavuk Şiş / Ekmek Arası Izgara Köfte + Domates Biber / Kereviz Yemeği","Tereyağlı Beyaz Peynirli Erişte","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Mısır Çorba","Sebzeli Tavuk Şiş","Ekmek Arası Izgara Köfte +Domates Biber","Kereviz Yemeği","Tereyağlı Beyaz Peynirli Erişte","Akdeniz Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
      "kykyemekNet": {
       "items": ["Ezogelin Çorba/Mısır Çorba","Sebzeli Tavuk Şiş/Ekmek Arası Izgara Köfte+Domates Biber/Kereviz Yemeği","Tereyağlı Beyaz Peynirli Erişte","Akdeniz Salata"],
       "seen": "2026-12-01"
+     }
+    }
+   },
+   "sivas": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Çikolatalı Milföy Börek","Sade Poğaça","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Çikolatalı Milföy Börek","Sade Poğaça","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Yayla Çorbası","Rus Salatası Garnili Tavuk Şinitzel / Kaşarlı Patates Sandal","Soslu Spagetti","Bahçe Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Yayla Çorbası","Rus Salatası Garnili Tavuk Şinitzel","Kaşarlı Patates Sandal","Soslu Spagetti","Bahçe Salata","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "tokat": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
+     "tokat": {
+      "items": ["Haşlanmış yumurta","Mevsim sebzeleri söğüş","Sade poğaça + reçel","Kaşar peyniri","Siyah / Yeşil zeytin","Çeyrek ekmek","500 ml su","Çay / Bitki çayı"],
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Mercimek Çorbası / Bacaklı Çorba","Tavuk Tantuni (Ekmek Arası) / Karışık Kızartma","Yoğurtlu Makarna + Sos","Turşu","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası","Bacaklı Çorba","Tavuk Tantuni (Ekmek Arası)","Karışık Kızartma","Yoğurtlu Makarna +Sos","Turşu","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     },
+     "tokat": {
+      "items": ["Mercimek / Bacaklı çorba","Tavuk tantuni (ekmek arası)","Karışık kızartma","Yoğurtlu makarna + sos","Turşu","Çeyrek ekmek","500 ml su"],
+      "seen": "2026-12-04"
+     }
+    }
+   },
+   "trabzon": {
+    "breakfast": {
+     "kepce": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça + Reçel","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Haşlanmış Yumurta","Mevsim Sebzeleri Söğüş","Sade Poğaça+Reçel","Kaşar Peyniri","Siyah, Yeşil Zeytin","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 850,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
+     }
+    },
+    "dinner": {
+     "kepce": {
+      "items": ["Ezogelin Çorba / Yüksük Çorbası","Tavuk Pirzola + Havuç Tarator / Barbunya Yemeği","Bulgur Pilavı / Makarna (Seçenekli Soslu)","Ayran","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "seen": "2026-12-04"
+     },
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorba","Yüksük Çorbası","Tavuk Pirzola +Havuç Tarator","Barbunya Yemeği","Bulgur Pilavı","Makarna (Seçenekli Soslu)","Ayran","500 ml Su","Çeyrek Ekmek"],
+      "kcal": 1500,
+      "origin": "kykyemek",
+      "seen": "2026-12-04"
      }
     }
    }

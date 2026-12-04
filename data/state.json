@@ -114,7 +114,7 @@
   "kykyemekNet|kirklareli|2026-12": "2026-12-03T19:58:30.535Z",
   "kykyemekNet|konya|2026-12": "2026-12-03T19:58:30.535Z",
   "kykyemekNet|kutahya|2026-12": "2026-12-03T19:58:30.535Z",
-  "kykyemekNet|malatya|2026-12": "2026-12-03T19:58:30.535Z",
+  "kykyemekNet|malatya|2026-12": "2026-12-04T04:25:52.540Z",
   "kykyemekNet|mersin|2026-12": "2026-12-03T19:58:30.535Z",
   "kykyemekNet|mugla|2026-12": "2026-12-03T19:58:30.535Z",
   "kykyemekNet|nevsehir|2026-12": "2026-12-03T19:58:30.535Z",
@@ -138,8 +138,15 @@
   "kykyemekliste|bingol|dinner": "2026-12-01T15:00:30.700Z",
   "kykyemekliste|burdur|breakfast": "2026-12-03T19:58:30.535Z",
   "kykyemekliste|burdur|dinner": "2026-12-03T19:58:30.535Z",
+  "kykyemekliste|cankiri|breakfast": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|cankiri|dinner": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|corum|breakfast": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|corum|dinner": "2026-12-04T04:25:52.540Z",
   "kykyemekliste|elazig|breakfast": "2026-12-03T19:58:30.535Z",
-  "kykyemekliste|istanbul|breakfast": "2026-12-03T19:58:30.535Z",
+  "kykyemekliste|giresun|breakfast": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|giresun|dinner": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|hatay|breakfast": "2026-12-04T04:25:52.540Z",
+  "kykyemekliste|istanbul|breakfast": "2026-12-04T04:25:52.540Z",
   "kykyemekliste|kilis|breakfast": "2026-12-01T21:59:31.531Z",
   "kykyemekliste|kilis|dinner": "2026-12-01T21:59:31.531Z",
   "kykyemekliste|kirikkale|breakfast": "2026-12-03T02:29:05.789Z",
@@ -160,7 +167,7 @@
  },
  "limits": {
   "kykyurtmenu": {
-   "lastBlocked": "2026-12-03T19:58:30.535Z",
+   "lastBlocked": "2026-12-04T04:25:52.540Z",
    "pagesPerRun": 2
   }
  }

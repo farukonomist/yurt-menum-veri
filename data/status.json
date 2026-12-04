@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-03T19:58:30.535Z",
- "today": "2026-12-03",
+ "generatedAt": "2026-12-04T04:25:52.540Z",
+ "today": "2026-12-04",
  "window": {
-  "from": "2026-11-30",
-  "to": "2026-12-13"
+  "from": "2026-12-01",
+  "to": "2026-12-14"
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 57,
-  "citiesWithMenuInWindow": 60,
-  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Manisa","Mardin","Muş","Ordu","Sinop","Şırnak","Van","Yalova"],
+  "citiesWithMenuToday": 52,
+  "citiesWithMenuInWindow": 58,
+  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Bartın","Batman","Bayburt","Bitlis","Gümüşhane","Hakkâri","Iğdır","Kars","Kastamonu","Kırşehir","Manisa","Mardin","Muş","Ordu","Sinop","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 573,
-   "changed": 90,
-   "unchanged": 1660,
+   "added": 101,
+   "changed": 63,
+   "unchanged": 1025,
    "removed": 0
   }
  },
@@ -21,13 +21,13 @@
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 529,
-   "cities": 25,
+   "records": 517,
+   "cities": 19,
    "notes": [],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.997,
-   "seconds": 54
+   "seconds": 25
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -40,26 +40,26 @@
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
-   "status": "ok",
-   "records": 179,
-   "cities": 40,
-   "notes": [],
-   "trust": 0.944,
-   "seconds": 190
+   "status": "empty",
+   "records": 0,
+   "cities": 0,
+   "notes": ["44 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "trust": 0.943,
+   "seconds": 98
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
    "status": "ok",
-   "records": 1042,
-   "cities": 41,
-   "notes": [],
+   "records": 80,
+   "cities": 40,
+   "notes": ["40 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.997,
-   "seconds": 138
+   "seconds": 10
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 497,
+   "records": 534,
    "cities": 27,
    "notes": ["Kaynağın son güncellemesi: 2026-12-03T13:56:19.816671+03:00"],
    "trust": 0.997,
@@ -71,8 +71,8 @@
    "records": 28,
    "cities": 1,
    "notes": [],
-   "trust": 0.984,
-   "seconds": 5
+   "trust": 0.985,
+   "seconds": 3
   },
   "kykyemekmenu": {
    "name": "kykyemekmenu.com",
@@ -86,11 +86,11 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 48,
-   "cities": 5,
+   "records": 30,
+   "cities": 4,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.987,
-   "seconds": 83
+   "seconds": 82
   },
   "kykyemek": {
    "name": "kykyemek.com",
@@ -128,39 +128,39 @@
   },
   "kykyemekliste": {
    "score": 0.987,
-   "agree": 523,
-   "total": 528
+   "agree": 525,
+   "total": 530
   },
   "kykmenu": {
-   "score": 0.944,
+   "score": 0.943,
    "agree": 1369,
-   "total": 1448
+   "total": 1450
   },
   "kykyemek": {
    "score": 0.997,
-   "agree": 1915,
-   "total": 1920
+   "agree": 1952,
+   "total": 1957
   },
   "kepce": {
    "score": 0.997,
-   "agree": 1974,
-   "total": 1979
+   "agree": 2011,
+   "total": 2016
   },
   "tokat": {
-   "score": 0.984,
-   "agree": 86,
-   "total": 86
+   "score": 0.985,
+   "agree": 88,
+   "total": 88
   },
   "kykyemekNet": {
    "score": 0.997,
-   "agree": 670,
-   "total": 670
+   "agree": 678,
+   "total": 678
   }
  },
  "hosts": {
   "kepce.org": {
-   "requests": 47,
-   "ok": 46,
+   "requests": 21,
+   "ok": 20,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -183,24 +183,24 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 89,
-   "ok": 88,
+   "requests": 45,
+   "ok": 44,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
   },
   "kykyemek.net": {
-   "requests": 43,
-   "ok": 42,
+   "requests": 3,
+   "ok": 2,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
   },
   "raw.githubusercontent.com": {
-   "requests": 5,
-   "ok": 4,
+   "requests": 4,
+   "ok": 3,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -233,19 +233,11 @@
  },
  "conflicts": [
   {
-   "date": "2026-11-30",
-   "city": "sakarya",
-   "meal": "dinner",
-   "chosen": ["kepce","kykyemek"],
-   "outvoted": ["kykmenu"],
-   "tie": false
-  },
-  {
-   "date": "2026-11-30",
-   "city": "sivas",
-   "meal": "dinner",
-   "chosen": ["kepce","kykyemek"],
-   "outvoted": ["kykmenu"],
+   "date": "2026-12-01",
+   "city": "istanbul",
+   "meal": "breakfast",
+   "chosen": ["kepce","kykyemekNet","kykyemek"],
+   "outvoted": ["kykyemekliste"],
    "tie": false
   },
   {
@@ -255,6 +247,14 @@
    "chosen": ["kepce","kykyemekNet","kykyemek"],
    "outvoted": ["kykmenu"],
    "tie": false
+  },
+  {
+   "date": "2026-12-03",
+   "city": "corum",
+   "meal": "dinner",
+   "chosen": ["kykyemekliste"],
+   "outvoted": ["kykmenu"],
+   "tie": true
   },
   {
    "date": "2026-12-03",
@@ -303,6 +303,14 @@
    "chosen": ["kepce","kykyemekNet","kykyemek"],
    "outvoted": ["kykmenu"],
    "tie": false
+  },
+  {
+   "date": "2026-12-03",
+   "city": "giresun",
+   "meal": "dinner",
+   "chosen": ["kykyemekliste"],
+   "outvoted": ["kykmenu"],
+   "tie": true
   },
   {
    "date": "2026-12-03",
@@ -465,5 +473,5 @@
    "tie": true
   }
  ],
- "conflictCount": 29
+ "conflictCount": 30
 }
