@@ -114,7 +114,7 @@
   "kykyemekNet|kirklareli|2026-12": "2026-12-04T13:33:54.774Z",
   "kykyemekNet|konya|2026-12": "2026-12-04T13:33:54.774Z",
   "kykyemekNet|kutahya|2026-12": "2026-12-04T13:33:54.774Z",
-  "kykyemekNet|malatya|2026-12": "2026-12-04T13:33:54.774Z",
+  "kykyemekNet|malatya|2026-12": "2026-12-04T13:57:04.172Z",
   "kykyemekNet|mersin|2026-12": "2026-12-04T13:33:54.774Z",
   "kykyemekNet|mugla|2026-12": "2026-12-04T13:33:54.774Z",
   "kykyemekNet|nevsehir|2026-12": "2026-12-04T13:33:54.774Z",
@@ -146,9 +146,9 @@
   "kykyemekliste|giresun|breakfast": "2026-12-04T04:25:52.540Z",
   "kykyemekliste|giresun|dinner": "2026-12-04T04:25:52.540Z",
   "kykyemekliste|hatay|breakfast": "2026-12-04T04:25:52.540Z",
-  "kykyemekliste|istanbul|breakfast": "2026-12-04T13:33:54.774Z",
-  "kykyemekliste|kars|breakfast": "2026-12-04T13:33:54.774Z",
-  "kykyemekliste|kars|dinner": "2026-12-04T13:33:54.774Z",
+  "kykyemekliste|istanbul|breakfast": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|kars|breakfast": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|kars|dinner": "2026-12-04T13:57:04.172Z",
   "kykyemekliste|kastamonu|breakfast": "2026-12-04T13:33:54.774Z",
   "kykyemekliste|kastamonu|dinner": "2026-12-04T13:33:54.774Z",
   "kykyemekliste|kilis|breakfast": "2026-12-01T21:59:31.531Z",
@@ -158,6 +158,11 @@
   "kykyemekliste|kocaeli|breakfast": "2026-12-04T13:33:54.774Z",
   "kykyemekliste|kocaeli|dinner": "2026-12-04T13:33:54.774Z",
   "kykyemekliste|malatya|breakfast": "2026-12-04T13:33:54.774Z",
+  "kykyemekliste|sanliurfa|breakfast": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|sinop|breakfast": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|sinop|dinner": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|tekirdag|breakfast": "2026-12-04T13:57:04.172Z",
+  "kykyemekliste|tekirdag|dinner": "2026-12-04T13:57:04.172Z",
   "kykyemekliste|tunceli|breakfast": "2026-12-03T19:58:30.535Z",
   "kykyemekliste|tunceli|dinner": "2026-12-03T19:58:30.535Z",
   "kykyemekliste|yozgat|breakfast": "2026-12-01T15:36:34.088Z",
@@ -174,7 +179,7 @@
  },
  "limits": {
   "kykyurtmenu": {
-   "lastBlocked": "2026-12-04T13:33:54.774Z",
+   "lastBlocked": "2026-12-04T13:57:04.172Z",
    "pagesPerRun": 2
   }
  }
