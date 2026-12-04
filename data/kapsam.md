@@ -1,6 +1,6 @@
 # Menü kapsamı
 
-Son kontrol: 2026-12-04 14:56 (UTC) · Bugün: 2026-12-04 · Aralık: 2026-12-01 → 2026-12-31
+Son kontrol: 2026-12-04 18:04 (UTC) · Bugün: 2026-12-04 · Aralık: 2026-12-01 → 2026-12-31
 
 - Bugün menüsü olan il: **60/81**
 - Aralıkta en az bir günü olan il: **60/81**
@@ -76,7 +76,7 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Rize | kykyemekNet | kykyemekNet | 14 | kykyemekNet |
 | Sakarya | kepce +2 | kepce +2 | 31 | kepce, kykyemek, kykyemekNet |
 | Samsun | kykyemekNet +1 | kykyemekNet +1 | 14 | kykyemekNet, kykyurtmenu |
-| Şanlıurfa | kykyemekliste | - | 5 | kykyemekliste |
+| Şanlıurfa | kykyemekliste | kykyemekliste | 5 | kykyemekliste |
 | Siirt | kykyemekNet | kykyemekNet | 14 | kykyemekNet |
 | Sinop | kykyemekliste | kykyemekliste | 5 | kykyemekliste |
 | Sivas | kepce +2 | kepce +2 | 31 | kepce, kykyemek, kykyemekNet |
@@ -95,14 +95,14 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 
 | Kaynak | Durum | Bu çalışmada okunan öğün | Güven | Not |
 |---|---|---|---|---|
-| kepce.org | ok | 1146 | 0.997 |  |
+| kepce.org | ok | 1146 | 0.998 |  |
 | kykyurtmenu.com | blocked | 0 | 0.997 | https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403) |
 | kykmenu.com.tr | empty | 0 | 0.962 | 81 hafta yakın zamanda okunduğu için tekrar istenmedi. |
 | kykyemek.net | ok | 82 | 0.998 | 41 il sayfası yakın zamanda okunduğu için tekrar istenmedi. |
-| kyk-yemek-api (GitHub) | ok | 202 | 0.997 | Kaynağın son güncellemesi: 2026-12-04T11:43:02.400034+03:00 |
+| kyk-yemek-api (GitHub) | ok | 264 | 0.998 | Kaynağın son güncellemesi: 2026-12-04T20:40:03.586407+03:00 |
 | Tokat KYK Menü (GitHub) | ok | 62 | 0.989 |  |
 | kykyemekmenu.com | stale | 0 | — | Sitedeki menüler eski (2026-09-14); diğer sayfalar istenmedi. |
 | kykyemekliste.com | ok | 20 | 0.987 | Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda. |
-| kykyemek.com | ok | 465 | 0.997 | Siteyi yormamak için bu çalışmada 16 sayfa okundu; 22 sayfa sonraki çalışmalarda. |
-| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 69 sayfa sonraki çalışmalarda. |
+| kykyemek.com | ok | 496 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 7 sayfa sonraki çalışmalarda. |
+| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 57 sayfa sonraki çalışmalarda. |
 | Öğrenci gönderimi | empty | 0 | — |  |

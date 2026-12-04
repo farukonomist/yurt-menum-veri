@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-04T14:56:42.975Z",
+ "generatedAt": "2026-12-04T18:04:02.869Z",
  "today": "2026-12-04",
  "window": {
   "from": "2026-12-01",
@@ -11,9 +11,9 @@
   "citiesWithMenuInWindow": 60,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Manisa","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 480,
-   "changed": 0,
-   "unchanged": 1497,
+   "added": 504,
+   "changed": 167,
+   "unchanged": 1399,
    "removed": 0
   }
  },
@@ -26,8 +26,8 @@
    "notes": [],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
-   "trust": 0.997,
-   "seconds": 24
+   "trust": 0.998,
+   "seconds": 25
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -45,7 +45,7 @@
    "cities": 0,
    "notes": ["81 hafta yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.962,
-   "seconds": 94
+   "seconds": 96
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
@@ -54,16 +54,16 @@
    "cities": 41,
    "notes": ["41 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.998,
-   "seconds": 4
+   "seconds": 5
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 202,
-   "cities": 11,
-   "notes": ["Kaynağın son güncellemesi: 2026-12-04T11:43:02.400034+03:00"],
-   "trust": 0.997,
-   "seconds": 3
+   "records": 264,
+   "cities": 12,
+   "notes": ["Kaynağın son güncellemesi: 2026-12-04T20:40:03.586407+03:00"],
+   "trust": 0.998,
+   "seconds": 4
   },
   "tokat": {
    "name": "Tokat KYK Menü (GitHub)",
@@ -72,7 +72,7 @@
    "cities": 1,
    "notes": [],
    "trust": 0.989,
-   "seconds": 2
+   "seconds": 3
   },
   "kykyemekmenu": {
    "name": "kykyemekmenu.com",
@@ -87,26 +87,26 @@
    "name": "kykyemekliste.com",
    "status": "ok",
    "records": 20,
-   "cities": 4,
+   "cities": 3,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.987,
-   "seconds": 81
+   "seconds": 85
   },
   "kykyemek": {
    "name": "kykyemek.com",
    "status": "ok",
-   "records": 465,
+   "records": 496,
    "cities": 9,
-   "notes": ["Siteyi yormamak için bu çalışmada 16 sayfa okundu; 22 sayfa sonraki çalışmalarda."],
-   "trust": 0.997,
-   "seconds": 53
+   "notes": ["15 sayfa yakın zamanda okunduğu için tekrar istenmedi.","Siteyi yormamak için bu çalışmada 16 sayfa okundu; 7 sayfa sonraki çalışmalarda."],
+   "trust": 0.998,
+   "seconds": 55
   },
   "yurtmenu": {
    "name": "yurtmenu.net",
    "status": "empty",
    "records": 0,
    "cities": 0,
-   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 69 sayfa sonraki çalışmalarda."],
+   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 57 sayfa sonraki çalışmalarda."],
    "trust": null,
    "seconds": 39
   },
@@ -137,14 +137,14 @@
    "total": 1421
   },
   "kykyemek": {
-   "score": 0.997,
-   "agree": 2207,
-   "total": 2212
+   "score": 0.998,
+   "agree": 2462,
+   "total": 2467
   },
   "kepce": {
-   "score": 0.997,
-   "agree": 2351,
-   "total": 2356
+   "score": 0.998,
+   "agree": 2572,
+   "total": 2577
   },
   "tokat": {
    "score": 0.989,
