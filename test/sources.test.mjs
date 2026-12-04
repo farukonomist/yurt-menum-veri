@@ -8,7 +8,13 @@ import { collectAll } from '../lib/collect.mjs';
 import { kepceItems, parseKepceCities, parseKepceDays, parseKepceRange, source as kepce } from '../sources/kepce.mjs';
 import { parseCities, parseDates, parseWeek, source as kykmenu } from '../sources/kykmenu.mjs';
 import { parseKykYemekApi, source as kykYemekApi } from '../sources/kykYemekApi.mjs';
-import { source as kykyemek } from '../sources/kykyemek.mjs';
+import {
+  parseCityOptions as parseKykyemekCities,
+  parseMenuPage as parseKykyemekPage,
+  parseTitle as parseKykyemekTitle,
+  source as kykyemek,
+} from '../sources/kykyemek.mjs';
+import { probeSource } from '../sources/_probe.mjs';
 import { mergeRows, parseCityLinks, parseMenuPage, source as kykyemekliste } from '../sources/kykyemekliste.mjs';
 import { pickForThisRun } from '../lib/source.mjs';
 import { parseMealPage, source as kykyemekmenu } from '../sources/kykyemekmenu.mjs';
@@ -473,12 +479,78 @@ describe('sayfaları çalışmalara dağıtma', () => {
   });
 });
 
+describe('kykyemek.com (ana sayfa + şehir çerezi)', () => {
+  /** Sahte site: çerezsiz → İstanbul kahvaltısı; Ankara akşamı → Ankara sayfası; tanımadığı her şey → İstanbul akşamı. */
+  function fakeSite() {
+    const cookies = [];
+    const http = {
+      setDelay() {},
+      report: () => ({}),
+      async get(url, { cookie } = {}) {
+        cookies.push(cookie ?? null);
+        const name = !cookie ? 'ana-sayfa' : cookie === 'city=Ankara; mealType=true' ? 'ankara-aksam' : 'yanlis-il';
+        return { ok: true, status: 200, body: fixture(`kykyemek/${name}.html`), url };
+      },
+    };
+    return { http, cookies };
+  }
+
+  it('il listesini, başlığı ve günleri okur; kaloride aralığın üst sınırını alır', () => {
+    const cities = parseKykyemekCities(fixture('kykyemek/ana-sayfa.html'));
+    assert.equal(cities.length, 19);
+    assert.deepEqual(cities.find((c) => c.citySlug === 'canakkale'), { citySlug: 'canakkale', theirName: 'Çanakkale' });
+    assert.ok(cities.some((c) => c.citySlug === 'istanbul' && c.theirName === 'İstanbul'));
+    assert.deepEqual(parseKykyemekTitle(fixture('kykyemek/ana-sayfa.html')), { citySlug: 'istanbul', meal: 'breakfast' });
+    assert.deepEqual(parseKykyemekTitle(fixture('kykyemek/ankara-aksam.html')), { citySlug: 'ankara', meal: 'dinner' });
+    const days = parseKykyemekPage(fixture('kykyemek/ankara-aksam.html'));
+    assert.deepEqual(days.map((d) => d.date), ['2026-12-01', '2026-12-02', '2026-12-31']);
+    assert.deepEqual(days[0], {
+      date: '2026-12-01',
+      items: [
+        'Mercimek Çorbası / Kremalı Mantar Çorba',
+        'Kemikli Tavuk Pirzola +Elma Dilim Patates / Et Fajita +Elma Dilim Patates / Pırasa Yemeği',
+        'Salçalı Makarna',
+        'Mevsim Salata',
+        '500 ml Su',
+        'Çeyrek Ekmek',
+      ],
+      calories: 1500,
+    });
+  });
+
+  it('sadece listedeki illeri ister; çerezde il adı UTF-8 kodlanır; başlığı tutmayan sayfayı almaz', async () => {
+    const { http, cookies } = fakeSite();
+    const result = await kykyemek.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31' }));
+    assert.equal(result.status, 'ok');
+    const records = (citySlug, meal) => result.records.filter((r) => r.citySlug === citySlug && r.meal === meal);
+    assert.equal(records('ankara', 'dinner').length, 3);
+    // Çerezsiz ana sayfa İstanbul kahvaltısı; "Al Götür Menü" satırı kayda girmez.
+    assert.equal(records('istanbul', 'breakfast').length, 2);
+    assert.ok(records('istanbul', 'breakfast').every((r) => !r.items.includes('Al Götür Menü')));
+    // Ankara kahvaltısı, Antalya vb. istendiğinde site İstanbul akşamını verdi: hiçbiri alınmadı.
+    assert.ok(result.records.every((r) => ['ankara', 'istanbul'].includes(r.citySlug)));
+    assert.equal(records('ankara', 'breakfast').length, 0);
+    assert.ok(result.notes.some((n) => n.includes('başka bir sayfa geldi')));
+    assert.ok(cookies.includes('city=%C3%87anakkale; mealType=false'));
+    assert.ok(cookies.length <= 16, 'çalışma başına en çok 16 sayfa (ana sayfa dahil)');
+  });
+
+  it('12 saat içinde okunmuş sayfaları yeniden istemez', async () => {
+    const { http, cookies } = fakeSite();
+    const tools = { pick: (pages, n) => pages.slice(0, n), markChecked() {}, isFresh: () => true, storedDays: () => 0, pageBudget: (n) => n };
+    const result = await kykyemek.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31', tools }));
+    assert.deepEqual(cookies, [null], 'sadece ana sayfa istenir');
+    assert.ok(result.notes.some((n) => n.startsWith('37 sayfa yakın zamanda okunduğu için')));
+  });
+});
+
 describe('kapalı ve kullanılmayan siteler', () => {
-  it('kapalı site "blocked", açılırsa "needs-reader" der', async () => {
-    const url = 'https://kykyemek.com/Menu/GetDailyMenu/Ankara?city=Ankara&mealType=false&hidePast=false&monthShift=0';
-    const closed = await kykyemek.collect(ctxFor({ http: fakeHttp({ [url]: { blocked: true } }), from: '2026-12-01', to: '2026-12-02' }));
+  it('yoklama okuyucusu: kapalı site "blocked", açılırsa "needs-reader" der', async () => {
+    const url = 'https://ornek.test/menu';
+    const probe = probeSource({ id: 'ornek', name: 'ornek.test', homepage: 'https://ornek.test', probeUrl: url });
+    const closed = await probe.collect(ctxFor({ http: fakeHttp({ [url]: { blocked: true } }), from: '2026-12-01', to: '2026-12-02' }));
     assert.equal(closed.status, 'blocked');
-    const open = await kykyemek.collect(ctxFor({ http: fakeHttp({ [url]: { body: '{}' } }), from: '2026-12-01', to: '2026-12-02' }));
+    const open = await probe.collect(ctxFor({ http: fakeHttp({ [url]: { body: '{}' } }), from: '2026-12-01', to: '2026-12-02' }));
     assert.equal(open.status, 'needs-reader');
   });
 

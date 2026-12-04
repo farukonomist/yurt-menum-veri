@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="tr"><head><meta charset="utf-8"><title>kykyemek.com (kısaltılmış örnek)</title></head>
+<body>
+<select aria-label="İl seçimi" id="navbarDropdown" class="citySelectBox mainPageColor homePageCardElementColor" style="border:1px solid gray; border-radius:5px;">
+            <option value="Ankara" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Ankara</option>
+            <option value="Antalya" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Antalya</option>
+            <option value="Bolu" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Bolu</option>
+            <option value="Çanakkale" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Çanakkale</option>
+            <option value="Erzincan" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Erzincan</option>
+            <option value="Erzurum" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Erzurum</option>
+            <option value="Eskişehir" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Eskişehir</option>
+            <option value="Gaziantep" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Gaziantep</option>
+            <option value="Isparta" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Isparta</option>
+            <option value="İstanbul" selected="selected" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">İstanbul</option>
+            <option value="İzmir" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">İzmir</option>
+            <option value="Kahramanmaraş" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Kahramanmaraş</option>
+            <option value="Karabük" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Karabük</option>
+            <option value="Kırklareli" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Kırklareli</option>
+            <option value="Konya" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Konya</option>
+            <option value="Sakarya" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Sakarya</option>
+            <option value="Sivas" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Sivas</option>
+            <option value="Tokat" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Tokat</option>
+            <option value="Trabzon" class="mainPageColor homePageCardElementColor" style="border:1px solid black; text-align:left;">Trabzon</option>
+    </select>
+<h3 id="menuTitle" class="title-style">
+        İstanbul Kyk Kahvaltı Listesi
+    </h3>
+<div class="card cardStyle mainPageColor" id="areaAll_0">
+            <p class="text-center fw-bold homePageCardElementColor cardDate" id="date_0" style="margin-block-end:0.5em; margin-block-start:0.5em;">1 Aralık 2026 Salı</p>
+
+            <div class="card-body" style="min-height:385px; display:flex; flex-direction:column; justify-content:space-between;" id="areaone_0">
+                <div>
+
+                                <p class="food-main-text">Kaşarlı Omlet</p>
+                                <p class="food-main-text">Sosis Kızartması</p>
+                                <p class="food-main-text">Dere Otlu Poğaça</p>
+                                <p class="food-main-text">Beyaz Peynir</p>
+                                <p class="food-main-text">Siyah/Yeşil Zeytin</p>
+
+                        <p class="fw-bold food-detail-text">500 ml Su</p>
+                        <p class="fw-bold food-detail-text">Çeyrek Ekmek</p>
+
+                        <hr class="my-4">
+                        <p class="food-main-text underline" style="cursor:pointer;" data-fastmenus="[{&quot;id&quot;:&quot;8f64a9ef-ac24-4fd0-afda-9fa9e9d0ea9e&quot;,&quot;name&quot;:&quot;Al G\u00F6t\u00FCr Men\u00FC 2&quot;},{&quot;id&quot;:&quot;d03fe329-7ccf-4592-be3f-51b5a3a67edc&quot;,&quot;name&quot;:&quot;Al G\u00F6t\u00FCr Men\u00FC 1&quot;}]" onclick="showFastMenuGroup(this)">
+                            Al Götür Menü
+                        </p>
+                </div>
+                    <div>
+                        <!--Kalori kısmı-->
+
+                            <div class="text-end">
+                                <button class="btn btn-sm px-3 rounded-pill fw-bold calorieBtn" onclick="openCalorieModal(this)" data-foods="[{&quot;name&quot;:&quot;Ka\u015Farl\u0131 Omlet&quot;,&quot;calori&quot;:224,&quot;size&quot;:1,&quot;unit&quot;:&quot;Adet&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Sosis K\u0131zartmas\u0131&quot;,&quot;calori&quot;:280,&quot;size&quot;:100,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Dere Otlu Po\u011Fa\u00E7a&quot;,&quot;calori&quot;:292,&quot;size&quot;:1,&quot;unit&quot;:&quot;Adet&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Beyaz Peynir&quot;,&quot;calori&quot;:124,&quot;size&quot;:40,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Siyah/Ye\u015Fil Zeytin&quot;,&quot;calori&quot;:40,&quot;size&quot;:30,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null}]">
+                                    <i class="fa-solid fa-fire-flame-curved"></i> ~960 kcal
+                                </button>
+                            </div>
+                    </div>
+            </div>
+
+            
+        </div>
+<div class="card cardStyle mainPageColor" id="areaAll_1">
+            <p class="text-center fw-bold homePageCardElementColor cardDate" id="date_1" style="margin-block-end:0.5em; margin-block-start:0.5em;">2 Aralık 2026 Çarşamba</p>
+
+            <div class="card-body" style="min-height:385px; display:flex; flex-direction:column; justify-content:space-between;" id="areaone_1">
+                <div>
+
+                                <p class="food-main-text">Haşlanmış Yumurta</p>
+                                <p class="food-main-text">Patates Kavurması</p>
+                                <p class="food-main-text">Simit</p>
+                                <p class="food-main-text">Yöresel Peynir</p>
+                                <p class="food-main-text">Siyah/Yeşil Zeytin</p>
+
+                        <p class="fw-bold food-detail-text">500 ml Su</p>
+                        <p class="fw-bold food-detail-text">Çeyrek Ekmek</p>
+
+                        <hr class="my-4">
+                        <p class="food-main-text underline" style="cursor:pointer;" data-fastmenus="[{&quot;id&quot;:&quot;246fef47-6bf5-4cc5-948a-80d45abc1de6&quot;,&quot;name&quot;:&quot;Al G\u00F6t\u00FCr Men\u00FC 3&quot;},{&quot;id&quot;:&quot;ad38d9cc-3703-453b-9f66-7ab6bbbe15b7&quot;,&quot;name&quot;:&quot;Al G\u00F6t\u00FCr Men\u00FC 4&quot;}]" onclick="showFastMenuGroup(this)">
+                            Al Götür Menü
+                        </p>
+                </div>
+                    <div>
+                        <!--Kalori kısmı-->
+
+                            <div class="text-end">
+                                <button class="btn btn-sm px-3 rounded-pill fw-bold calorieBtn" onclick="openCalorieModal(this)" data-foods="[{&quot;name&quot;:&quot;Ha\u015Flanm\u0131\u015F Yumurta&quot;,&quot;calori&quot;:90,&quot;size&quot;:65,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Patates Kavurmas\u0131&quot;,&quot;calori&quot;:150,&quot;size&quot;:150,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Simit&quot;,&quot;calori&quot;:275,&quot;size&quot;:1,&quot;unit&quot;:&quot;Adet&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Y\u00F6resel Peynir&quot;,&quot;calori&quot;:120,&quot;size&quot;:40,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null},{&quot;name&quot;:&quot;Siyah/Ye\u015Fil Zeytin&quot;,&quot;calori&quot;:40,&quot;size&quot;:30,&quot;unit&quot;:&quot;gr&quot;,&quot;group&quot;:null}]">
+                                    <i class="fa-solid fa-fire-flame-curved"></i> ~675 kcal
+                                </button>
+                            </div>
+                    </div>
+            </div>
+
+            
+        </div>
+</body></html>

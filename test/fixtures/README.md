@@ -9,5 +9,6 @@ Okuyucu testleri için kaynaklardan 1 Aralık 2026'da alınmış küçük örnek
 - `kykyemekliste/`: [kykyemekliste.com](https://kykyemekliste.com)
 - `kykyemekmenu/`: [kykyemekmenu.com](https://kykyemekmenu.com)
 - `kykYemekApi/`: [BeratOrkun/kyk-yemek-api](https://github.com/BeratOrkun/kyk-yemek-api)
+- `kykyemek/`: [kykyemek.com](https://kykyemek.com) ana sayfası (4 Aralık 2026): il listesi, başlık ve birkaç günün kartı; beğen/beğenme düğmeleri çıkarıldı. `yanlis-il.html`: tanımadığı il istenince sitenin düştüğü İstanbul sayfası.
 - `tokat/`: [cantsdlnn/tokat-kyk-menu](https://github.com/cantsdlnn/tokat-kyk-menu) (MIT lisansı). Menü bilgileri Tokat Gençlik ve Spor İl Müdürlüğünün yayımladığı görsellerden aktarılmıştır.
 - `ogrenci/`: uydurma bir öğrenci gönderimi örneği (gerçek bir yurdun menüsü değil); sadece dosya biçimini denemek için.

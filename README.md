@@ -16,7 +16,7 @@ Bu resmî bir KYK/GSB projesi değildir. Menüler bilgi amaçlıdır; yemekhaned
 | [Tokat KYK Menü](https://github.com/cantsdlnn/tokat-kyk-menu) | GitHub'daki aylık JSON dosyaları (MIT) | Tokat GSİM pano fotoğraflarından aktarılmış. |
 | [kykyemekmenu.com](https://kykyemekmenu.com) | Öğün sayfaları | Menüler eskiyse tek sayfaya bakılıp geçilir. |
 | [kykyemekliste.com](https://kykyemekliste.com) | İl ve öğün sayfalarındaki gömülü veri | |
-| kykyemek.com | Sadece yoklanır | Şu an isteklerimizi kabul etmiyor (401); engel aşılmaz. Verisi kepce.org ve kyk-yemek-api üzerinden geliyor. |
+| [kykyemek.com](https://kykyemek.com) | Ana sayfa, sitenin kendi il seçimi çereziyle | 19 il; her il ve öğün için ayın tamamı. Menü adresi isteklerimizi kabul etmiyor (401), ona gidilmez. |
 | yurtmenu.net | Kullanılmıyor | Menü adresini robots.txt botlara kapatıyor. |
 | Öğrenci gönderimi | Bu depodaki `gonderimler/` klasörü | Öğrencilerin uygulamadan e-postayla gönderdiği yurt panosu fotoğraflarından elle aktarılır, eklenmeden önce kontrol edilir. Fotoğraflar ve gönderen bilgileri depoda tutulmaz. |
 

@@ -65,7 +65,7 @@ function setup(routes, options = {}) {
       clock += ms;
     },
     fetchImpl: async (url, init) => {
-      calls.push({ url, at: clock, userAgent: init.headers['User-Agent'] });
+      calls.push({ url, at: clock, userAgent: init.headers['User-Agent'], cookie: init.headers.Cookie });
       const queue = routes[url];
       const next = Array.isArray(queue) ? (queue.length > 1 ? queue.shift() : queue[0]) : queue;
       if (next === undefined) return new Response('yok', { status: 404 });
@@ -79,6 +79,17 @@ function setup(routes, options = {}) {
 }
 
 describe('saygılı istek parçası', () => {
+  it('çerezi sadece istenen istekte gönderir (robots.txt isteğinde göndermez)', async () => {
+    const { http, calls } = setup({
+      'https://a.test/robots.txt': { status: 404 },
+      'https://a.test/': [{ body: 'istanbul' }, { body: 'ankara' }],
+    });
+    await http.get('https://a.test/');
+    const withCookie = await http.get('https://a.test/', { cookie: 'city=Ankara; mealType=true' });
+    assert.equal(withCookie.body, 'ankara');
+    assert.deepEqual(calls.map((call) => call.cookie), [undefined, undefined, 'city=Ankara; mealType=true']);
+  });
+
   it('kendini YurtMenumBot olarak tanıtır ve aynı siteye istekler arasında bekler', async () => {
     const { http, calls } = setup({
       'https://a.test/robots.txt': { status: 404 },

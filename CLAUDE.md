@@ -9,7 +9,7 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 1 Aralık 2026'da uygulamada hiç menü görünmüyordu: tek kaynağımız `kyk-yemek-api` geç güncelleniyor, ay değişince eski günleri siliyor ve 32 il veriyordu. Kullanıcının istekleri: mümkün olduğunca çok kaynak, kaynakları karşılaştırma, 81 ilde menüleri görünür kılma, günde birkaç kez çalışma. Hiçbir kaynakta menüsü olmayan ilde uygulama "Bu ilin menüsü henüz yok" der. Kullanıcı bütün kaynaklardan izin aldığını söyledi.
 
 ## Kurallar (değiştirmeden önce kullanıcıya sor)
-- Siteye saygı: `YurtMenumBot/1.0` adıyla istek, robots.txt'ye uyum, site başına sıralı istek ve bekleme, 401/403/429'da o çalışmada siteyi bırakma. **Engel aşılmaz:** tarayıcı taklidi, gizli anahtar, Cloudflare atlatma yok.
+- Siteye saygı: `YurtMenumBot/1.0` adıyla istek, robots.txt'ye uyum, site başına sıralı istek ve bekleme, 401/403/429'da o çalışmada siteyi bırakma. **Engel aşılmaz:** tarayıcı taklidi, gizli anahtar, Cloudflare atlatma yok. Sitenin herkese açık sayfasında kendi tercih çerezini göndermek (kykyemek.com'un il seçimi) engel aşmak sayılmaz: giriş ya da anahtar isteyen adrese (kykyemek.com'un 401 veren menü adresi) hiç gidilmez.
 - Mobil uygulamalar ancak geliştiricinin verdiği erişimle eklenir; uygulamayı çözmek (tersine mühendislik) yok.
 - Yedek/genel veri (`standart_kyk`, `syrblo_yedek`) gerçek il menüsü sayılmaz.
 - Öğrenci gönderimlerinde fotoğraflar (`gelen/`, git'e girmez) ve gönderenin adı/e-postası depoya asla girmez. Kontrol edilmemiş ya da gerçek bir yurt menüsü gibi görünmeyen gönderim eklenmez.
@@ -28,7 +28,7 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | `tokat` | GitHub cantsdlnn/tokat-kyk-menu (MIT) | `data/menus/YYYY-MM.json` | Tokat GSİM panosundan; bağımsız kaynak. |
 | `kykyemekliste` | kykyemekliste.com | `/{il}/kahvalti`, `/{il}/aksam` sayfalarındaki gömülü `initialMenus` | 61 il. Aynı güne iki satır olabiliyor → yemek yemek birleştirilir. Eskiden 403 veriyordu, 1 Aralık'ta açıldı. 4 sn arayla ~16 sayfadan sonra 429 → 10 sn, çalışma başına 8 sayfa. |
 | `kykyemekmenu` | kykyemekmenu.com | `/menu/{il}/sabah|aksam/` | Eylül'den beri güncellenmiyor → tek sayfaya bakıp "stale". |
-| `kykyemek` | kykyemek.com | yoklama | 401 (giriş istiyor). Verisi kepce ve kyk-yemek-api'den geliyor. |
+| `kykyemek` | kykyemek.com | Ana sayfa, sitenin "şehir seçimi" çereziyle: `city=<İl, UTF-8 kodlu>; mealType=false\|true` (kahvaltı/akşam) | 19 il; sayfa başına ayın 31 günü. Menü adresi (`/Menu/GetDailyMenu`) botumuza 401 veriyor; ana sayfa robots'ta açık, kullanıcı izin aldı (4 Aralık 2026). Listede olmayan il ve ASCII yazılmış ad ("Canakkale") İstanbul'a düşüyor; bu yüzden başlık ("Ankara Kyk Akşam Yemeği Listesi") denetleniyor. Çerezsiz ana sayfa = İstanbul kahvaltısı. Kahvaltılarda "Al Götür Menü" satırı var (süzgeç atıyor). Kalori aralığının üst sınırı. Çalışma başına 16 sayfa, il+öğün başına 12 saatte bir; 3 sn. |
 | `yurtmenu` | yurtmenu.net | kullanılmıyor | Menüler `/api/`'den, robots yasak. |
 | `ogrenci` | Öğrenci gönderimi (bu depo) | `gonderimler/YYYY-MM/<il>.json`, diskten | Öğrencilerin e-postayla yolladığı pano fotoğraflarından aktarılır (aşağıda "Öğrenci gönderimleri"). Adresi yok; uygulama adını bağlantısız gösterir. "Tam" kaynak: dosyada olmayan öğün arşivden de kalkar. |
 
@@ -43,14 +43,14 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde or
   - **Arşivde kalmış eski bozuk gözlemler** (süzgeçten önce girenler) kararda (`decideAll` → `usableItems`) ve planlayıcının özetinde yok sayılır. Bütün gözlemleri bozuk olan öğünün kararı olmaz, yayına girmez.
   - **Ölçüm:** 4 Aralık'ta arşivdeki 9231 gözlemde 47 bozuk kykmenu öğününü yakaladı (hepsi gerçekten sayfa yazısı); gerçek bir yemeğe dokunmadı. Yeni kalıp eklerken arşivde aynı ölçümü yap.
 - **Benzerlik** (`lib/normalize.mjs`): her öğün kelime köklerine çevrilir (Türkçe harf sadeleştirme, "çorba/yemek/su/ekmek/çay" gibi genel kelimeler sayılmaz, ek kırpma, ilk 6 harf). İki öğünün benzerliği = küçük kümenin büyükte bulunan oranı. **Eşik 0,7**: Kasım ölçümünde aynı gün farklı kaynaklar kahvaltıda %99, akşamda %95 eşiğin üstünde; bir gün kaymış menüler %0.
-- **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat/ogrenci 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemekNet → kykyemekliste → tokat → ogrenci → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
+- **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat/ogrenci 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemek → kykyemekNet → kykyemekliste → tokat → ogrenci → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
 - **Güven puanı**: en az iki bağımsız oyun olduğu öğünlerde kazanan grupta olma oranı, 10 öğünlük ağırlıkla başlangıç puanına çekilir. Her çalışmada arşivden yeniden hesaplanır (iki tur: önce başlangıç puanlarıyla, sonra hesaplananla).
 - **Arşiv** (`lib/merge.mjs`, `data/months/YYYY-MM.json`): kaynak başına gözlem `{ items, kcal?, origin?, seen, changed? }`. Hiçbir şey silinmez; kaynak listeyi değiştirirse güncellenir ve `changed` yazılır. Sadece sıra farkı (liste sırası ya da "A / B" ↔ "B / A") değişiklik sayılmaz, arşivdeki sıra korunur: kepce API'si alternatifleri her istekte farklı sırada verebiliyor (1 Aralık'ta 22 kayıt bu yüzden "değişti" görünmüştü; o işaretler arşivde kaldı). Çalışmadan çalışmaya değişen alan yok: veri değişmedikçe dosya aynı kalır. Tek istisna "tam" kaynaklar (`complete: true` döndüren okuyucu, bugün sadece `ogrenci`): bütün dosyaları sorunsuz okunduğu çalışmada, okunan günlerde artık vermediği öğün arşivden kalkar (`retractMissing`; yanlış eklenen menü geri alınabilsin).
 - **Planlayıcı** (`lib/planner.mjs`, `data/state.json`): sayfa sınırı olan sitelerde sıra: yakın 3 günde menüsü olmayan il (+8) → bugün tek öğünü olan ilin eksik öğün sayfası, "yarım öğün" (+4; iki öğünü birden veren sayfa da sayılır) → başka kaynağı olmayan il (+2) → hiç bakılmamış sayfa (+1) → en eski bakılan. Puanlar kesin sıra verir: her kural altındakilerin toplamından büyük. kykmenu: geçmiş haftalar bir kez, bu/gelecek haftalar 12 saatte bir. kykyemek.net: menüsü olan il 12 saatte bir, olmayan her çalışmada. 429 ya da 403 alan kaynağın sayfa sınırı yarıya iner (en az 2; `limits.lastBlocked`), sorunsuz çalışmalarda 1'er artar. kykyemekliste 1 Aralık öğleden sonra 7 sayfadan sonra 403 verdi.
 - **"Kötüyse yayımlama"** (`lib/output.mjs`): yeni `menus.json` kontrolden geçmezse ya da yayındakiyle ortak günlerde öğün sayısı yarıdan aza düşerse (yayındakinde en az 20 öğün varsa) yazılmaz, çıkış kodu 1 olur (GitHub e-posta atar).
 
 ## Kod düzeni
-- `lib/http.mjs`: saygılı istek (robots, bekleme, yeniden deneme, engel). `lib/robots.mjs`: RFC 9309 yorumlayıcı.
+- `lib/http.mjs`: saygılı istek (robots, bekleme, yeniden deneme, engel); okuyucu isterse çerez gönderir (`get(url, { cookie })`, robots isteğinde gitmez). `lib/robots.mjs`: RFC 9309 yorumlayıcı. `sources/_probe.mjs`: sadece yoklayan okuyucu kalıbı (şu an kullanan yok; yeni site denemek için).
 - `lib/cities.mjs`: 81 il (uygulamadaki kısa adlarla aynı), `toCitySlug` (Hakkari/Hakkâri, Afyon vb.).
 - `lib/dates.mjs`: tarih yardımcıları, `parseTurkishDate`, `todayInTurkey`.
 - `lib/record.mjs`: kayıt `{ source, citySlug, date, meal, items, calories, url, origin }` ve kontrolü (bozuk satır süzgeci dahil); bir kaynakta il+gün+öğün başına tek kayıt.
@@ -133,7 +133,10 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
   - [x] Adım 1: otomatik GitHub depo keşfi kaldırıldı (herkes sahte menü sokabiliyordu), uyarı iki sistemden biri bozulunca da çalışıyor (`ae8e74f`).
   - [x] Adım 2: bozuk satır süzgeci ana toplayıcıda (yukarıda "Karar kuralları").
   - [x] Adım 3: bütün ay (okuma ve yayın ayın tamamı, `publishWindow`) ve planlayıcıda "yarım öğün" önceliği. Ana toplayıcı tek başına bugün 59 ilde menü verdi; kykyemek.net il sayfaları 12 saatte bir okunduğu için ay sonu günleri bir sonraki okumalarda dolar.
-  - [ ] Adım 4: izinli siteler ana okuyucu olarak (kykyemek.com ana sayfa + şehir çerezi, yurtmenu.net il sayfaları, ogrenciyemek.com).
+  - [ ] Adım 4: izinli siteler ana okuyucu olarak, her site ayrı commit:
+    - [x] 4a kykyemek.com: ana sayfa + şehir çerezi (yukarıda kaynak tablosu). İlk denemede 16 sayfada 465 öğün, uyuşmazlık 0.
+    - [ ] 4b yurtmenu.net il sayfaları (`/api/`'ye gidilmez).
+    - [ ] 4c ogrenciyemek.com.
   - [ ] Adım 5: GitHub depoları ana okuyucu olarak. Isparta'da yıl haftanın günüyle doğrulanamayan kayıt alınmaz; otomatik depo keşfi taşınmaz.
   - [ ] Adım 6: ek sistemi kaldır; önce ana toplayıcının kapsamı yayındakiyle karşılaştırılır.
   - [ ] Adım 7: yeni site araştırması (kullanıcı onayıyla).
