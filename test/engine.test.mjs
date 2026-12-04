@@ -19,7 +19,7 @@ import {
   SAME_MENU,
   similarity,
 } from '../lib/normalize.mjs';
-import { buildMenus, coverageRows, decideAll, renderCoverageMarkdown, shouldPublish, validateMenus } from '../lib/output.mjs';
+import { buildMenus, coverageRows, decideAll, publishWindow, renderCoverageMarkdown, shouldPublish, validateMenus } from '../lib/output.mjs';
 import { createPlanner, summarizeStore } from '../lib/planner.mjs';
 import { makeRecord } from '../lib/record.mjs';
 import { source as kykyemekliste } from '../sources/kykyemekliste.mjs';
@@ -322,6 +322,23 @@ describe('planlayıcı', () => {
     assert.equal(tools.pick([page('ankara'), page('hatay')], 1)[0].citySlug, 'hatay');
   });
 
+  it('"yarım öğün": bugün tek öğünü olan ilin eksik öğün sayfası öne alınır, var olan öğününki alınmaz', async () => {
+    const store = await storeWith([
+      rec('kepce', 'adana', '2026-12-01', 'breakfast', ['Menemen', 'Simit']), // adana: bugün sadece kahvaltı
+      rec('kepce', 'ankara', '2026-12-01', 'breakfast', ['Menemen', 'Simit']),
+      rec('kepce', 'ankara', '2026-12-01', 'dinner', KEPCE), // ankara: bugün iki öğün de var
+    ]);
+    const summary = summarizeStore(store, '2026-12-01');
+    assert.deepEqual([...summary.todayMeals.get('adana')], ['breakfast']);
+    const tools = createPlanner({ state: { checked: {}, limits: {} }, summary, now: Date.parse('2026-12-01T06:00:00Z') }).forSource('kykyemekliste');
+    const page = (citySlug, meal) => ({ citySlug, meal, key: `kykyemekliste|${citySlug}|${meal}` });
+    const order = tools.pick([page('ankara', 'dinner'), page('adana', 'breakfast'), page('adana', 'dinner')], 3);
+    assert.deepEqual(order.map((p) => `${p.citySlug} ${p.meal}`), ['adana dinner', 'ankara dinner', 'adana breakfast']);
+    // İki öğünü birden veren sayfa (kykyurtmenu aylık arşivi) da eksik öğünü getirebilir.
+    const whole = (citySlug) => ({ citySlug, key: `kykyurtmenu|${citySlug}|2026-12` });
+    assert.equal(tools.pick([whole('ankara'), whole('adana')], 1)[0].citySlug, 'adana');
+  });
+
   it('bakılan sayfayı kaydeder; "taze" sayfaları atlatır', () => {
     const state = { checked: {}, limits: {} };
     const now = Date.parse('2026-12-01T06:00:00Z');
@@ -418,6 +435,28 @@ describe('arşivde kalmış eski bozuk gözlemler', () => {
     assert.ok(summary.covered.has('ankara'));
     assert.ok(!summary.covered.has('kars'));
     assert.ok(!summary.sourcesByCity.has('kars'));
+  });
+});
+
+describe('yayın aralığı (ayın tamamı)', () => {
+  it('ayın tamamını kapsar; ay başında geçen ayın son günleri, ay sonunda gelecek ayın ilk günleri de gelir', () => {
+    assert.deepEqual(publishWindow('2026-12-04'), { from: '2026-12-01', to: '2026-12-31' });
+    assert.deepEqual(publishWindow('2026-12-20'), { from: '2026-12-01', to: '2026-12-31' });
+    assert.deepEqual(publishWindow('2026-12-25'), { from: '2026-12-01', to: '2027-01-04' });
+    assert.deepEqual(publishWindow('2027-01-02'), { from: '2026-12-30', to: '2027-01-31' });
+    assert.deepEqual(publishWindow('2027-02-10'), { from: '2027-02-01', to: '2027-02-28' });
+    assert.deepEqual(publishWindow('2028-02-10'), { from: '2028-02-01', to: '2028-02-29' }); // artık yıl
+  });
+
+  it('arşivdeki ay sonu günleri de karar motorundan geçip yayına girer', async () => {
+    const store = await loadMonths(await tempDir(), ['2026-12']);
+    mergeRecords(store, [rec('kykyurtmenu', 'bursa', '2026-12-28', 'dinner', OTHER_DAY)], '2026-12-04');
+    const { decisions } = decideAll(store);
+    const { from, to } = publishWindow('2026-12-04');
+    const menus = buildMenus({ decisions, sources: SOURCES, from, to, generatedAt: 'x' });
+    assert.deepEqual([menus.from, menus.to], ['2026-12-01', '2026-12-31']);
+    assert.equal(menus.menus['2026-12-28'].bursa.dinner.source, 'kykyurtmenu');
+    assert.deepEqual(validateMenus(menus), []);
   });
 });
 

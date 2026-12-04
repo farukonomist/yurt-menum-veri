@@ -6,7 +6,7 @@
 //   npm run topla -- --tam              sayfa sınırı ve planlayıcı olmadan (siteleri yorar)
 //   npm run topla -- --onbellek cache/kapsam-2026-12-01.json   internete çıkmadan, daha önce
 //                                       kaydedilmiş bir taramanın sonuçlarını arşive ekle
-//   npm run topla -- --from 2026-11-01  okumayı daha eski günlerden başlat (çıktı yine bugün−3 → bugün+10)
+//   npm run topla -- --from 2026-11-01  okumayı daha eski günlerden başlat (çıktı yine ayın tamamı)
 //
 // Çıkış kodu: 0 = tamam, 1 = yeni dosya yayımlanmadı ("kötüyse yayımlama" kuralı ya da hata).
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
@@ -14,11 +14,11 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 import { cleanItems } from './lib/cleanItems.mjs';
 import { collectAll } from './lib/collect.mjs';
-import { addDays, addMonths, isIsoDate, monthOf, monthsBetween, todayInTurkey } from './lib/dates.mjs';
+import { addMonths, daysBetween, isIsoDate, monthOf, monthsBetween, todayInTurkey } from './lib/dates.mjs';
 import { createHttp } from './lib/http.mjs';
 import { stringifyStable } from './lib/json.mjs';
 import { loadMonths, mergeRecords, retractMissing, saveMonths } from './lib/merge.mjs';
-import { buildMenus, buildStatus, coverageRows, decideAll, renderCoverageMarkdown, shouldPublish } from './lib/output.mjs';
+import { buildMenus, buildStatus, coverageRows, decideAll, publishWindow, renderCoverageMarkdown, shouldPublish } from './lib/output.mjs';
 import { createPlanner, loadState, saveState, summarizeStore } from './lib/planner.mjs';
 import { makeRecord } from './lib/record.mjs';
 import { SOURCES } from './sources/index.mjs';
@@ -31,9 +31,6 @@ const FILES = {
   status: path.join(DATA, 'status.json'),
   coverage: path.join(DATA, 'kapsam.md'),
 };
-/** Uygulamanın dosyasındaki gün aralığı: bugünden 3 gün önce → 10 gün sonra. */
-const DAYS_BEFORE = 3;
-const DAYS_AFTER = 10;
 
 const { values: args } = parseArgs({
   options: {
@@ -50,8 +47,9 @@ const { values: args } = parseArgs({
 const log = args.sessiz ? () => {} : (msg) => console.error(`${new Date().toISOString().slice(11, 19)} ${msg}`);
 const now = new Date();
 const today = todayInTurkey(now);
-const windowFrom = addDays(today, -DAYS_BEFORE);
-const windowTo = addDays(today, DAYS_AFTER);
+// Uygulamanın dosyasındaki ve okunan gün aralığı: ayın tamamı (ayın ilk günlerinde geçen ayın son 3 günü,
+// ay sonuna yaklaşınca gelecek ayın ilk günleri de). Arşivdeki ay sonu günleri de karar motorundan geçip yayımlanır.
+const { from: windowFrom, to: windowTo } = publishWindow(today);
 const collectFrom = args.from ?? windowFrom;
 const collectTo = args.to ?? windowTo;
 if (!isIsoDate(collectFrom) || !isIsoDate(collectTo) || collectFrom > collectTo) {
@@ -113,7 +111,7 @@ const status = buildStatus({
   merged: { added: merged.added, changed: merged.changed, unchanged: merged.unchanged, removed: merged.removed },
   today,
 });
-const coverage = renderCoverageMarkdown({ rows, menus, today, totalDays: DAYS_BEFORE + DAYS_AFTER + 1, status });
+const coverage = renderCoverageMarkdown({ rows, menus, today, totalDays: daysBetween(windowFrom, windowTo).length, status });
 
 // 5) Yaz.
 if (!args.kuru) {
