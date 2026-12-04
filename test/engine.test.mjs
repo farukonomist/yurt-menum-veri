@@ -8,7 +8,17 @@ import { cleanItems } from '../lib/cleanItems.mjs';
 import { computeTrust, decide, trustScores } from '../lib/compare.mjs';
 import { stringifyStable } from '../lib/json.mjs';
 import { eachSlot, loadMonths, mergeRecords, observationsAt, retractMissing, saveMonths } from '../lib/merge.mjs';
-import { dishTokens, displayItem, looksLikeNoMenu, SAME_MENU, similarity } from '../lib/normalize.mjs';
+import {
+  dishTokens,
+  displayItem,
+  isNonDishLine,
+  looksLikeNoMenu,
+  looksLikePageText,
+  mealProblem,
+  onlyExtras,
+  SAME_MENU,
+  similarity,
+} from '../lib/normalize.mjs';
 import { buildMenus, coverageRows, decideAll, renderCoverageMarkdown, shouldPublish, validateMenus } from '../lib/output.mjs';
 import { createPlanner, summarizeStore } from '../lib/planner.mjs';
 import { makeRecord } from '../lib/record.mjs';
@@ -25,6 +35,15 @@ const KYKYURTMENU = ['Ezogelin', 'İnegöl Köfte + Piyaz', 'Pirinç Pilavı', '
 const OTHER_DAY = ['Mercimek Çorbası / Kremalı Mantar Çorba', 'Kemikli Tavuk Pirzola + Elma Dilim Patates', 'Salçalı Makarna', 'Mevsim Salata'];
 // kykmenu'nun Sakarya için akşama yazdığı kahvaltı (gerçek hata örneği)
 const WRONG_MEAL = ['Çeçil-dil-tel-örgü Peynir', 'Haşlanmış Yumurta', 'Haşlanmış Patates', 'Karışık Pizza'];
+// Arşivden (kykmenu.com.tr, Kars akşam yemeği): yemek yerine sayfanın başlığı ve düğmeleri
+const KARS_PAGE_TEXT = ['←Kars KYK Yemek Listesi', '- Kahvaltı Menüsü', 'KahvaltıAkşam']; // 29 Kasım
+const KARS_NAV_TEXT = [
+  'AdanaAnkaraAntalyaBursaGaziantepMersinİstanbulİzmirKayseriKonyaSamsunTrabzon',
+  'Ekim 2026Eylül 2026Ağustos 2026Temmuz 2026Haziran 2026',
+  'Ana SayfaŞehirlerSSSHakkında',
+]; // 26 Kasım
+// Arşivden (kyk-yemek-api, İstanbul 1 Kasım kahvaltı): kykyemek.com'daki "Al Götür Menü" bağlantısının yazısı karışmış
+const ISTANBUL_TAKEAWAY = ['Peynirli Omlet', 'Domates+Salatalık', 'Sade Poğaça', 'Labne Peynir', 'Siyah, Yeşil Zeytin', '500 ml Su', 'Çeyrek Ekmek', 'Al Götür Menü'];
 
 describe('sadeleştirme ve benzerlik', () => {
   it('aynı yemeğin farklı yazımlarını aynı sayar', () => {
@@ -85,6 +104,44 @@ describe('kyk-yemek-api listelerini temizleme (uygulamadaki kurallar)', () => {
 
   it('aynı olanları ve boş satırları atar', () => {
     assert.deepEqual(cleanItems(['Ayran', '  ayran ', '', 'Mercimek   Çorbası', 'MERCİMEK ÇORBASI']), ['Ayran', 'Mercimek Çorbası']);
+  });
+});
+
+describe('bozuk satır süzgeci', () => {
+  it('sayfadan sızan yazıları tanır', () => {
+    for (const line of [...KARS_PAGE_TEXT, ...KARS_NAV_TEXT, 'Şehir Seçin', 'Giriş Yap', 'Uygulamada Aç', 'https://ornek.com', 'www.ornek.com']) {
+      assert.ok(looksLikePageText(line), line);
+    }
+  });
+
+  it('gerçek yemeklere dokunmaz', () => {
+    const dishes = [
+      ...KEPCE, ...KYKMENU, ...KYKYURTMENU, ...OTHER_DAY, ...WRONG_MEAL, ...ISTANBUL_TAKEAWAY.slice(0, -1),
+      'Siyah / Yeşil Zeytin', 'Ayran', 'Zeytinyağlı Taze Fasulye', 'Karnıyarık', 'Sütlaç', 'Zeytinyağlı Enginar Kalbi (Bezelyeli)',
+    ];
+    for (const dish of dishes) {
+      assert.ok(!looksLikePageText(dish), dish);
+      assert.ok(!isNonDishLine(dish), dish);
+    }
+    for (const meal of [KEPCE, KYKMENU, KYKYURTMENU, OTHER_DAY, WRONG_MEAL]) assert.equal(mealProblem(meal), null);
+  });
+
+  it('yemek olmayan satırı atar, öğünü bırakır', () => {
+    for (const line of ['Al Götür Menü', 'AL GÖTÜR', '850 kcal', '600-750 kcal', '-', '1']) assert.ok(isNonDishLine(line), line);
+    for (const line of ['Su', '500 ml Su', 'Ayran', 'Çay']) assert.ok(!isNonDishLine(line), line);
+    const { record } = makeRecord({ source: 'kykYemekApi', citySlug: 'istanbul', date: '2026-11-01', meal: 'breakfast', items: ISTANBUL_TAKEAWAY, origin: 'kykyemek' });
+    assert.deepEqual(record.items, ISTANBUL_TAKEAWAY.slice(0, -1));
+  });
+
+  it('sayfa yazısı ya da sadece su/ekmek/çay olan öğünü hiç almaz', () => {
+    const kars = (items) => makeRecord({ source: 'kykmenu', citySlug: 'kars', date: '2026-11-29', meal: 'dinner', items });
+    assert.equal(kars(KARS_PAGE_TEXT).error, 'sayfa yazısı sızmış');
+    assert.equal(kars(KARS_NAV_TEXT).error, 'sayfa yazısı sızmış');
+    // Gerçek yemeklerin arasına tek bir sayfa satırı karışsa da o sayfa yanlış okunmuştur.
+    assert.equal(kars([...OTHER_DAY, 'KahvaltıAkşam']).error, 'sayfa yazısı sızmış');
+    assert.equal(kars(['500 ml Su', 'Çeyrek Ekmek', 'Çay']).error, 'sadece su, ekmek ya da çay');
+    assert.ok(onlyExtras(['500 ml Su', 'Çeyrek Ekmek', 'Çay / Bitki Çayı']));
+    assert.ok(!onlyExtras(['Menemen', 'Çay']));
   });
 });
 
@@ -321,6 +378,46 @@ describe('planlayıcı', () => {
     const asked = http.requested.filter((url) => url.includes('/arsiv/'));
     assert.equal(asked.length, 7);
     assert.ok(!asked.some((url) => url.includes('/ankara/')), 'menüsü olan Ankara sona kalmalı');
+  });
+});
+
+describe('arşivde kalmış eski bozuk gözlemler', () => {
+  // Süzgeç eklenmeden önce arşive girmiş gibi: mergeRecords doğrudan yazar (makeRecord'dan geçmez).
+  async function oldStore() {
+    const store = await loadMonths(await tempDir(), ['2026-11', '2026-12']);
+    mergeRecords(
+      store,
+      [
+        rec('kykmenu', 'kars', '2026-11-29', 'dinner', KARS_PAGE_TEXT),
+        rec('kykmenu', 'manisa', '2026-11-29', 'dinner', KARS_PAGE_TEXT),
+        rec('kykyemekNet', 'manisa', '2026-11-29', 'dinner', OTHER_DAY),
+        rec('kykYemekApi', 'istanbul', '2026-11-29', 'breakfast', ISTANBUL_TAKEAWAY, { origin: 'kykyemek' }),
+        rec('kykmenu', 'kars', '2026-12-05', 'dinner', KARS_PAGE_TEXT),
+        rec('kepce', 'ankara', '2026-12-05', 'dinner', KEPCE),
+      ],
+      '2026-11-29'
+    );
+    return store;
+  }
+
+  it('oylamaya girmez; sadece bozuk gözlemi olan öğün yayına çıkmaz; "Al Götür Menü" yayımlanmaz', async () => {
+    const { decisions } = decideAll(await oldStore());
+    assert.ok(!decisions.has('2026-11-29|kars|dinner'), 'sadece bozuk gözlemi olan öğünün kararı olmaz');
+    assert.ok([...decisions.values()].every(Boolean), 'haritada boş karar kalmaz (durum raporu çökmesin)');
+    const manisa = decisions.get('2026-11-29|manisa|dinner');
+    assert.deepEqual([manisa.chosen.source, manisa.disagreeing.length], ['kykyemekNet', 0]);
+    const menus = buildMenus({ decisions, sources: SOURCES, from: '2026-11-27', to: '2026-12-10', generatedAt: 'x' });
+    assert.equal(menus.menus['2026-11-29'].kars, undefined);
+    assert.equal(menus.menus['2026-11-29'].manisa.dinner.source, 'kykyemekNet');
+    assert.deepEqual(menus.menus['2026-11-29'].istanbul.breakfast.items, ISTANBUL_TAKEAWAY.slice(0, -1).map(displayItem));
+    assert.deepEqual(validateMenus(menus), []);
+  });
+
+  it('planlayıcı bozuk gözlem yüzünden ili "menüsü var" saymaz', async () => {
+    const summary = summarizeStore(await oldStore(), '2026-12-05');
+    assert.ok(summary.covered.has('ankara'));
+    assert.ok(!summary.covered.has('kars'));
+    assert.ok(!summary.sourcesByCity.has('kars'));
   });
 });
 

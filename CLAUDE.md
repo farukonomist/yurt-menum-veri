@@ -32,9 +32,16 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | `yurtmenu` | yurtmenu.net | kullanılmıyor | Menüler `/api/`'den, robots yasak. |
 | `ogrenci` | Öğrenci gönderimi (bu depo) | `gonderimler/YYYY-MM/<il>.json`, diskten | Öğrencilerin e-postayla yolladığı pano fotoğraflarından aktarılır (aşağıda "Öğrenci gönderimleri"). Adresi yok; uygulama adını bağlantısız gösterir. "Tam" kaynak: dosyada olmayan öğün arşivden de kalkar. |
 
-Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde ortak günlerde %95–100 uyuşuyorlar. Bilinen hata: kykmenu.com.tr Sakarya ve Sivas'ta akşam yemeği yerine kahvaltı yazıyor (Kasım); çoğunluk bunu eliyor.
+Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde ortak günlerde %95–100 uyuşuyorlar. Bilinen hatalar:
+- kykmenu.com.tr Sakarya ve Sivas'ta akşam yemeği yerine kahvaltı yazıyor (Kasım); çoğunluk bunu eliyor.
+- kykmenu.com.tr bazı günlerde yemek yerine sayfanın başlığını ve düğmelerini veriyor: "←Kars KYK Yemek Listesi", "- Kahvaltı Menüsü", "KahvaltıAkşam". Kasım'da Kars, Malatya, Manisa ve Sinop; 3 Aralık akşamı 34 il. Bu kayıtlar artık alınmıyor (aşağıda "Bozuk satır süzgeci").
 
 ## Karar kuralları (V2)
+- **Bozuk satır süzgeci** (`lib/normalize.mjs`, 4 Aralık 2026; kalıplar kyk-ek-sistem'den). `makeRecord` her kayıtta uygular:
+  - **Satır atılır, öğün kalır** (`isNonDishLine`): harfsiz satır, "850 kcal" gibi kalori satırı, kykyemek.com'un "Al Götür Menü" bağlantı yazısı.
+  - **Öğün hiç alınmaz** (`mealProblem`): "menü yok / henüz yayımlanmadı / veri yok" yazısı; sayfadan sızan tek bir satır bile (`looksLikePageText`: `←…`, "KYK Yemek Listesi", "Kahvaltı Menüsü", "KahvaltıAkşam", "Ekim 2026", 28+ harfli yapışık kelime, link, "Şehir seçin", "Giriş yap"); sadece su, ekmek ve çaydan oluşan liste.
+  - **Arşivde kalmış eski bozuk gözlemler** (süzgeçten önce girenler) kararda (`decideAll` → `usableItems`) ve planlayıcının özetinde yok sayılır. Bütün gözlemleri bozuk olan öğünün kararı olmaz, yayına girmez.
+  - **Ölçüm:** 4 Aralık'ta arşivdeki 9231 gözlemde 47 bozuk kykmenu öğününü yakaladı (hepsi gerçekten sayfa yazısı); gerçek bir yemeğe dokunmadı. Yeni kalıp eklerken arşivde aynı ölçümü yap.
 - **Benzerlik** (`lib/normalize.mjs`): her öğün kelime köklerine çevrilir (Türkçe harf sadeleştirme, "çorba/yemek/su/ekmek/çay" gibi genel kelimeler sayılmaz, ek kırpma, ilk 6 harf). İki öğünün benzerliği = küçük kümenin büyükte bulunan oranı. **Eşik 0,7**: Kasım ölçümünde aynı gün farklı kaynaklar kahvaltıda %99, akşamda %95 eşiğin üstünde; bir gün kaymış menüler %0.
 - **Karar** (`lib/compare.mjs`): aynı menüyü verenler gruplanır; en çok **bağımsız oy** alan grup kazanır (`origin` varsa oy asıl sitenindir: kyk-yemek-api → kykyemek/kykyurtmenu). Eşitlikte güven puanı (başlangıç: kykyemek 0,92 · kepce 0,90 · kykyurtmenu/tokat/ogrenci 0,85 · diğerleri 0,80 · kykyemekmenu 0,60), sonra yazım sırası. Kazanan gruptan yazımı en düzgün kaynak gösterilir (`DISPLAY_RANK`: kepce → kykyemekNet → kykyemekliste → tokat → ogrenci → kykYemekApi → kykyurtmenu → kykmenu); kalori yoksa gruptaki başka kaynaktan.
 - **Güven puanı**: en az iki bağımsız oyun olduğu öğünlerde kazanan grupta olma oranı, 10 öğünlük ağırlıkla başlangıç puanına çekilir. Her çalışmada arşivden yeniden hesaplanır (iki tur: önce başlangıç puanlarıyla, sonra hesaplananla).
@@ -46,7 +53,7 @@ Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde or
 - `lib/http.mjs`: saygılı istek (robots, bekleme, yeniden deneme, engel). `lib/robots.mjs`: RFC 9309 yorumlayıcı.
 - `lib/cities.mjs`: 81 il (uygulamadaki kısa adlarla aynı), `toCitySlug` (Hakkari/Hakkâri, Afyon vb.).
 - `lib/dates.mjs`: tarih yardımcıları, `parseTurkishDate`, `todayInTurkey`.
-- `lib/record.mjs`: kayıt `{ source, citySlug, date, meal, items, calories, url, origin }` ve kontrolü; bir kaynakta il+gün+öğün başına tek kayıt.
+- `lib/record.mjs`: kayıt `{ source, citySlug, date, meal, items, calories, url, origin }` ve kontrolü (bozuk satır süzgeci dahil); bir kaynakta il+gün+öğün başına tek kayıt.
 - `lib/source.mjs`: okuyucu sonucu (`ok/empty/stale/blocked/disallowed/needs-reader/disabled/error`), `pickForThisRun` (sayfaları 6 saatlik çalışma dilimlerine dağıtır; `full` ise hepsi).
 - `lib/nextData.mjs`: Next.js sayfalarına gömülü veriyi metin olarak okur (kod çalıştırmaz).
 - `lib/collect.mjs`: bütün okuyucuları paralel çalıştırır; biri çökerse diğerleri devam eder.
@@ -117,6 +124,19 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
   - [ ] Adım 2: uygulamada "Menü gönder" e-postasının gövdesi, iletişim ve Hakkında ekranı dokunuşları.
   - [ ] Adım 3: ilk gerçek gönderim (fotoğraf gelince) uçtan uca.
   - [ ] Adım 4 (isteğe bağlı): kykyurtmenu.com, yurtmenu.net, kykyemek.com ve Play Store'daki KYK menü uygulamalarına e-posta taslakları (kullanıcı gönderir); erişim gelirse tek dosyalık okuyucu.
+- [ ] Ek sistemin ana toplayıcıya taşınması (plan 4 Aralık 2026). `kyk-ek-sistem/` kullanıcının 3 Aralık'ta başka bir araçla yazdığı modül: iş akışında ana toplayıcıdan sonra çalışıp `menus.json`'daki boşları kendi karar motoruyla dolduruyor. Kullanıcı kararları:
+  - yurtmenu.net, ogrenciyemek.com ve kykyemek.com (ana sayfa) için izin var; bulunan başka siteler de onayla eklenecek.
+  - Lisanssız GitHub depoları (Manisa ×2, Isparta/Syrblo, kykgunlukyemek) kullanılacak.
+  - `menus.json` bütün ayı içerecek.
+
+  Adımlar:
+  - [x] Adım 1: otomatik GitHub depo keşfi kaldırıldı (herkes sahte menü sokabiliyordu), uyarı iki sistemden biri bozulunca da çalışıyor (`ae8e74f`).
+  - [x] Adım 2: bozuk satır süzgeci ana toplayıcıda (yukarıda "Karar kuralları").
+  - [ ] Adım 3: bütün ay (okuma ve yayın ayın tamamı) ve "yarım öğün" önceliği.
+  - [ ] Adım 4: izinli siteler ana okuyucu olarak (kykyemek.com ana sayfa + şehir çerezi, yurtmenu.net il sayfaları, ogrenciyemek.com).
+  - [ ] Adım 5: GitHub depoları ana okuyucu olarak. Isparta'da yıl haftanın günüyle doğrulanamayan kayıt alınmaz; otomatik depo keşfi taşınmaz.
+  - [ ] Adım 6: ek sistemi kaldır; önce ana toplayıcının kapsamı yayındakiyle karşılaştırılır.
+  - [ ] Adım 7: yeni site araştırması (kullanıcı onayıyla).
 
 ## Otomatik çalışma (GitHub Actions)
 - `.github/workflows/topla.yml`, "Menüleri topla": günde 4 kez (UTC `17 3,9,15,21 * * *` = Türkiye 06:17/12:17/18:17/00:17; saat başı GitHub'da yoğun, 2 Aralık 00:00 çalışması hiç gelmedi), elle ("Run workflow") ve kod ya da öğrenci gönderimi değişince (`push`: kod dosyaları ve `gonderimler/**`; botun `data/` kayıtları tetiklemez). Node 24 → `npm ci` → `npm test` → `npm run topla` (hata verse de devam) → `data/` değiştiyse `github-actions[bot]` adıyla commit ("Menüler güncellendi: tarih saat", Türkiye saati Node ile hesaplanır) → `git pull --rebase` + push (3 deneme) → toplama başarısızsa çalışma kırmızı biter (GitHub e-posta atar).
