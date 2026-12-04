@@ -18,6 +18,7 @@ Bu resmî bir KYK/GSB projesi değildir. Menüler bilgi amaçlıdır; yemekhaned
 | [kykyemekliste.com](https://kykyemekliste.com) | İl ve öğün sayfalarındaki gömülü veri | |
 | [kykyemek.com](https://kykyemek.com) | Ana sayfa, sitenin kendi il seçimi çereziyle | 19 il; her il ve öğün için ayın tamamı. Menü adresi isteklerimizi kabul etmiyor (401), ona gidilmez. |
 | [yurtmenu.net](https://yurtmenu.net) | Günlük il sayfaları (robots.txt'nin kapattığı `/api/` adresine gidilmez) | kykyemek.com'un kopyası; yedek olarak okunur, menüler kykyemek.com adına sayılır. |
+| ogrenciyemek.com | Kullanılmıyor | Menüsü olmayan illerde başka bir ilin menüsünü gösteriyor (4 Aralık 2026'da gözlendi); bu tür veri gerçek il menüsü gibi gösterilmez. |
 | Öğrenci gönderimi | Bu depodaki `gonderimler/` klasörü | Öğrencilerin uygulamadan e-postayla gönderdiği yurt panosu fotoğraflarından elle aktarılır, eklenmeden önce kontrol edilir. Fotoğraflar ve gönderen bilgileri depoda tutulmaz. |
 
 ## Sitelere saygı

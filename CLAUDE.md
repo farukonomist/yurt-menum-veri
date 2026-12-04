@@ -11,6 +11,9 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 ## Kurallar (değiştirmeden önce kullanıcıya sor)
 - Siteye saygı: `YurtMenumBot/1.0` adıyla istek, robots.txt'ye uyum, site başına sıralı istek ve bekleme, 401/403/429'da o çalışmada siteyi bırakma. **Engel aşılmaz:** tarayıcı taklidi, gizli anahtar, Cloudflare atlatma yok. Sitenin herkese açık sayfasında kendi tercih çerezini göndermek (kykyemek.com'un il seçimi) engel aşmak sayılmaz: giriş ya da anahtar isteyen adrese (kykyemek.com'un 401 veren menü adresi) hiç gidilmez.
 - Mobil uygulamalar ancak geliştiricinin verdiği erişimle eklenir; uygulamayı çözmek (tersine mühendislik) yok.
+- Yeni kaynak eklemeden önce:
+  - **Sahte menü denetimi:** hiçbir kaynakta menüsü olmayan bir ilin (ör. Van) sayfasına bak. Site orada başka bir ilin menüsünü ya da genel bir menü gösteriyorsa o sayfalar asla alınmaz (ogrenciyemek.com örneği).
+  - **Kopya denetimi:** sitenin kapsadığı illeri ve menüleri mevcut kaynaklarla karşılaştır. Başka bir sitenin kopyasıysa kayıtlar asıl site adına (`origin`) sayılır (yurtmenu.net → kykyemek).
 - Yedek/genel veri (`standart_kyk`, `syrblo_yedek`) gerçek il menüsü sayılmaz.
 - Öğrenci gönderimlerinde fotoğraflar (`gelen/`, git'e girmez) ve gönderenin adı/e-postası depoya asla girmez. Kontrol edilmemiş ya da gerçek bir yurt menüsü gibi görünmeyen gönderim eklenmez.
 - kepce.org verisi kullanılırken görünür kaynak ve bağlantı gerekir (uygulamanın Hakkında ekranı ve menü altı).
@@ -30,6 +33,7 @@ Uygulama projesindekiyle aynı: kullanıcı yazılımda yeni, her şey **basit T
 | `kykyemekmenu` | kykyemekmenu.com | `/menu/{il}/sabah|aksam/` | Eylül'den beri güncellenmiyor → tek sayfaya bakıp "stale". |
 | `kykyemek` | kykyemek.com | Ana sayfa, sitenin "şehir seçimi" çereziyle: `city=<İl, UTF-8 kodlu>; mealType=false\|true` (kahvaltı/akşam) | 19 il; sayfa başına ayın 31 günü. Menü adresi (`/Menu/GetDailyMenu`) botumuza 401 veriyor; ana sayfa robots'ta açık, kullanıcı izin aldı (4 Aralık 2026). Listede olmayan il ve ASCII yazılmış ad ("Canakkale") İstanbul'a düşüyor; bu yüzden başlık ("Ankara Kyk Akşam Yemeği Listesi") denetleniyor. Çerezsiz ana sayfa = İstanbul kahvaltısı. Kahvaltılarda "Al Götür Menü" satırı var (süzgeç atıyor). Kalori aralığının üst sınırı. Çalışma başına 16 sayfa, il+öğün başına 12 saatte bir; 3 sn. |
 | `yurtmenu` | yurtmenu.net | İl sayfaları `/{il}?date=GÜN` (sunucuda hazırlanıyor, robots'ta açık; `/api/`'ye hiç gidilmez) | **kykyemek.com'un kopyası** (4 Aralık 2026: Aralık'ta aynı 19 il, aynı menüler ve kaloriler; "Veri Detayları" sayfası). Kullanıcı kararıyla yedek olarak okunur, kayıtlar `origin: 'kykyemek'` (ayrı oy sayılmaz, uygulamada kykyemek.com gösterilir). Sayfa başına tek gün. Verisi olan il: bugün + yarın, günde bir; verisi olmayan il: sadece bugün, haftada bir. Verisi olmayan sayfada "Veri yok. Menüye sahipseniz…" yazar. Çalışma başına 12 sayfa, 3 sn. |
+| — | ogrenciyemek.com | **kullanılmıyor** (kullanıcı kararı, 4 Aralık 2026) | Menüsü olmayan illerde (Van, Adıyaman, Hakkâri…) sahte menü gösteriyor: Isparta'nın akşam yemeği ve uydurma bir kahvaltı (750/920 kcal). Gerçek verisi olan illerde (sayfada "Aralık 2026 (aylık)" bölümü var) kykyemek.com'un kopyası gibi, ama seçmeli yemekler virgülle düzleştirilmiş. Ek sistemden de çıkarıldı. |
 | `ogrenci` | Öğrenci gönderimi (bu depo) | `gonderimler/YYYY-MM/<il>.json`, diskten | Öğrencilerin e-postayla yolladığı pano fotoğraflarından aktarılır (aşağıda "Öğrenci gönderimleri"). Adresi yok; uygulama adını bağlantısız gösterir. "Tam" kaynak: dosyada olmayan öğün arşivden de kalkar. |
 
 Kaynakların çoğu aynı kökten (kykyemek.com) besleniyor; Kasım verisinde ortak günlerde %95–100 uyuşuyorlar. Bilinen hatalar:
@@ -133,10 +137,10 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
   - [x] Adım 1: otomatik GitHub depo keşfi kaldırıldı (herkes sahte menü sokabiliyordu), uyarı iki sistemden biri bozulunca da çalışıyor (`ae8e74f`).
   - [x] Adım 2: bozuk satır süzgeci ana toplayıcıda (yukarıda "Karar kuralları").
   - [x] Adım 3: bütün ay (okuma ve yayın ayın tamamı, `publishWindow`) ve planlayıcıda "yarım öğün" önceliği. Ana toplayıcı tek başına bugün 59 ilde menü verdi; kykyemek.net il sayfaları 12 saatte bir okunduğu için ay sonu günleri bir sonraki okumalarda dolar.
-  - [ ] Adım 4: izinli siteler ana okuyucu olarak, her site ayrı commit:
+  - [x] Adım 4: izinli siteler ana okuyucu olarak, her site ayrı commit:
     - [x] 4a kykyemek.com: ana sayfa + şehir çerezi (yukarıda kaynak tablosu). İlk denemede 16 sayfada 465 öğün, uyuşmazlık 0.
     - [x] 4b yurtmenu.net il sayfaları. İnceleme sonucu: kykyemek.com'un kopyası (aynı 19 il) ve menüsüz 22 ilin hiçbiri orada yok. Kullanıcı yine de yedek olarak okunmasını istedi; kayıtlar kykyemek.com adına (yukarıda kaynak tablosu).
-    - [ ] 4c ogrenciyemek.com.
+    - [x] 4c ogrenciyemek.com: okunmuyor. İnceleme menüsü olmayan illerde sahte menü gösterdiğini ortaya çıkardı; kullanıcı kararıyla ek sistemden de çıkarıldı (yukarıda kaynak tablosu).
   - [ ] Adım 5: GitHub depoları ana okuyucu olarak. Isparta'da yıl haftanın günüyle doğrulanamayan kayıt alınmaz; otomatik depo keşfi taşınmaz.
   - [ ] Adım 6: ek sistemi kaldır; önce ana toplayıcının kapsamı yayındakiyle karşılaştırılır.
   - [ ] Adım 7: yeni site araştırması (kullanıcı onayıyla).
