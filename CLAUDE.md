@@ -133,7 +133,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
   - [ ] Adım 2: uygulamada "Menü gönder" e-postasının gövdesi, iletişim ve Hakkında ekranı dokunuşları.
   - [ ] Adım 3: ilk gerçek gönderim (fotoğraf gelince) uçtan uca.
   - [ ] Adım 4 (isteğe bağlı): kykyurtmenu.com, yurtmenu.net, kykyemek.com ve Play Store'daki KYK menü uygulamalarına e-posta taslakları (kullanıcı gönderir); erişim gelirse tek dosyalık okuyucu.
-- [ ] Ek sistemin ana toplayıcıya taşınması (plan 4 Aralık 2026). `kyk-ek-sistem/` kullanıcının 3 Aralık'ta başka bir araçla yazdığı modül: iş akışında ana toplayıcıdan sonra çalışıp `menus.json`'daki boşları kendi karar motoruyla dolduruyor. Kullanıcı kararları:
+- [x] Ek sistemin ana toplayıcıya taşınması (plan 4 Aralık 2026; Adım 1–6 bitti 5 Aralık 2026). `kyk-ek-sistem/` kullanıcının 3 Aralık'ta başka bir araçla yazdığı modüldü: iş akışında ana toplayıcıdan sonra çalışıp `menus.json`'daki boşları kendi karar motoruyla dolduruyordu. İyi fikirleri ana toplayıcıya taşındı, modül silindi (git geçmişinde `af52a7b`). Kullanıcı kararları:
   - yurtmenu.net, ogrenciyemek.com ve kykyemek.com (ana sayfa) için izin var; bulunan başka siteler de onayla eklenecek.
   - Lisanssız GitHub depoları (Manisa ×2, Isparta/Syrblo, kykgunlukyemek) kullanılacak.
   - `menus.json` bütün ayı içerecek.
@@ -147,7 +147,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
     - [x] 4b yurtmenu.net il sayfaları. İnceleme sonucu: kykyemek.com'un kopyası (aynı 19 il) ve menüsüz 22 ilin hiçbiri orada yok. Kullanıcı yine de yedek olarak okunmasını istedi; kayıtlar kykyemek.com adına (yukarıda kaynak tablosu).
     - [x] 4c ogrenciyemek.com: okunmuyor. İnceleme menüsü olmayan illerde sahte menü gösterdiğini ortaya çıkardı; kullanıcı kararıyla ek sistemden de çıkarıldı (yukarıda kaynak tablosu).
   - [x] Adım 5: GitHub depoları ana okuyucu olarak (5 Aralık 2026): `manisa`, `manisaKula`, `isparta`, `kykgunlukyemek` (yukarıda kaynak tablosu). Isparta'da gün adıyla doğrulanamayan kayıt alınmaz; otomatik depo keşfi taşınmadı. Ek sistemdeki eski Manisa ayrıştırıcısının ArdaaaU'da `s`/`y` alanlarını (ikinci ana yemek, pilav) kaçırdığı görüldü; yenisi bütün alanları okur. Kuru denemede ana toplayıcı tek başına Manisa'yı 31 gün iki kaynakla veriyor, uyuşmazlık 0.
-  - [ ] Adım 6: ek sistemi kaldır; önce ana toplayıcının kapsamı yayındakiyle karşılaştırılır.
+  - [x] Adım 6: ek sistem kaldırıldı (5 Aralık 2026). Önce ana toplayıcı arşivden, internete çıkmadan, tek başına yayın dosyasını üretti: yayındakiyle birebir aynı (2749 öğün, eksik ya da farklı öğün 0, bugün 61 il); yani ek sistem artık hiçbir şey eklemiyordu. İş akışı, `package.json` ve uyarı koşulu ek sistemden önceki hâline döndü; `kyk-ek-sistem/` ve `CLAUDE_BIRLESTIRME.md` silindi.
   - [ ] Adım 7: yeni site araştırması (kullanıcı onayıyla).
 
 ## Otomatik çalışma (GitHub Actions)
