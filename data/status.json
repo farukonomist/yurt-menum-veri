@@ -1,19 +1,19 @@
 {
- "generatedAt": "2026-12-04T13:57:04.172Z",
+ "generatedAt": "2026-12-04T14:16:17.791Z",
  "today": "2026-12-04",
  "window": {
   "from": "2026-12-01",
-  "to": "2026-12-14"
+  "to": "2026-12-31"
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 58,
-  "citiesWithMenuInWindow": 58,
-  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Bartın","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Manisa","Mardin","Muş","Ordu","Osmaniye","Şırnak","Van","Yalova"],
+  "citiesWithMenuToday": 60,
+  "citiesWithMenuInWindow": 60,
+  "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Manisa","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 53,
-   "changed": 14,
-   "unchanged": 716,
+   "added": 785,
+   "changed": 0,
+   "unchanged": 732,
    "removed": 0
   }
  },
@@ -21,13 +21,13 @@
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 517,
+   "records": 1146,
    "cities": 19,
    "notes": [],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.997,
-   "seconds": 24
+   "seconds": 25
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -44,22 +44,24 @@
    "records": 0,
    "cities": 0,
    "notes": ["44 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "rejected": 37,
+   "problems": ["canakkale 2026-12-26 dinner: sayfa yazısı sızmış","cankiri 2026-12-26 dinner: sayfa yazısı sızmış","corum 2026-12-26 dinner: sayfa yazısı sızmış","denizli 2026-12-26 dinner: sayfa yazısı sızmış","duzce 2026-12-26 dinner: sayfa yazısı sızmış"],
    "trust": 0.962,
-   "seconds": 96
+   "seconds": 176
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
    "status": "ok",
-   "records": 108,
+   "records": 82,
    "cities": 41,
-   "notes": ["40 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
-   "trust": 0.997,
-   "seconds": 7
+   "notes": ["41 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
+   "trust": 0.998,
+   "seconds": 4
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 100,
+   "records": 202,
    "cities": 11,
    "notes": ["Kaynağın son güncellemesi: 2026-12-04T11:43:02.400034+03:00"],
    "trust": 0.997,
@@ -68,10 +70,10 @@
   "tokat": {
    "name": "Tokat KYK Menü (GitHub)",
    "status": "ok",
-   "records": 28,
+   "records": 62,
    "cities": 1,
    "notes": [],
-   "trust": 0.985,
+   "trust": 0.989,
    "seconds": 2
   },
   "kykyemekmenu": {
@@ -86,8 +88,8 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 30,
-   "cities": 4,
+   "records": 25,
+   "cities": 3,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": 0.987,
    "seconds": 82
@@ -138,23 +140,23 @@
   },
   "kykyemek": {
    "score": 0.997,
-   "agree": 1952,
-   "total": 1957
+   "agree": 2054,
+   "total": 2059
   },
   "kepce": {
    "score": 0.997,
-   "agree": 2011,
-   "total": 2016
+   "agree": 2215,
+   "total": 2220
   },
   "tokat": {
-   "score": 0.985,
-   "agree": 88,
-   "total": 88
+   "score": 0.989,
+   "agree": 122,
+   "total": 122
   },
   "kykyemekNet": {
-   "score": 0.997,
-   "agree": 712,
-   "total": 712
+   "score": 0.998,
+   "agree": 848,
+   "total": 848
   }
  },
  "hosts": {
@@ -183,16 +185,16 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 45,
-   "ok": 44,
+   "requests": 82,
+   "ok": 81,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
   },
   "kykyemek.net": {
-   "requests": 3,
-   "ok": 2,
+   "requests": 2,
+   "ok": 1,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -231,15 +233,6 @@
    "blocked": "site isteklerimizi kabul etmiyor (HTTP 401)"
   }
  },
- "conflicts": [
-  {
-   "date": "2026-12-01",
-   "city": "istanbul",
-   "meal": "breakfast",
-   "chosen": ["kepce","kykyemekNet","kykyemek"],
-   "outvoted": ["kykyemekliste"],
-   "tie": false
-  }
- ],
- "conflictCount": 1
+ "conflicts": [],
+ "conflictCount": 0
 }
