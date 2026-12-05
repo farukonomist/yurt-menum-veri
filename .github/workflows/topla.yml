@@ -1,14 +1,18 @@
 # Menüleri toplayıp data/ klasörünü güncelleyen otomatik çalışma.
-# Günde 4 kez kendiliğinden ve kod değişince bir kez çalışır; GitHub'da Actions → "Menüleri topla" → "Run workflow" ile elle de başlatılabilir.
+# Saatte bir uyanır ama günde en fazla 4 kez toplar (her 6 saatlik dilimde bir); kod değişince bir kez çalışır;
+# GitHub'da Actions → "Menüleri topla" → "Run workflow" ile elle de başlatılabilir.
 # Toplama hata verirse ya da yeni dosya yayımlanmazsa ("kötüyse yayımlama" kuralı) çalışma kırmızı biter
 # ve GitHub depo sahibine e-posta atar; o çalışmanın durum dosyası (data/status.json) yine kaydedilir.
 name: Menüleri topla
 
 on:
   schedule:
-    # Türkiye saatiyle 06:17, 12:17, 18:17 ve 00:17 (GitHub saatleri UTC'dir). Saat başı bilerek kullanılmıyor:
-    # GitHub saat başlarındaki yoğunlukta zamanlanmış çalışmaları geciktirip atlayabiliyor (2 Aralık 00:00 çalışması gelmedi).
-    - cron: '17 3,9,15,21 * * *'
+    # Her saatin 17. dakikasında uyanır. GitHub zamanlanmış çalışmaların bir kısmını hiç başlatmıyor ya da saatlerce
+    # geciktiriyor (3–5 Aralık 2026: günde 4 yerine ~2 çalışma geldi); saatte bir uyanınca her dilimde birkaç şans olur.
+    # Toplama yine günde en fazla 4 kez yapılır: "Bu dilimde toplandı mı?" adımı, Türkiye saatiyle aynı 6 saatlik dilimde
+    # (00–06, 06–12, 12–18, 18–24) çalışma olduysa sitelere hiç istek atmadan bitirir (scripts/dilim.mjs).
+    # Saat başı bilerek kullanılmıyor: GitHub saat başlarındaki yoğunlukta çalışmaları atlayabiliyor.
+    - cron: '17 * * * *'
   workflow_dispatch: {}
   # Kod ya da öğrenci gönderimi değişince bir kez çalışır (yeni menü birkaç dakikada yayına girsin).
   # Botun data/ kayıtları bunu tetiklemez.
@@ -39,21 +43,36 @@ jobs:
     steps:
       - name: Depoyu indir
         uses: actions/checkout@v5
+        with:
+          # Sırada bekleyen bir çalışma da bir öncekinin kaydettiği en yeni data/status.json'u görsün.
+          ref: main
+
+      # Zamanlanmış çalışmada bu dilimde zaten toplandıysa sonraki adımlar atlanır (run=false).
+      # Ubuntu'da hazır gelen Node yeter; betik paket kullanmıyor.
+      - name: Bu dilimde toplandı mı?
+        id: gate
+        run: node scripts/dilim.mjs
 
       - name: Node.js kur
+        if: steps.gate.outputs.run == 'true'
         uses: actions/setup-node@v5
         with:
           node-version: 24
           cache: npm
 
       - name: Paketleri kur
+        if: steps.gate.outputs.run == 'true'
         run: npm ci
 
       - name: Testler
+        if: steps.gate.outputs.run == 'true'
         run: npm test
 
+      # Kapı kapalıysa ya da testler geçmezse atlanır (if'e GitHub success() koşulunu kendisi ekler);
+      # aşağıdaki kaydet ve uyar adımları bu adımın sonucuna baktığı için onlar da atlanır.
       - name: Menüleri topla
         id: topla
+        if: steps.gate.outputs.run == 'true'
         continue-on-error: true
         run: npm run topla
 

@@ -1,10 +1,14 @@
 import assert from 'node:assert/strict';
 import { describe, it } from 'node:test';
 import { CITIES, CITY_SLUGS, cityName, foldTurkish, toCitySlug } from '../lib/cities.mjs';
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import {
   addDays, addMonths, daysBetween, daysInMonth, isIsoDate, mondayOf, monthNumber, monthSlug,
-  monthsBetween, parseTurkishDate, todayInTurkey,
+  monthsBetween, parseTurkishDate, slotOf, todayInTurkey,
 } from '../lib/dates.mjs';
+import { decide, readLastRunAt } from '../scripts/dilim.mjs';
 import { cleanText, createRecordSink, makeRecord } from '../lib/record.mjs';
 
 describe('iller', () => {
@@ -81,6 +85,50 @@ describe('tarihler', () => {
     assert.equal(monthSlug(12), 'aralik');
     assert.equal(monthSlug(8), 'agustos');
     assert.equal(monthNumber('ŞUBAT'), 2);
+  });
+});
+
+describe('çalışma dilimi ve toplama kapısı', () => {
+  it('Türkiye saatiyle 6 saatlik dilimleri verir', () => {
+    assert.equal(slotOf(new Date('2026-12-05T02:59:00Z')), '2026-12-05#0'); // Türkiye 05:59
+    assert.equal(slotOf(new Date('2026-12-05T03:00:00Z')), '2026-12-05#1'); // 06:00
+    assert.equal(slotOf(new Date('2026-12-05T09:17:00Z')), '2026-12-05#2'); // 12:17
+    assert.equal(slotOf(new Date('2026-12-05T20:59:00Z')), '2026-12-05#3'); // 23:59
+    assert.equal(slotOf(new Date('2026-12-05T21:00:00Z')), '2026-12-06#0'); // gece yarısı: ertesi gün
+    assert.equal(slotOf(new Date('2026-12-31T21:30:00Z')), '2027-01-01#0'); // yıl geçişi
+  });
+
+  const now = new Date('2026-12-05T10:17:00Z'); // Türkiye 13:17 → 12–18 dilimi
+
+  it('zamanlanmış çalışma değilse her zaman toplar', () => {
+    const lastRunAt = '2026-12-05T10:00:00Z';
+    assert.equal(decide({ event: 'push', lastRunAt, now }).run, true);
+    assert.equal(decide({ event: 'workflow_dispatch', lastRunAt, now }).run, true);
+    assert.equal(decide({ event: undefined, lastRunAt, now }).run, true);
+  });
+
+  it('aynı dilimde çalışıldıysa toplamaz, önceki dilimdeyse toplar', () => {
+    assert.equal(decide({ event: 'schedule', lastRunAt: '2026-12-05T09:05:00Z', now }).run, false); // 12:05
+    assert.equal(decide({ event: 'schedule', lastRunAt: '2026-12-05T08:59:00Z', now }).run, true); // 11:59
+    assert.equal(decide({ event: 'schedule', lastRunAt: '2026-12-04T10:00:00Z', now }).run, true); // dün aynı saat
+  });
+
+  it('son çalışma bilinmiyorsa toplar', () => {
+    assert.equal(decide({ event: 'schedule', lastRunAt: null, now }).run, true);
+    assert.equal(decide({ event: 'schedule', lastRunAt: 'bozuk', now }).run, true);
+  });
+
+  it('durum dosyası yoksa ya da bozuksa son çalışma bilinmez', () => {
+    const dir = mkdtempSync(join(tmpdir(), 'dilim-'));
+    try {
+      assert.equal(readLastRunAt(join(dir, 'yok.json')), null);
+      writeFileSync(join(dir, 'bozuk.json'), '{ yarım');
+      assert.equal(readLastRunAt(join(dir, 'bozuk.json')), null);
+      writeFileSync(join(dir, 'iyi.json'), JSON.stringify({ generatedAt: '2026-12-05T09:05:00Z' }));
+      assert.equal(readLastRunAt(join(dir, 'iyi.json')), '2026-12-05T09:05:00Z');
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
   });
 });
 
