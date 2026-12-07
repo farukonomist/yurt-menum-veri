@@ -66,3 +66,10 @@ GitHub Actions günde 4 kez (Türkiye saatiyle 06:17, 12:17, 18:17, 00:17) `npm 
 - `scripts/`: komut satırı araçları
 - `gonderimler/`: öğrenci gönderimleri, `YYYY-AA/<il>.json` (biçimi `sources/ogrenci.mjs`'nin başında)
 - `test/`: testler; `test/fixtures/` sitelerden alınmış küçük örnekler (sadece menü kısımları) ve uydurma bir öğrenci gönderimi örneği
+- `acik-veri/urunler-tr/`: Yurt Menüm uygulamasının paketli ürün listesi (aşağıda "Açık veri")
+
+## Açık veri: Türkiye paketli ürünleri
+
+`acik-veri/urunler-tr/products_tr.jsonl`, Yurt Menüm uygulamasının besin bölümündeki paketli ürün listesinin (barkod, ad, marka, kategori, 100 g'daki kalori ve makrolar) aynısıdır. Liste [Open Food Facts](https://world.openfoodfacts.org) veritabanından türetilmiştir ve aynı lisansla, **Open Database License (ODbL) 1.0** ile paylaşılır; tek tek kayıtların içeriği Database Contents License (DbCL) 1.0 altındadır. Kaynak: Open Food Facts katkıcıları. Nasıl hazırlandığı ve lisansın ayrıntıları klasördeki `README.md` dosyasında.
+
+Bu dosya menü toplayıcısının bir parçası değildir: uygulama deposundaki betik (`npm run build:products`, sonra `npm run publish:products`) üretir ve buraya koyar. Ambalaj fotoğrafları ve logolar yoktur.
