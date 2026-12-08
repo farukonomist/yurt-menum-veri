@@ -1,6 +1,6 @@
 # Yurt Menüm: Türkiye paketli ürünleri (Open Food Facts türevi)
 
-Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `products_tr_v2.db`,
+Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `products_tr_v3.db`,
 **Open Food Facts** veritabanından türetilmiştir.
 
 - Kaynak: Open Food Facts katkıcıları, https://world.openfoodfacts.org
@@ -22,11 +22,12 @@ Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `pro
   üretici bilgisi). Sadece birim çevrildi (kJ → kcal, tuz → sodyum mg). kcal kutusuna kJ değeri
   yazılmış ürünlerde kcal, kJ'den çevrildi (notu: `kcal_tutarsizdi`).
 - Aynı barkodun kopyalarından en dolu olanı bırakıldı; kategori ve porsiyon yazısı eklendi.
+- Yurt Menüm'ün ayrı tuttuğu etiket verisinde de bulunan barkodlar bu dosyaya alınmadı.
 - Ambalaj fotoğrafları ve logolar alınmadı.
 
 ## Dosya
 `products_tr.jsonl`: her satır bir ürün (uygulamadaki veritabanının `foods` tablosunun aynısı).
-Ürün sayısı: 5280. Oluşturma: 2026-12-08T17:27:28Z.
+Ürün sayısı: 5065. Oluşturma: 2026-12-08T18:53:53Z.
 
 ---
 
