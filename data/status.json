@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-16T06:58:10.575Z",
+ "generatedAt": "2026-12-16T17:56:48.555Z",
  "today": "2026-12-16",
  "window": {
   "from": "2026-12-01",
@@ -7,13 +7,13 @@
  },
  "published": true,
  "summary": {
-  "citiesWithMenuToday": 51,
+  "citiesWithMenuToday": 53,
   "citiesWithMenuInWindow": 61,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 198,
-   "changed": 298,
-   "unchanged": 5800,
+   "added": 45,
+   "changed": 149,
+   "unchanged": 1921,
    "removed": 0
   }
  },
@@ -40,32 +40,30 @@
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
-   "status": "ok",
-   "records": 648,
-   "cities": 25,
-   "notes": ["67 hafta yakın zamanda okunduğu için tekrar istenmedi."],
-   "rejected": 26,
-   "problems": ["aydin 2026-12-26 dinner: sayfa yazısı sızmış","balikesir 2026-12-26 dinner: sayfa yazısı sızmış","bursa 2026-12-26 dinner: sayfa yazısı sızmış","cankiri 2026-12-26 dinner: sayfa yazısı sızmış","corum 2026-12-26 dinner: sayfa yazısı sızmış"],
-   "trust": 0.97,
-   "seconds": 282
+   "status": "empty",
+   "records": 0,
+   "cities": 0,
+   "notes": ["152 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "trust": 0.971,
+   "seconds": 98
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
    "status": "ok",
-   "records": 2499,
+   "records": 82,
    "cities": 41,
-   "notes": [],
+   "notes": ["41 il sayfası yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.991,
-   "seconds": 171
+   "seconds": 9
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
-   "records": 915,
-   "cities": 23,
-   "notes": ["Kaynağın son güncellemesi: 2026-12-15T18:23:02.996577+03:00"],
+   "records": 109,
+   "cities": 10,
+   "notes": ["Kaynağın son güncellemesi: 2026-12-16T12:29:14.113703+03:00"],
    "trust": 0.998,
-   "seconds": 8
+   "seconds": 9
   },
   "tokat": {
    "name": "Tokat KYK Menü (GitHub)",
@@ -88,27 +86,27 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 169,
-   "cities": 5,
-   "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
+   "records": 96,
+   "cities": 4,
+   "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda.","https://kykyemekliste.com/tekirdag/aksam: site \"çok fazla istek\" dedi (HTTP 429)"],
    "trust": 0.952,
-   "seconds": 82
+   "seconds": 114
   },
   "kykyemek": {
    "name": "kykyemek.com",
    "status": "ok",
-   "records": 496,
-   "cities": 9,
-   "notes": ["Siteyi yormamak için bu çalışmada 16 sayfa okundu; 24 sayfa sonraki çalışmalarda."],
+   "records": 465,
+   "cities": 8,
+   "notes": ["15 sayfa yakın zamanda okunduğu için tekrar istenmedi.","Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda."],
    "trust": 0.998,
-   "seconds": 58
+   "seconds": 59
   },
   "yurtmenu": {
    "name": "yurtmenu.net",
    "status": "empty",
    "records": 0,
    "cities": 0,
-   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 84 sayfa sonraki çalışmalarda."],
+   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 72 sayfa sonraki çalışmalarda."],
    "trust": null,
    "seconds": 40
   },
@@ -141,12 +139,12 @@
   },
   "kykgunlukyemek": {
    "name": "kykgunlukyemek (GitHub)",
-   "status": "ok",
-   "records": 206,
-   "cities": 5,
-   "notes": ["Bu çalışmada 38 il dosyasının 20 tanesi okundu; kalanlar sonraki çalışmalarda."],
+   "status": "stale",
+   "records": 0,
+   "cities": 0,
+   "notes": ["İlk 3 il dosyasında istenen günlerden menü yok; depo güncellenmiyor olabilir, bu çalışmada bırakıldı."],
    "trust": null,
-   "seconds": 31
+   "seconds": 12
   },
   "ogrenci": {
    "name": "Öğrenci gönderimi",
@@ -161,17 +159,17 @@
  "trust": {
   "kykyurtmenu": {
    "score": 0.998,
-   "agree": 693,
-   "total": 693
+   "agree": 708,
+   "total": 708
   },
   "kykyemekliste": {
    "score": 0.952,
-   "agree": 864,
-   "total": 906
+   "agree": 865,
+   "total": 907
   },
   "kykmenu": {
-   "score": 0.97,
-   "agree": 2349,
+   "score": 0.971,
+   "agree": 2351,
    "total": 2420
   },
   "kykyemek": {
@@ -191,8 +189,8 @@
   },
   "kykyemekNet": {
    "score": 0.991,
-   "agree": 1603,
-   "total": 1615
+   "agree": 1610,
+   "total": 1622
   },
   "isparta": {
    "score": 0.939,
@@ -236,24 +234,24 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 130,
-   "ok": 129,
+   "requests": 45,
+   "ok": 44,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
   },
   "kykyemek.net": {
-   "requests": 43,
-   "ok": 42,
+   "requests": 2,
+   "ok": 1,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
    "blocked": null
   },
   "raw.githubusercontent.com": {
-   "requests": 28,
-   "ok": 27,
+   "requests": 11,
+   "ok": 10,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -268,12 +266,12 @@
    "blocked": null
   },
   "kykyemekliste.com": {
-   "requests": 9,
-   "ok": 8,
+   "requests": 11,
+   "ok": 7,
    "notFound": 0,
-   "failed": 0,
+   "failed": 1,
    "disallowed": 0,
-   "blocked": null
+   "blocked": "site \"çok fazla istek\" dedi (HTTP 429)"
   },
   "kykyemek.com": {
    "requests": 17,
@@ -293,38 +291,6 @@
   }
  },
  "conflicts": [
-  {
-   "date": "2026-12-01",
-   "city": "istanbul",
-   "meal": "breakfast",
-   "chosen": ["kepce","kykyemek","kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-01",
-   "city": "izmir",
-   "meal": "breakfast",
-   "chosen": ["kepce","kykyemek","kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-16",
-   "city": "balikesir",
-   "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykmenu"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-16",
-   "city": "balikesir",
-   "meal": "dinner",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykmenu"],
-   "tie": true
-  },
   {
    "date": "2026-12-17",
    "city": "adana",
@@ -854,5 +820,5 @@
    "tie": true
   }
  ],
- "conflictCount": 70
+ "conflictCount": 66
 }
