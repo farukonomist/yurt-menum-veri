@@ -6,19 +6,20 @@
 //     (`const KYK_MENU_DATA = {...}`); kod çalıştırılmaz, süslü parantezlerin arası JSON olarak okunur.
 //     Yemekler ayrı ayrı yazılmış: art arda gelen çorbalar ve "Ana yemek" notlu yemekler seçmeli olduğu için
 //     "A / B" diye birleştirilir (kepce'deki gibi). Su ve ekmek uygulamanın tanıdığı yazıma çevrilir, çay atlanır.
-//  2) ArdaaaU/KykYemek: sayfaya gömülü `breakfastData` / `dinnerData` nesneleri, gün başına
-//     `"5": { d: "Cumartesi", c: "...", a: "...", ..., k: "835" }`. Ay ve yıl "Aralık 2026 Akşam" başlığından.
-//     Sayfanın başlığında "Manisa Kula" yazıyor ama menü Manisa'nın genel listesiyle aynı.
+//  2) ArdaaaU/KykYemek: menu.json, `{ year, month, breakfast, dinner }`; öğünde gün başına
+//     `"5": { d: "Cumartesi", c: "...", a: "...", ..., k: "835" }`. (5 Aralık 2026'ya kadar aynı nesneler sayfaya
+//     gömülüydü, `breakfastData` / `dinnerData`; depo o gün dosyaları ayırınca okuyucu 17 Aralık'a kadar okuyamadı.)
+//     Sitenin başlığında "Manisa Kula" yazıyor ama menü Manisa'nın genel listesiyle aynı.
 //     Alan adları aydan aya değişebildiği için (d = gün adı, k = kalori dışında) hepsi sırayla alınır.
-//     Gün adı tarihle uyuşmayan satır alınmaz (eski yılın sayfası bu yılın menüsü gibi görünmesin).
+//     Gün adı tarihle uyuşmayan satır alınmaz (eski yılın dosyası bu yılın menüsü gibi görünmesin).
 import { foldTurkish } from '../lib/cities.mjs';
-import { isIsoDate, monthNumber, monthSlug } from '../lib/dates.mjs';
+import { isIsoDate, monthSlug } from '../lib/dates.mjs';
 import { cleanText } from '../lib/record.mjs';
 import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
 
 const ONURKAN_RAW = 'https://raw.githubusercontent.com/Onurkan-Demir/kyk_yemek/main';
 const ONURKAN_HOME = 'https://github.com/Onurkan-Demir/kyk_yemek';
-const ARDA_RAW = 'https://raw.githubusercontent.com/ArdaaaU/KykYemek/main/index.html';
+const ARDA_DATA = 'https://raw.githubusercontent.com/ArdaaaU/KykYemek/main/menu.json';
 const ARDA_HOME = 'https://github.com/ArdaaaU/KykYemek';
 
 export const source = {
@@ -120,73 +121,64 @@ export function parseOnurkanMonth(text, month) {
   return out;
 }
 
-/** Metinde `const <ad> = {` ile başlayan nesnenin kaynak metni (tırnak içindeki parantezler sayılmaz). */
-function objectSource(text, name) {
-  const at = text.search(new RegExp(`const\\s+${name}\\s*=\\s*\\{`));
-  if (at < 0) return null;
-  const open = text.indexOf('{', at);
-  let depth = 0;
-  let quote = null;
-  for (let i = open; i < text.length; i += 1) {
-    const ch = text[i];
-    if (quote) {
-      if (ch === '\\') i += 1;
-      else if (ch === quote) quote = null;
-    } else if (ch === '"' || ch === "'") quote = ch;
-    else if (ch === '{') depth += 1;
-    else if (ch === '}' && --depth === 0) return { at, body: text.slice(open, i + 1) };
+/**
+ * ArdaaaU'nun bir günü: alanlar dosyadaki sırayla [[ad, değer], ...] → kayıt; gün adı tarihle uyuşmuyorsa null
+ * (eski yılın dosyası bu yılın menüsü gibi görünmesin).
+ */
+function ardaRecord(month, day, meal, fields) {
+  const date = `${month}-${day.padStart(2, '0')}`;
+  if (!isIsoDate(date)) return null;
+  const weekday = fields.find(([key]) => key === 'd')?.[1];
+  if (!weekday || foldTurkish(weekday) !== weekdayOf(date)) return null;
+  const items = [];
+  let previousKey = null;
+  for (const [key, value] of fields) {
+    if (key === 'd' || key === 'k' || !value || value === '-') continue;
+    // Akşamda "a" ve "s" seçmeli iki ana yemek (Onurkan'ın dosyasında "Ana yemek · %80" ve "%20"): "A / B".
+    // Kahvaltıda ikisi de verilir, ayrı kalır.
+    if (meal === 'dinner' && key === 's' && previousKey === 'a') {
+      items[items.length - 1] += ` / ${value}`;
+      previousKey = key;
+      continue;
+    }
+    previousKey = key;
+    // "e" (ekler) virgülle yazılmış: "Beyaz Peynir, Zeytin, Ekmek, Çay"
+    const parts = key === 'e' ? value.split(',').map(cleanText).filter(Boolean) : [value];
+    for (const part of parts) {
+      const line = extraLine(part);
+      if (line !== null) items.push(line);
+    }
   }
-  return null;
+  const calories = upperCalories(fields.find(([key]) => key === 'k')?.[1]);
+  return items.length > 0 ? { citySlug: 'manisa', date, meal, items, calories } : null;
 }
 
-/** Nesnenin önündeki son "Aralık 2026 Akşam" / "Kahvaltı" başlığından ay: "2026-12" */
-function monthBefore(text, at) {
-  let month = null;
-  for (const match of text.slice(0, at).matchAll(/([A-Za-zÇĞİÖŞÜçğıöşü]+)\s+(20\d{2})\s+(?:Akşam|Kahvaltı)/gu)) {
-    const monthNo = monthNumber(match[1]);
-    if (monthNo) month = `${match[2]}-${String(monthNo).padStart(2, '0')}`;
+/**
+ * ArdaaaU'nun menu.json'ı → [{ citySlug, date, meal, items, calories }]; dosya bozuksa ya da yılı/ayı yoksa null.
+ * Biçim: { year: 2026, month: 12, breakfast: { "5": { d: "Cumartesi", a: "...", ..., k: "835" } }, dinner: { ... } }
+ */
+export function parseArdaMenu(text) {
+  let data;
+  try {
+    data = JSON.parse(String(text ?? ''));
+  } catch {
+    return null;
   }
-  return month;
-}
-
-/** ArdaaaU sayfası → [{ citySlug, date, meal, items, calories }] */
-export function parseArdaPage(html) {
-  const text = String(html ?? '');
+  const year = Number(data?.year);
+  const monthNo = Number(data?.month);
+  if (!Number.isInteger(year) || !Number.isInteger(monthNo) || monthNo < 1 || monthNo > 12) return null;
+  const month = `${year}-${String(monthNo).padStart(2, '0')}`;
   const out = [];
-  for (const [name, meal] of [['breakfastData', 'breakfast'], ['dinnerData', 'dinner']]) {
-    const found = objectSource(text, name);
-    const month = found && monthBefore(text, found.at);
-    if (!month) continue;
-    for (const row of found.body.matchAll(/["'](\d{1,2})["']\s*:\s*\{([^{}]*)\}/g)) {
-      const date = `${month}-${row[1].padStart(2, '0')}`;
-      if (!isIsoDate(date)) continue;
-      const fields = [...row[2].matchAll(/([A-Za-z_][\w]*)\s*:\s*(?:"((?:[^"\\]|\\.)*)"|'((?:[^'\\]|\\.)*)')/g)].map((m) => [
-        m[1],
-        cleanText(m[2] ?? m[3]),
-      ]);
-      const weekday = fields.find(([key]) => key === 'd')?.[1];
-      if (!weekday || foldTurkish(weekday) !== weekdayOf(date)) continue;
-      const items = [];
-      let previousKey = null;
-      for (const [key, value] of fields) {
-        if (key === 'd' || key === 'k' || !value || value === '-') continue;
-        // Akşamda "a" ve "s" seçmeli iki ana yemek (Onurkan'ın dosyasında "Ana yemek · %80" ve "%20"): "A / B".
-        // Kahvaltıda ikisi de verilir, ayrı kalır.
-        if (meal === 'dinner' && key === 's' && previousKey === 'a') {
-          items[items.length - 1] += ` / ${value}`;
-          previousKey = key;
-          continue;
-        }
-        previousKey = key;
-        // "e" (ekler) virgülle yazılmış: "Beyaz Peynir, Zeytin, Ekmek, Çay"
-        const parts = key === 'e' ? value.split(',').map(cleanText).filter(Boolean) : [value];
-        for (const part of parts) {
-          const line = extraLine(part);
-          if (line !== null) items.push(line);
-        }
-      }
-      const calories = upperCalories(fields.find(([key]) => key === 'k')?.[1]);
-      if (items.length > 0) out.push({ citySlug: 'manisa', date, meal, items, calories });
+  for (const meal of ['breakfast', 'dinner']) {
+    const days = data[meal];
+    if (!days || typeof days !== 'object') continue;
+    for (const [day, row] of Object.entries(days)) {
+      if (!/^\d{1,2}$/.test(day) || !row || typeof row !== 'object') continue;
+      const fields = Object.entries(row)
+        .filter(([, value]) => typeof value === 'string' || typeof value === 'number')
+        .map(([key, value]) => [key, cleanText(String(value))]);
+      const record = ardaRecord(month, day, meal, fields);
+      if (record) out.push(record);
     }
   }
   return out;
@@ -216,21 +208,21 @@ async function collectOnurkan(ctx) {
 
 async function collectArda(ctx) {
   const run = startCollecting(kulaSource.id);
-  const res = await ctx.http.get(ARDA_RAW, { accept: 'text/html' });
+  const res = await ctx.http.get(ARDA_DATA, { accept: 'application/json' });
   if (!res.ok) {
     run.note(failureNote(res));
     return run.finish(failureStatus(res));
   }
-  const records = parseArdaPage(res.body);
-  if (records.length === 0 && !/breakfastData|dinnerData/.test(res.body)) {
-    run.note('Sayfadaki gömülü menü verisi bulunamadı; sayfa yapısı değişmiş olabilir.');
+  const records = parseArdaMenu(res.body);
+  if (records === null) {
+    run.note('Menü dosyası (menu.json) okunamadı; yapısı değişmiş olabilir.');
     return run.finish('error');
   }
   for (const record of records) {
     if (inRange(record.date, ctx)) run.sink.add({ ...record, url: ARDA_HOME });
   }
   if (records.length > 0 && run.sink.records.length === 0) {
-    run.note(`Sayfadaki menüler istenen günlerin dışında (${records[0].date.slice(0, 7)}).`);
+    run.note(`Dosyadaki menüler istenen günlerin dışında (${records[0].date.slice(0, 7)}).`);
     return run.finish('stale');
   }
   return run.finish();

@@ -1,0 +1,46 @@
+{
+  "year": 2026,
+  "month": 12,
+  "monthName": "Aralık",
+  "monthUpper": "ARALIK",
+  "startOffset": 1,
+  "daysCount": 31,
+  "dinner": {
+    "1": {
+      "d": "Salı",
+      "c": "Tarhana Çorba / Yoğurt Çorba",
+      "a": "Çıtır Tavuk Burger (Patates Kızartması İle)",
+      "s": "Karnabahar Kızartması",
+      "y": "Fırın Makarna",
+      "e": "Kaşık Salata / Ayran, Su",
+      "k": "1055-1235"
+    },
+    "5": {
+      "d": "Cumartesi",
+      "c": "Salçalı Mercimek Çorba / Anadolu Çorba",
+      "a": "Et Tantuni (Ekmek veya Lavaş İle)",
+      "s": "Mevsim Türlü",
+      "y": "Bulgur Pilavı",
+      "e": "Piyaz Çeşidi, Su",
+      "k": "1000-1170"
+    }
+  },
+  "breakfast": {
+    "1": {
+      "d": "Salı",
+      "a": "Kaşarlı Omlet",
+      "s": "Sosis Kızartma",
+      "y": "Peynirli / Dereotlu / Sade Poğaça",
+      "e": "Beyaz Peynir, Zeytin, Ekmek, Çay",
+      "k": "1005"
+    },
+    "5": {
+      "d": "Cumartesi",
+      "a": "Peynirli Omlet",
+      "s": "Menemen Sosu",
+      "y": "Pişi + Havuç-Turp-Yeşillik",
+      "e": "Labne Peynir, Zeytin, Ekmek, Çay",
+      "k": "835"
+    }
+  }
+}

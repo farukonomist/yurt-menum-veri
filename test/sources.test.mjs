@@ -17,7 +17,7 @@ import {
 } from '../sources/kykyemek.mjs';
 import { parseIspartaFile, source as isparta } from '../sources/isparta.mjs';
 import { parseCityFile as parseKgyCity, parseIndex as parseKgyIndex, source as kykgunlukyemek } from '../sources/kykgunlukyemek.mjs';
-import { kulaSource as manisaKula, onurkanFile, parseArdaPage, parseOnurkanMonth, shortenDishName, source as manisa, upperCalories } from '../sources/manisa.mjs';
+import { kulaSource as manisaKula, onurkanFile, parseArdaMenu, parseOnurkanMonth, shortenDishName, source as manisa, upperCalories } from '../sources/manisa.mjs';
 import { probeSource } from '../sources/_probe.mjs';
 import { mergeRows, parseCityLinks, parseMenuPage, source as kykyemekliste } from '../sources/kykyemekliste.mjs';
 import { pickForThisRun } from '../lib/source.mjs';
@@ -331,7 +331,7 @@ describe('Tokat (GitHub)', () => {
 
 describe('Manisa (iki GitHub deposu)', () => {
   const ONURKAN = 'https://raw.githubusercontent.com/Onurkan-Demir/kyk_yemek/main';
-  const ARDA = 'https://raw.githubusercontent.com/ArdaaaU/KykYemek/main/index.html';
+  const ARDA = 'https://raw.githubusercontent.com/ArdaaaU/KykYemek/main/menu.json';
 
   it('aylık dosyanın adı Türkçe ay adından', () => {
     assert.equal(onurkanFile('2026-12'), 'aralik-2026.js');
@@ -381,7 +381,7 @@ describe('Manisa (iki GitHub deposu)', () => {
   });
 
   it('ArdaaaU: bütün alanları sırayla okur (s ve y dahil), akşamda iki ana yemeği seçmeli birleştirir', () => {
-    const records = parseArdaPage(fixture('manisa/kula.html'));
+    const records = parseArdaMenu(fixture('manisa/kula-menu.json'));
     assert.equal(records.length, 4);
     const dinner = records.find((r) => r.date === '2026-12-01' && r.meal === 'dinner');
     assert.deepEqual(dinner.items, [
@@ -396,14 +396,23 @@ describe('Manisa (iki GitHub deposu)', () => {
     assert.deepEqual(breakfast.items, ['Peynirli Omlet', 'Menemen Sosu', 'Pişi + Havuç-Turp-Yeşillik', 'Labne Peynir', 'Zeytin', 'Çeyrek Ekmek']);
   });
 
-  it('ArdaaaU: gün adı tarihle uyuşmayan satırı (eski yılın sayfası) almaz', () => {
-    const lastYear = fixture('manisa/kula.html').replaceAll('Aralık 2026', 'Aralık 2025');
-    assert.equal(parseArdaPage(lastYear).length, 0);
+  it('ArdaaaU: gün adı tarihle uyuşmayan satırı (eski yılın dosyası) almaz', () => {
+    const lastYear = JSON.stringify({ ...JSON.parse(fixture('manisa/kula-menu.json')), year: 2025 });
+    assert.equal(parseArdaMenu(lastYear).length, 0);
+  });
+
+  it('ArdaaaU: bozuk dosyada ya da eski sayfa biçiminde (5 Aralık 2026 öncesi) okumaz, açık not yazar', async () => {
+    assert.equal(parseArdaMenu('{ bozuk'), null);
+    assert.equal(parseArdaMenu(JSON.stringify({ year: 2026, breakfast: {} })), null, 'ay yok');
+    const http = fakeHttp({ [ARDA]: { body: '<html><script>const dinnerData = {};</script></html>' } });
+    const result = await manisaKula.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31' }));
+    assert.equal(result.status, 'error');
+    assert.match(result.notes[0], /menu\.json/);
   });
 
   it('iki depo aynı menüyü veriyor: karar motoru ikisini aynı menü sayar', () => {
     const a = parseOnurkanMonth(fixture('manisa/aralik-2026.js'), '2026-12');
-    const b = parseArdaPage(fixture('manisa/kula.html'));
+    const b = parseArdaMenu(fixture('manisa/kula-menu.json'));
     for (const record of a) {
       const other = b.find((r) => r.date === record.date && r.meal === record.meal);
       const decision = decide([
@@ -416,7 +425,7 @@ describe('Manisa (iki GitHub deposu)', () => {
   });
 
   it('okuyucular: henüz eklenmemiş ayı (404) hata saymaz, sadece istenen günleri yazar', async () => {
-    const http = fakeHttp({ [`${ONURKAN}/aralik-2026.js`]: { body: fixture('manisa/aralik-2026.js') }, [ARDA]: { body: fixture('manisa/kula.html') } });
+    const http = fakeHttp({ [`${ONURKAN}/aralik-2026.js`]: { body: fixture('manisa/aralik-2026.js') }, [ARDA]: { body: fixture('manisa/kula-menu.json') } });
     const ctx = ctxFor({ http, from: '2026-12-02', to: '2027-01-10' });
     const first = await manisa.collect(ctx);
     assert.equal(first.status, 'ok');
@@ -427,8 +436,8 @@ describe('Manisa (iki GitHub deposu)', () => {
     assert.equal(second.records.length, 2);
   });
 
-  it('ArdaaaU sayfası eski ayda kalmışsa durum "stale"', async () => {
-    const http = fakeHttp({ [ARDA]: { body: fixture('manisa/kula.html') } });
+  it('ArdaaaU dosyası eski ayda kalmışsa durum "stale"', async () => {
+    const http = fakeHttp({ [ARDA]: { body: fixture('manisa/kula-menu.json') } });
     const result = await manisaKula.collect(ctxFor({ http, from: '2027-01-01', to: '2027-01-31' }));
     assert.equal(result.status, 'stale');
   });
