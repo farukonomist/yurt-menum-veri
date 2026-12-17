@@ -796,6 +796,40 @@ describe('yurtmenu.net (kykyemek.com kopyası, yedek)', () => {
     assert.ok(result.notes.some((n) => n.includes('ankara?date=2026-12-05') && n.includes('uyuşmuyor')));
   });
 
+  it('verisi olmayan il haftada bir yoklanır (anahtar tarihsiz); geçen ay verisi olan il bilinir; bütçe önce bilinen illere', async () => {
+    const http = fakeHttp({});
+    const offered = [];
+    const marked = [];
+    const hoursAgo = { 'yurtmenu|van|yokla': 3 * 24, 'yurtmenu|kars|yokla': 8 * 24 };
+    const tools = {
+      pick: (pages, n) => {
+        offered.push(...pages);
+        return pages.slice(0, n);
+      },
+      markChecked: (key) => marked.push(key),
+      isFresh: (key, hours) => key in hoursAgo && hoursAgo[key] < hours,
+      // Ayın ilk günü: Ankara'nın bu ay verisi henüz yok ama geçen ay var; İzmir'in bu ay var.
+      storedDays: (citySlug, month) => ({ 'ankara|2026-11': 30, 'izmir|2026-12': 1 })[`${citySlug}|${month}`] ?? 0,
+      pageBudget: (n) => n,
+    };
+    await yurtmenu.collect(ctxFor({ http, from: '2026-11-28', to: '2026-12-31', today: '2026-12-01', tools }));
+    assert.equal(http.requested.length, 12);
+    assert.deepEqual(http.requested.slice(0, 4), [
+      'https://yurtmenu.net/ankara?date=2026-12-01',
+      'https://yurtmenu.net/ankara?date=2026-12-02',
+      'https://yurtmenu.net/izmir?date=2026-12-01',
+      'https://yurtmenu.net/izmir?date=2026-12-02',
+    ]);
+    // Sonra yoklama: sadece bugünün sayfası. Van 3 gün önce yoklandı (sıraya girmez), Kars 8 gün önce (girer).
+    assert.ok(http.requested.slice(4).every((url) => url.endsWith('?date=2026-12-01')));
+    const probed = offered.filter((page) => page.key.endsWith('|yokla')).map((page) => page.citySlug);
+    assert.equal(probed.length, 81 - 2 - 1);
+    assert.ok(probed.includes('kars') && !probed.includes('van'));
+    // Yoklamanın anahtarında tarih yok: ertesi gün de aynı anahtar, bir hafta "taze".
+    assert.ok(marked.includes('yurtmenu|adana|yokla'));
+    assert.ok(marked.includes('yurtmenu|ankara|2026-12-01'));
+  });
+
   it('çalışma başına en çok 12 sayfa; /api/ adresine hiç gitmez', async () => {
     const http = fakeHttp({});
     await yurtmenu.collect(ctxFor({ http, from: '2026-12-01', to: '2026-12-31', today: '2026-12-04' }));

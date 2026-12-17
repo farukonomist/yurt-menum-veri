@@ -4,12 +4,15 @@
 // ama her sayfa tek bir günü veriyor. Kullanıcının kararıyla (4 Aralık 2026) yedek olarak okunur:
 //  - Kayıtlar asıl site adına işaretlenir (origin: 'kykyemek'): bir kopyanın uyuşması ayrı bir onay sayılmaz;
 //    kykyemek.com'a ulaşılamadığı günlerde aynı veri buradan gelir.
-//  - Sadece bugünün ve yarının sayfaları istenir. Verisi olan ilin sayfası günde bir okunur. Verisi olmayan ilin sadece
-//    bugünkü sayfası haftada bir yoklanır (sitenin yeni il eklediğini görmek için). Çalışma başına en çok 12 sayfa.
+//  - Sadece bugünün ve yarının sayfaları istenir. Verisi olan ilin (bu ay ya da geçen ay) sayfası günde bir okunur.
+//    Verisi olmayan ilin sadece bugünkü sayfası haftada bir yoklanır (sitenin yeni il eklediğini görmek için); yoklamanın
+//    anahtarında tarih yok (`yurtmenu|van|yokla`), yoksa her gün yeni bir anahtar olur ve il her gün yoklanırdı
+//    (17 Aralık 2026'ya kadar böyleydi: bütçe yoklamaya gidiyor, verisi olan illerin çoğu okunamıyordu).
+//  - Çalışma başına en çok 12 sayfa; önce verisi olan illerin sayfaları, artan sayfalarla yoklama.
 //  - Sayfadaki tarih istenen günle uyuşmazsa kayıt alınmaz.
 import * as cheerio from 'cheerio';
 import { CITIES } from '../lib/cities.mjs';
-import { addDays, monthOf, parseTurkishDate } from '../lib/dates.mjs';
+import { addDays, addMonths, monthOf, parseTurkishDate } from '../lib/dates.mjs';
 import { looksLikeNoMenu } from '../lib/normalize.mjs';
 import { cleanText } from '../lib/record.mjs';
 import { failureNote, failureStatus, inRange, startCollecting } from '../lib/source.mjs';
@@ -57,19 +60,29 @@ async function collect(ctx) {
   const { http } = ctx;
   const run = startCollecting(source.id);
   const month = monthOf(ctx.today);
+  const previousMonth = addMonths(month, -1);
   const tomorrow = addDays(ctx.today, 1);
 
-  // Verisi olan il: bugün ve yarın, günde bir. Verisi olmayan il: sadece bugün, haftada bir.
-  const pages = [];
+  // Verisi olan il (ayın ilk günlerinde geçen ayın verisi de sayılır): bugün ve yarın, günde bir.
+  // Verisi olmayan il: sadece bugün, haftada bir; anahtar tarihsiz.
+  const known = [];
+  const probes = [];
   for (const { slug } of CITIES) {
-    const known = ctx.storedDays(slug, month) > 0;
-    for (const date of known ? [ctx.today, tomorrow] : [ctx.today]) {
-      if (!inRange(date, ctx)) continue;
-      const key = `${source.id}|${slug}|${date}`;
-      if (!ctx.isFresh(key, known ? 24 : 7 * 24)) pages.push({ citySlug: slug, date, key });
+    if (ctx.storedDays(slug, month) > 0 || ctx.storedDays(slug, previousMonth) > 0) {
+      for (const date of [ctx.today, tomorrow]) {
+        const key = `${source.id}|${slug}|${date}`;
+        if (inRange(date, ctx) && !ctx.isFresh(key, 24)) known.push({ citySlug: slug, date, key });
+      }
+    } else {
+      const key = `${source.id}|${slug}|yokla`;
+      if (inRange(ctx.today, ctx) && !ctx.isFresh(key, 7 * 24)) probes.push({ citySlug: slug, date: ctx.today, key });
     }
   }
-  const chosen = ctx.pick(pages, ctx.pageBudget(PAGES_PER_RUN));
+  // Bütçe önce verisi olan illere; yoklama artan sayfalarla yapılır.
+  const budget = ctx.pageBudget(PAGES_PER_RUN);
+  const chosenKnown = ctx.pick(known, budget);
+  const chosen = [...chosenKnown, ...ctx.pick(probes, budget - chosenKnown.length)];
+  const pages = [...known, ...probes];
 
   for (const page of chosen) {
     const url = `${BASE}/${page.citySlug}?date=${page.date}`;

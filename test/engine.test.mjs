@@ -6,6 +6,7 @@ import path from 'node:path';
 import { describe, it } from 'node:test';
 import { cleanItems } from '../lib/cleanItems.mjs';
 import { computeTrust, decide, trustScores } from '../lib/compare.mjs';
+import { daysBetween } from '../lib/dates.mjs';
 import { stringifyStable } from '../lib/json.mjs';
 import { eachSlot, loadMonths, mergeRecords, observationsAt, retractMissing, saveMonths } from '../lib/merge.mjs';
 import {
@@ -312,7 +313,8 @@ describe('planlayıcı', () => {
       rec('kykyurtmenu', 'bursa', '2026-12-01', 'dinner', KEPCE), // bursa: menüsü var ama sadece bu siteden
       rec('kepce', 'izmir', '2026-11-20', 'dinner', KEPCE), // izmir: yakın günlerde menü yok
     ]);
-    const state = { checked: { 'kykyurtmenu|ankara|2026-12': '2026-11-30T00:00:00Z', 'kykyurtmenu|adana|2026-12': '2026-11-20T00:00:00Z' }, limits: {} };
+    // (Ankara'ya 4 gün önce bakıldı: sitenin hiç verisi olmayan ilinin sayfası 72 saat beklenir, o süre dolmuş.)
+    const state = { checked: { 'kykyurtmenu|ankara|2026-12': '2026-11-27T00:00:00Z', 'kykyurtmenu|adana|2026-12': '2026-11-20T00:00:00Z' }, limits: {} };
     const planner = createPlanner({ state, summary: summarizeStore(store, '2026-12-01'), now: Date.parse('2026-12-01T06:00:00Z') });
     const tools = planner.forSource('kykyurtmenu');
     const page = (citySlug) => ({ citySlug, key: `kykyurtmenu|${citySlug}|2026-12` });
@@ -337,6 +339,56 @@ describe('planlayıcı', () => {
     // İki öğünü birden veren sayfa (kykyurtmenu aylık arşivi) da eksik öğünü getirebilir.
     const whole = (citySlug) => ({ citySlug, key: `kykyurtmenu|${citySlug}|2026-12` });
     assert.equal(tools.pick([whole('ankara'), whole('adana')], 1)[0].citySlug, 'adana');
+  });
+
+  it('ayın kalanında menüsüz günü olan ilin sayfası öne alınır (site yeni haftayı koymuş olabilir)', async () => {
+    const store = await storeWith([
+      ...daysBetween('2026-12-01', '2026-12-31').map((date) => rec('kepce', 'ankara', date, 'dinner', KEPCE)), // ayın tamamı var
+      ...daysBetween('2026-12-01', '2026-12-10').map((date) => rec('kepce', 'izmir', date, 'dinner', KEPCE)), // 10'una kadar
+    ]);
+    const summary = summarizeStore(store, '2026-12-01');
+    assert.equal(summary.daysAhead.total, 28, '4–31 Aralık');
+    assert.equal(summary.daysAhead.byCity.get('ankara'), 28);
+    assert.equal(summary.daysAhead.byCity.get('izmir'), 7);
+    const now = Date.parse('2026-12-01T12:00:00Z');
+    const longAgo = new Date(now - 100 * 3600_000).toISOString();
+    const state = { checked: { 'kykyemekliste|ankara|dinner': longAgo, 'kykyemekliste|izmir|dinner': longAgo }, limits: {} };
+    const tools = createPlanner({ state, summary, now }).forSource('kykyemekliste');
+    const page = (citySlug) => ({ citySlug, meal: 'dinner', key: `kykyemekliste|${citySlug}|dinner` });
+    assert.deepEqual(tools.pick([page('ankara'), page('izmir')], 2).map((p) => p.citySlug), ['izmir', 'ankara']);
+    // Ay sonunda (bugün+3 gelecek aya düşünce) bu kural çalışmaz.
+    assert.equal(summarizeStore(store, '2026-12-29').daysAhead.total, 0);
+  });
+
+  it('son 12 saatte okunan sayfa öne alınmaz; sitenin hiç verisi olmayan ilinin sayfası 72 saatte bir okunur', async () => {
+    // 17 Aralık 2026: kykyemekliste'de Kars (sitede hiç verisi yok) ve Sinop (ayın ilk yarısı var) her çalışmada
+    // okunuyordu; aynı durumdaki Bartın ve diğer zayıf iller sıra bekliyordu.
+    const store = await storeWith([
+      rec('kykyemekliste', 'sinop', '2026-11-20', 'dinner', KEPCE), // yakın günlerde menü yok; site eskiden vermiş
+      rec('kykyemekliste', 'bartin', '2026-11-20', 'dinner', KEPCE), // aynı durumda
+      rec('kepce', 'ankara', '2026-12-01', 'breakfast', ['Menemen', 'Simit']),
+      rec('kepce', 'ankara', '2026-12-01', 'dinner', KEPCE), // menüsü var, ama bu sitede hiç yok
+    ]);
+    const summary = summarizeStore(store, '2026-12-01');
+    const now = Date.parse('2026-12-01T12:00:00Z');
+    const hoursAgo = (hours) => new Date(now - hours * 3600_000).toISOString();
+    const state = {
+      checked: {
+        'kykyemekliste|kars|dinner': hoursAgo(30), // sitede hiç verisi yok, 72 saat dolmadı: okunmaz
+        'kykyemekliste|cankiri|dinner': hoursAgo(80), // sitede hiç verisi yok, 72 saat doldu
+        'kykyemekliste|sinop|dinner': hoursAgo(6), // az önce okundu: sona kalır
+        'kykyemekliste|bartin|dinner': hoursAgo(20),
+        'kykyemekliste|ankara|dinner': hoursAgo(100),
+      },
+      limits: {},
+    };
+    const page = (citySlug) => ({ citySlug, meal: 'dinner', key: `kykyemekliste|${citySlug}|dinner` });
+    const pages = ['kars', 'cankiri', 'sinop', 'bartin', 'ankara'].map(page);
+    const tools = createPlanner({ state, summary, now }).forSource('kykyemekliste');
+    assert.deepEqual(tools.pick(pages, 5).map((p) => p.citySlug), ['cankiri', 'bartin', 'ankara', 'sinop']);
+    // İki gün sonra Kars'ın 72 saati dolar.
+    const later = createPlanner({ state, summary, now: now + 48 * 3600_000 }).forSource('kykyemekliste');
+    assert.ok(later.pick(pages, 5).some((p) => p.citySlug === 'kars'));
   });
 
   it('bakılan sayfayı kaydeder; "taze" sayfaları atlatır', () => {
