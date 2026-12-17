@@ -79,7 +79,7 @@ Menüsü hiçbir sitede olmayan 20 il için tek yol bu: Adıyaman, Ağrı, Aksar
 - Bu illerin il müdürlüğü sitelerinde (`<il>.gsb.gov.tr`) menü yayını yok; Balıkesir 2020'de PDF koymuştu, o da güncel değil. yurtmenu.net'te de bu illerde "Veri yok".
 - 17 Aralık 2026 araştırması: 20 ilin her biri için arama, GitHub'da depo araması (58 depo) ve mağazadaki menü uygulamaları; hiçbirinde bu illerin gerçek menüsü yok, GSB'nin de menü gösteren bir servisi yok. Ayrıntılar ve il müdürlüklerine rica e-postası taslağı uygulama deposunda (`docs/kaynak-arastirmasi-2026-12.md`, `docs/izin-epostalari.md`).
 - Menüler yurt panosunda ve yurtların sosyal medya hesaplarında. Sosyal medya otomatik okunmaz.
-- Uygulamadaki "Menü gönder" ekranı e-postayla fotoğraf istiyor. Yönetmeliğe göre menüyü her yurdun komisyonu aylık hazırlıyor, yani bir il için ayda bir fotoğraf yeter.
+- Uygulamadaki "Menü gönder" ekranı e-postayı il, yurt ve ay yazılı açıyor; öğrenci pano fotoğrafını ekleyip gönderiyor (17 Aralık 2026'dan beri). Menüsü ayın ortasında biten illerde de ana ekranda "Menü gönder" düğmesi çıkıyor. Yönetmeliğe göre menüyü her yurdun komisyonu aylık hazırlıyor, yani bir il için ayda bir fotoğraf yeter.
 
 **İş akışı.** Kullanıcı fotoğrafı getirir, gerisini Claude yapar:
 1. **Fotoğrafı kaydet:** kullanıcı e-postadaki fotoğrafı `gelen/` klasörüne kaydeder (git'e girmez).
@@ -133,7 +133,7 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
 - [x] V4: Uygulama bağlandı (1 Aralık 2026, uygulama deposunda): `menuSource.ts` yeni adres/biçim, seçmeli yemekler "ya da" satırlarıyla, "Kaynak: kepce.org · 3 kaynak daha doğruluyor", boş günde son kontrol saati ve "Dünün menüsüne bak", Hakkında'da bütün kaynaklar ve kepce atfı. **`data/menus.json` biçimini değiştirirsen uygulamanın `parseMenuData`'sı da değişmeli** (yeni alan eklemek sorun değil; alan silmek/adını değiştirmek eski uygulamaları bozar → `version`'ı artır).
 - [ ] V5: Öğrenci gönderimleri ve isteğe bağlı geliştirici e-postaları (plan 2 Aralık 2026). İlk plandaki "il müdürlüğü görsellerinden OCR" için okunacak kaynak çıkmadı (aşağıda "Öğrenci gönderimleri"); OCR'ı gönderilen fotoğraflarda Claude yapıyor.
   - [x] Adım 1 (2 Aralık 2026): `ogrenci` kaynağı, `npm run gonderim`, geri çekme (`retractMissing`), testler (100), push tetikleyicisine `gonderimler/**`.
-  - [ ] Adım 2: uygulamada "Menü gönder" e-postasının gövdesi, iletişim ve Hakkında ekranı dokunuşları.
+  - [x] Adım 2 (17 Aralık 2026, uygulama deposunda 5. Parça Adım 4): hazır dolu e-posta (il, yurt, ay, fotoğraf ipuçları, gizlilik notu), "Nasıl gönderilir?" adımları, menüsü ayın ortasında biten ilde ana ekranda "Menü gönder" düğmesi, Hakkında'daki yazı.
   - [ ] Adım 3: ilk gerçek gönderim (fotoğraf gelince) uçtan uca.
   - [ ] Adım 4 (isteğe bağlı): kykyurtmenu.com, yurtmenu.net, kykyemek.com ve Play Store'daki KYK menü uygulamalarına e-posta taslakları (kullanıcı gönderir); erişim gelirse tek dosyalık okuyucu.
 - [x] Ek sistemin ana toplayıcıya taşınması (plan 4 Aralık 2026; Adım 1–6 bitti 5 Aralık 2026). `kyk-ek-sistem/` kullanıcının 3 Aralık'ta başka bir araçla yazdığı modüldü: iş akışında ana toplayıcıdan sonra çalışıp `menus.json`'daki boşları kendi karar motoruyla dolduruyordu. İyi fikirleri ana toplayıcıya taşındı, modül silindi (git geçmişinde `af52a7b`). Kullanıcı kararları:
