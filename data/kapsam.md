@@ -1,6 +1,6 @@
 # Menü kapsamı
 
-Son kontrol: 2026-12-17 00:01 (UTC) · Bugün: 2026-12-17 · Aralık: 2026-12-01 → 2026-12-31
+Son kontrol: 2026-12-17 05:47 (UTC) · Bugün: 2026-12-17 · Aralık: 2026-12-01 → 2026-12-31
 
 - Bugün menüsü olan il: **53/81**
 - Aralıkta en az bir günü olan il: **61/81**
@@ -97,14 +97,14 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 |---|---|---|---|---|
 | kepce.org | ok | 1208 | 0.998 |  |
 | kykyurtmenu.com | blocked | 0 | 0.988 | https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403) |
-| kykmenu.com.tr | ok | 676 | 0.972 | 68 hafta yakın zamanda okunduğu için tekrar istenmedi. |
-| kykyemek.net | ok | 2151 | 0.98 |  |
+| kykmenu.com.tr | empty | 0 | 0.972 | 152 hafta yakın zamanda okunduğu için tekrar istenmedi. |
+| kykyemek.net | ok | 82 | 0.98 | 41 il sayfası yakın zamanda okunduğu için tekrar istenmedi. |
 | kyk-yemek-api (GitHub) | ok | 977 | 0.998 | Kaynağın son güncellemesi: 2026-12-17T01:36:19.975065+03:00 |
 | Tokat KYK Menü (GitHub) | ok | 62 | 0.989 |  |
 | kykyemekmenu.com | stale | 0 | — | Sitedeki menüler eski (2026-09-14); diğer sayfalar istenmedi. |
-| kykyemekliste.com | ok | 37 | 0.965 | Siteyi yormamak için bu çalışmada 123 sayfanın 3 tanesi okundu; kalanlar sonraki çalışmalarda. |
-| kykyemek.com | ok | 496 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda. |
-| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 84 sayfa sonraki çalışmalarda. |
+| kykyemekliste.com | ok | 52 | 0.965 | Siteyi yormamak için bu çalışmada 123 sayfanın 4 tanesi okundu; kalanlar sonraki çalışmalarda. |
+| kykyemek.com | ok | 310 | 0.998 | 30 sayfa yakın zamanda okunduğu için tekrar istenmedi. |
+| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 72 sayfa sonraki çalışmalarda. |
 | Manisa KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | GSB Manisa Kula KYK Menü (GitHub) | error | 0 | 0.965 | Sayfadaki gömülü menü verisi bulunamadı; sayfa yapısı değişmiş olabilir. |
 | Isparta KYK Menü (GitHub) | ok | 31 | 0.939 |  |
