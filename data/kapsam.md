@@ -1,6 +1,6 @@
 # Menü kapsamı
 
-Son kontrol: 2026-12-18 15:44 (UTC) · Bugün: 2026-12-18 · Aralık: 2026-12-01 → 2026-12-31
+Son kontrol: 2026-12-19 00:27 (UTC) · Bugün: 2026-12-19 · Aralık: 2026-12-01 → 2026-12-31
 
 - Bugün menüsü olan il: **60/81**
 - Aralıkta en az bir günü olan il: **61/81**
@@ -9,13 +9,13 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 
 | İl | Bugün kahvaltı | Bugün akşam | Gün (31 günde) | Kaynaklar |
 |---|---|---|---|---|
-| Adana | kykyurtmenu +1 | kykyurtmenu +1 | 30 | kykmenu, kykyemekNet, kykyemekliste, kykyurtmenu |
+| Adana | kykmenu +1 | kykmenu +1 | 30 | kykmenu, kykyemekNet, kykyemekliste, kykyurtmenu |
 | Adıyaman | - | - | — | menü yok |
 | Afyonkarahisar | kykyemekNet | kykyemekNet | 30 | kykyemekNet, kykyemekliste |
 | Ağrı | - | - | — | menü yok |
 | Aksaray | - | - | — | menü yok |
-| Amasya | kykyemekliste | - | 22 | kykyemekliste |
-| Ankara | kepce +4 | kepce +4 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
+| Amasya | kykyemekliste | kykyemekliste | 22 | kykyemekliste |
+| Ankara | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
 | Antalya | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
 | Ardahan | - | - | — | menü yok |
 | Artvin | - | - | — | menü yok |
@@ -33,14 +33,14 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Çanakkale | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
 | Çankırı | - | - | — | menü yok |
 | Çorum | kykmenu | kykmenu | 22 | kykmenu, kykyemekliste |
-| Denizli | kykyurtmenu +1 | kykyurtmenu | 30 | kykmenu, kykyemekNet, kykyurtmenu |
+| Denizli | kykyurtmenu | kykyurtmenu | 30 | kykmenu, kykyemekNet, kykyurtmenu |
 | Diyarbakır | kykyemekNet | kykyemekNet | 30 | kykyemekNet |
 | Düzce | kykyemekNet | kykyemekNet | 30 | kykyemekNet |
 | Edirne | kykyemekNet | kykyemekNet | 30 | kykyemekNet |
 | Elazığ | kykyemekliste | - | 22 | kykyemekliste |
 | Erzincan | kykyemekNet | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
 | Erzurum | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
-| Eskişehir | kepce +4 | kepce +4 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
+| Eskişehir | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
 | Gaziantep | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
 | Giresun | kykyemekliste | kykyemekliste | 22 | kykmenu, kykyemekliste |
 | Gümüşhane | - | - | — | menü yok |
@@ -48,8 +48,8 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Hatay | kykyemekliste | - | 22 | kykyemekliste |
 | Iğdır | - | - | — | menü yok |
 | Isparta | kepce +3 | kepce +4 | 31 | isparta, kepce, kykmenu, kykyemek, kykyemekNet |
-| İstanbul | kepce +4 | kepce +4 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
-| İzmir | kepce +4 | kepce +4 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
+| İstanbul | kepce +4 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
+| İzmir | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
 | Kahramanmaraş | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
 | Karabük | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet |
 | Karaman | kykyemekNet | kykyemekNet | 30 | kykyemekNet |
@@ -60,8 +60,8 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Kırklareli | kepce +2 | kepce +2 | 31 | kepce, kykyemek, kykyemekNet |
 | Kırşehir | - | - | — | menü yok |
 | Kilis | kykyemekliste | kykyemekliste | 22 | kykyemekliste |
-| Kocaeli | kykyurtmenu +1 | kykyurtmenu +1 | 22 | kykyemekliste, kykyurtmenu |
-| Konya | kepce +4 | kepce +4 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
+| Kocaeli | kykyurtmenu | kykyurtmenu | 22 | kykyemekliste, kykyurtmenu |
+| Konya | kepce +3 | kepce +3 | 31 | kepce, kykmenu, kykyemek, kykyemekNet, kykyemekliste |
 | Kütahya | kykyemekNet | kykyemekNet | 30 | kykyemekNet |
 | Malatya | kykyemekNet | kykyemekNet | 30 | kykyemekNet, kykyemekliste |
 | Manisa | manisaKula +1 | manisaKula +1 | 31 | manisa, manisaKula |
@@ -96,15 +96,15 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 | Kaynak | Durum | Bu çalışmada okunan öğün | Güven | Not |
 |---|---|---|---|---|
 | kepce.org | ok | 1208 | 0.998 |  |
-| kykyurtmenu.com | blocked | 0 | 0.989 | https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403) |
-| kykmenu.com.tr | empty | 0 | 0.972 | 152 hafta yakın zamanda okunduğu için tekrar istenmedi. |
-| kykyemek.net | ok | 82 | 0.975 | 41 il sayfası yakın zamanda okunduğu için tekrar istenmedi. |
-| kyk-yemek-api (GitHub) | ok | 977 | 0.998 | Kaynağın son güncellemesi: 2026-12-18T12:25:36.474995+03:00 |
+| kykyurtmenu.com | blocked | 0 | 0.981 | https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403) |
+| kykmenu.com.tr | ok | 676 | 0.972 | 68 hafta yakın zamanda okunduğu için tekrar istenmedi. |
+| kykyemek.net | ok | 2151 | 0.97 |  |
+| kyk-yemek-api (GitHub) | ok | 977 | 0.998 | Kaynağın son güncellemesi: 2026-12-19T03:21:40.510173+03:00 |
 | Tokat KYK Menü (GitHub) | ok | 62 | 0.989 |  |
 | kykyemekmenu.com | stale | 0 | — | Sitedeki menüler eski (2026-09-14); diğer sayfalar istenmedi. |
-| kykyemekliste.com | ok | 74 | 0.941 | Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda. |
-| kykyemek.com | ok | 496 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda. |
-| yurtmenu.net | ok | 4 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 58 sayfa sonraki çalışmalarda. |
+| kykyemekliste.com | ok | 74 | 0.942 | Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda. |
+| kykyemek.com | ok | 465 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda. |
+| yurtmenu.net | empty | 0 | — | Siteyi yormamak için bu çalışmada 12 sayfa okundu; 83 sayfa sonraki çalışmalarda. |
 | Manisa KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | GSB Manisa Kula KYK Menü (GitHub) | error | 0 | 0.965 | Sayfadaki gömülü menü verisi bulunamadı; sayfa yapısı değişmiş olabilir. |
 | Isparta KYK Menü (GitHub) | ok | 31 | 0.939 |  |
