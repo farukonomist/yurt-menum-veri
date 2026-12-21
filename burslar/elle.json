@@ -1,0 +1,129 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-22",
+  "covers": [
+    "kyk",
+    "gençlik ve spor bakanlığı",
+    "vakıflar genel müdürlüğü",
+    "türk eğitim vakfı",
+    "2205",
+    "ibb",
+    "istanbul büyükşehir belediyesi",
+    "genç üniversiteli"
+  ],
+  "skip": {
+    "mf-104053": "EMBO: doktorasını bitirmiş araştırmacılar için, öğrenci bursu değil",
+    "mf-104067": "Humphrey: çalışan yöneticiler için, öğrenci bursu değil",
+    "mf-104054": "L'Oréal-UNESCO: doktorasını bitirmiş bilim insanları için, öğrenci bursu değil"
+  },
+  "deadLinks": [
+    "https://www.tekinder.org.tr/burs-basvuru.html",
+    "https://basvuru.askev.org.tr/",
+    "https://tamev.org.tr/",
+    "https://addmersin.weebly.com/burs-youmlnerges304.html"
+  ],
+  "scholarships": [
+    {
+      "id": "kyk-burs-kredi",
+      "name": "KYK bursu ve öğrenim kredisi",
+      "org": "Gençlik ve Spor Bakanlığı",
+      "levels": ["onlisans", "lisans", "yukseklisans", "doktora"],
+      "who": [
+        "Örgün öğretimde okuyan T.C. vatandaşları; açıköğretim ve uzaktan eğitim öğrencileri başvuramaz.",
+        "Yaş sınırı: ön lisans ve lisansta 30, lisansüstünde 35 (doktora kredisinde 40).",
+        "Burs karşılıksızdır ve bütçeye göre belirlenen sayıda öğrenciye verilir; kredi mezuniyetten sonra geri ödenir. İkisi birlikte alınamaz."
+      ],
+      "amount": null,
+      "periods": [],
+      "when": "Her öğretim yılı başında, e-Devlet'ten yılda bir kez",
+      "applyUrl": "https://www.turkiye.gov.tr/kyk-krediburs-basvurusu",
+      "termsUrl": "https://kygm.gsb.gov.tr/Sayfalar/2441/2390/genel-bilgiler.aspx",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "vgm-yuksekogrenim",
+      "name": "VGM yükseköğrenim bursu",
+      "org": "Vakıflar Genel Müdürlüğü",
+      "levels": ["onlisans", "lisans"],
+      "who": [
+        "Türkiye'de örgün ön lisans ya da lisans okuyanlar.",
+        "KYK bursu ya da başka bir kamu kurumundan burs alanlar başvuramaz; KYK kredisi alanlar başvurabilir.",
+        "Düzenli çalışıp en az asgari ücret kazananlar ve uzatma dönemindekiler başvuramaz."
+      ],
+      "amount": "4.000 TL/ay, 8 ay",
+      "periods": [{ "from": "2026-10-22", "to": "2026-10-31", "toTime": "23:59" }],
+      "applyUrl": "https://www.vgm.gov.tr/sayfalar/burs-basvurulari",
+      "termsUrl": "https://www.vgm.gov.tr/sikca-sorulan-sorular",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "tev-universite",
+      "name": "TEV üniversite eğitim bursu",
+      "org": "Türk Eğitim Vakfı (TEV)",
+      "levels": ["onlisans", "lisans"],
+      "who": [
+        "Devlet üniversitesine YKS ile yerleşmiş, 25 yaşını geçmemiş T.C. vatandaşları; geliri ve mal varlığı uygun olanlar.",
+        "Ara sınıflarda not ortalaması en az 2,50 (100 üzerinden 65).",
+        "Açıköğretim, uzaktan eğitim ve ücretli programlar kapsam dışı; daha önce lisans bitirmemiş olmak gerekir.",
+        "Başvuru TEV'in Obigenç uygulamasından yapılır."
+      ],
+      "amount": "8.000 TL/ay, 9 ay",
+      "periods": [{ "from": "2026-09-14", "to": "2026-10-08" }],
+      "applyUrl": "https://www.tev.org.tr/burs/tr/39/Universite-Egitim-Bursu",
+      "termsUrl": "https://www.tev.org.tr/burs/tr/44/Kimler-Basvurabilir",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "tev-lisansustu",
+      "name": "TEV yüksek lisans ve doktora başarı bursu",
+      "org": "Türk Eğitim Vakfı (TEV)",
+      "levels": ["yukseklisans", "doktora"],
+      "who": [
+        "Devlet üniversitesinde tezli yüksek lisansın ilk yılında ya da bilimsel hazırlıkta, veya doktoranın ders aşamasında olan T.C. vatandaşları.",
+        "Bir önceki derecenin ortalaması en az 3,00; YDS'den en az 80 ya da eşdeğeri.",
+        "Yüksek lisansta 30, doktorada 35 yaşından küçük olmak.",
+        "Başvuru TEV'in Obigenç uygulamasından yapılır."
+      ],
+      "amount": "Yüksek lisans 12.000, doktora 14.000 TL/ay, 9 ay",
+      "periods": [{ "from": "2026-09-28", "to": "2026-10-15" }],
+      "applyUrl": "https://www.tev.org.tr/burs/tr/40/Yuksek-Lisans-ve-Doktora-Basari-Bursu",
+      "termsUrl": "https://www.tev.org.tr/burs/tr/44/Kimler-Basvurabilir",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "tubitak-2205",
+      "name": "TÜBİTAK 2205 Lisans Burs Programı",
+      "org": "TÜBİTAK",
+      "levels": ["lisans"],
+      "who": [
+        "YKS'de ilk 25.000'e girip şu bölümlerden birine yerleşenler: antropoloji, arkeoloji, astronomi ve uzay bilimleri, biyoloji, coğrafya, felsefe, fizik, ilahiyat, kimya, matematik, moleküler biyoloji ve genetik, sanat tarihi, sosyoloji, tarih, Türk dili ve edebiyatı.",
+        "T.C. vatandaşı ya da Mavi Kart sahibi olmak, daha önce lisans bitirmemiş olmak.",
+        "Bilim olimpiyatı ve proje yarışmasında derece alanlar için ayrı şart ve tutarlar var."
+      ],
+      "amount": "6.000–19.500 TL/ay, sıralamaya göre",
+      "periods": [
+        { "from": "2026-03-02", "to": "2026-03-24", "toTime": "17:30" },
+        { "from": "2026-10-05", "to": "2026-10-27", "toTime": "17:30" }
+      ],
+      "applyUrl": "https://tubitak.gov.tr/tr/burslar/lisans-onlisans/burs-programlari/2205-lisans-burs-programi",
+      "checkedAt": "2026-12-21"
+    },
+    {
+      "id": "ibb-genc-universiteli",
+      "name": "İBB Genç Üniversiteli eğitim yardımı",
+      "org": "İstanbul Büyükşehir Belediyesi",
+      "levels": ["onlisans", "lisans", "yukseklisans", "doktora"],
+      "who": [
+        "Kendisi ya da ailesi İstanbul'da oturan, maddi desteğe ihtiyacı olan T.C. vatandaşları.",
+        "Devlet üniversitesinde ya da vakıf üniversitesinde %100 burslu okumak; açıköğretim ve uzaktan eğitim kapsam dışı.",
+        "Ara ve son sınıflarda yıl sonu ortalaması en az 2,00 (100 üzerinden 53).",
+        "Ön lisans ve lisansta en fazla 30, lisansüstünde en fazla 40 yaş."
+      ],
+      "amount": "20.000 TL",
+      "periods": [],
+      "applyUrl": "https://gencuniversiteli.ibb.istanbul/",
+      "termsUrl": "https://gencuniversiteli.ibb.istanbul/BasvuruKosullari.aspx",
+      "checkedAt": "2026-12-21"
+    }
+  ]
+}

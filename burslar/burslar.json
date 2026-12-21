@@ -1,0 +1,3135 @@
+{
+ "version": 1,
+ "updatedAt": "2026-12-22",
+ "sources": {
+  "microfon": {
+   "name": "Microfon",
+   "url": "https://microfon.co/scholarship",
+   "readAt": "2026-12-22"
+  },
+  "guncelegitim": {
+   "name": "Güncel Eğitim",
+   "url": "https://www.guncel-egitim.org/ogrencilere-burs-veren-kurumlar/",
+   "readAt": "2026-12-22"
+  }
+ },
+ "scholarships": [
+  {
+   "id": "kyk-burs-kredi",
+   "name": "KYK bursu ve öğrenim kredisi",
+   "org": "Gençlik ve Spor Bakanlığı",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Örgün öğretimde okuyan T.C. vatandaşları; açıköğretim ve uzaktan eğitim öğrencileri başvuramaz.",
+    "Yaş sınırı: ön lisans ve lisansta 30, lisansüstünde 35 (doktora kredisinde 40).",
+    "Burs karşılıksızdır ve bütçeye göre belirlenen sayıda öğrenciye verilir; kredi mezuniyetten sonra geri ödenir. İkisi birlikte alınamaz."
+   ],
+   "amount": null,
+   "periods": [],
+   "when": "Her öğretim yılı başında, e-Devlet'ten yılda bir kez",
+   "applyUrl": "https://www.turkiye.gov.tr/kyk-krediburs-basvurusu",
+   "termsUrl": "https://kygm.gsb.gov.tr/Sayfalar/2441/2390/genel-bilgiler.aspx",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "vgm-yuksekogrenim",
+   "name": "VGM yükseköğrenim bursu",
+   "org": "Vakıflar Genel Müdürlüğü",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Türkiye'de örgün ön lisans ya da lisans okuyanlar.",
+    "KYK bursu ya da başka bir kamu kurumundan burs alanlar başvuramaz; KYK kredisi alanlar başvurabilir.",
+    "Düzenli çalışıp en az asgari ücret kazananlar ve uzatma dönemindekiler başvuramaz."
+   ],
+   "amount": "4.000 TL/ay, 8 ay",
+   "periods": [
+    {
+     "from": "2026-10-22",
+     "to": "2026-10-31",
+     "toTime": "23:59"
+    }
+   ],
+   "applyUrl": "https://www.vgm.gov.tr/sayfalar/burs-basvurulari",
+   "termsUrl": "https://www.vgm.gov.tr/sikca-sorulan-sorular",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "tev-universite",
+   "name": "TEV üniversite eğitim bursu",
+   "org": "Türk Eğitim Vakfı (TEV)",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Devlet üniversitesine YKS ile yerleşmiş, 25 yaşını geçmemiş T.C. vatandaşları; geliri ve mal varlığı uygun olanlar.",
+    "Ara sınıflarda not ortalaması en az 2,50 (100 üzerinden 65).",
+    "Açıköğretim, uzaktan eğitim ve ücretli programlar kapsam dışı; daha önce lisans bitirmemiş olmak gerekir.",
+    "Başvuru TEV'in Obigenç uygulamasından yapılır."
+   ],
+   "amount": "8.000 TL/ay, 9 ay",
+   "periods": [
+    {
+     "from": "2026-09-14",
+     "to": "2026-10-08"
+    }
+   ],
+   "applyUrl": "https://www.tev.org.tr/burs/tr/39/Universite-Egitim-Bursu",
+   "termsUrl": "https://www.tev.org.tr/burs/tr/44/Kimler-Basvurabilir",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "tev-lisansustu",
+   "name": "TEV yüksek lisans ve doktora başarı bursu",
+   "org": "Türk Eğitim Vakfı (TEV)",
+   "levels": [
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Devlet üniversitesinde tezli yüksek lisansın ilk yılında ya da bilimsel hazırlıkta, veya doktoranın ders aşamasında olan T.C. vatandaşları.",
+    "Bir önceki derecenin ortalaması en az 3,00; YDS'den en az 80 ya da eşdeğeri.",
+    "Yüksek lisansta 30, doktorada 35 yaşından küçük olmak.",
+    "Başvuru TEV'in Obigenç uygulamasından yapılır."
+   ],
+   "amount": "Yüksek lisans 12.000, doktora 14.000 TL/ay, 9 ay",
+   "periods": [
+    {
+     "from": "2026-09-28",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://www.tev.org.tr/burs/tr/40/Yuksek-Lisans-ve-Doktora-Basari-Bursu",
+   "termsUrl": "https://www.tev.org.tr/burs/tr/44/Kimler-Basvurabilir",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "tubitak-2205",
+   "name": "TÜBİTAK 2205 Lisans Burs Programı",
+   "org": "TÜBİTAK",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "YKS'de ilk 25.000'e girip şu bölümlerden birine yerleşenler: antropoloji, arkeoloji, astronomi ve uzay bilimleri, biyoloji, coğrafya, felsefe, fizik, ilahiyat, kimya, matematik, moleküler biyoloji ve genetik, sanat tarihi, sosyoloji, tarih, Türk dili ve edebiyatı.",
+    "T.C. vatandaşı ya da Mavi Kart sahibi olmak, daha önce lisans bitirmemiş olmak.",
+    "Bilim olimpiyatı ve proje yarışmasında derece alanlar için ayrı şart ve tutarlar var."
+   ],
+   "amount": "6.000–19.500 TL/ay, sıralamaya göre",
+   "periods": [
+    {
+     "from": "2026-03-02",
+     "to": "2026-03-24",
+     "toTime": "17:30"
+    },
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-27",
+     "toTime": "17:30"
+    }
+   ],
+   "applyUrl": "https://tubitak.gov.tr/tr/burslar/lisans-onlisans/burs-programlari/2205-lisans-burs-programi",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "ibb-genc-universiteli",
+   "name": "İBB Genç Üniversiteli eğitim yardımı",
+   "org": "İstanbul Büyükşehir Belediyesi",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Kendisi ya da ailesi İstanbul'da oturan, maddi desteğe ihtiyacı olan T.C. vatandaşları.",
+    "Devlet üniversitesinde ya da vakıf üniversitesinde %100 burslu okumak; açıköğretim ve uzaktan eğitim kapsam dışı.",
+    "Ara ve son sınıflarda yıl sonu ortalaması en az 2,00 (100 üzerinden 53).",
+    "Ön lisans ve lisansta en fazla 30, lisansüstünde en fazla 40 yaş."
+   ],
+   "amount": "20.000 TL",
+   "periods": [],
+   "applyUrl": "https://gencuniversiteli.ibb.istanbul/",
+   "termsUrl": "https://gencuniversiteli.ibb.istanbul/BasvuruKosullari.aspx",
+   "checkedAt": "2026-12-21"
+  },
+  {
+   "id": "mf-104202",
+   "name": "Dentgroup Eğitim Bursu",
+   "org": "Dentgroup",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "25 yaşını geçmemiş olmak",
+    "T.C. üniversitelerinin diş hekimliği fakültelerinde 2, 3 ve 4. sınıf öğrencisi olarak eğitim görüyor olmak",
+    "Mal varlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak",
+    "Başka bir kamu veya özel kurumdan burs almamak (Kredi ve Yurtlar Kurumu'ndan öğrenim kredisi alınmasının sakıncası yoktur.)",
+    "Ara sınıflar için; genel başarı ortalaması 4 üzerinden en az 3 olup, bir üst sınıfa geçiş hakkı kazanmış olmak."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-11-27",
+     "to": "2027-01-01"
+    }
+   ],
+   "applyUrl": "https://dentgroup.com.tr/dentgroup-egitim-bursu",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/dentgroup-egitim-bursu-104202"
+  },
+  {
+   "id": "mf-104203",
+   "name": "Su Vakfı Bursu",
+   "org": "Su Vakfı",
+   "levels": [
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-11-27",
+     "to": "2026-12-12",
+     "toTime": "14:43"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/su-vakfi-bursu-104203",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104204",
+   "name": "Ege Sağlık Vakfı Bursu",
+   "org": "Ege Sağlık Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye'de bir devlet üniversitesinde sağlık bilimleri veya sağlık hizmetleri alanında öğrenim görmek",
+    "2026–2027 eğitim öğretim yılında sağlık alanındaki bir yükseköğretim programına yeni yerleşmiş olmak veya halen öğrenimine devam ediyor olmak",
+    "Kredi ve Yurtlar Kurumu (KYK) dışında herhangi bir kurum, kuruluş, vakıf, dernek veya bireyden burs almıyor olmak",
+    "Maddi desteğe ihtiyaç duymak",
+    "Akademik başarı ve eğitim devamlılığı açısından vakıf tarafından belirlenecek değerlendirme kriterlerini karşılamak",
+    "Başvuru formunda istenen bilgi ve belgeleri doğru ve eksiksiz olarak sunmak."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-12-01",
+     "to": "2026-12-07"
+    }
+   ],
+   "applyUrl": "https://egesaglikvakfi.com.tr/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/ege-saglik-vakfi-bursu-104204"
+  },
+  {
+   "id": "mf-104188",
+   "name": "Armaş Yaşam Bursu",
+   "org": "Armaş Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak",
+    "İlgili eğitim-öğretim yılında Kocaeli veya Sakarya’daki üniversitelerin bir lisans programına ilk kez kayıt yaptırmış olmak",
+    "Daha önce herhangi bir lisans programından mezun olmamış olmak",
+    "Başvuru tarihinde 25 yaşını doldurmamış olmak.",
+    "Başvuru sahiplerinin başka bir kurumdan burs alıyor olması başvuruya engel değildir. Alınan veya başvurusu yapılan diğer bursların başvuru sırasında beyan edilmesi yeterlidir."
+   ],
+   "amount": "13.500 TL/ay, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-19",
+     "to": "2026-10-31"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/armas-yasam-bursu-2026-2027-104188",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104173",
+   "name": "Salih Karagöz Vakfı Bursu",
+   "org": "Salih Karagöz Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Lisans eğitimi veren devlet okullarının Mühendislik bölümü veya Mimarlık öğrencisi olmak",
+    "Mali desteğe ihtiyacı olmak",
+    "Yeni yerleşenler için ön sıralarda yerleşmiş olmak",
+    "Ara sınıftakiler için Genel Not Ortalamasının en az 2.5/4 veya 60/100 olması (Ancak Genel Not Ortalaması uygun olduğu halde 3 dersten fazla başarısız olanlar burs için başvuru yapamazlar)",
+    "Vakfımız dışında bir kurumdan burs alınması başvuruya mani değildir ancak burs almayanlara öncelik tanınır."
+   ],
+   "amount": "6.500 TL, 12 ay",
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-31"
+    }
+   ],
+   "applyUrl": "https://salihkaragozvakfi.org/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/salih-karagoz-vakfi-bursu-104173"
+  },
+  {
+   "id": "mf-104164",
+   "name": "Türkiye Kalkınma Vakfı Hale & Nail Oraman Yüksek Lisans Bursu",
+   "org": "Türkiye Kalkınma Vakfı",
+   "levels": [
+    "yukseklisans"
+   ],
+   "who": [
+    "Türkiye'deki üniversitelerin yüksek lisans programlarında kayıtlı olmak (Tez aşamasında olanlar önceliklidir)",
+    "Tez konusunun kırsal kalkınma, tarımsal kooperatifler veya kırsal sosyoloji alanlarında olması",
+    "Not ortalamasının en az 3.00 / 4.00 olması",
+    "30 yaşını aşmamış olmak"
+   ],
+   "amount": "11.000 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-28"
+    }
+   ],
+   "applyUrl": "https://www.tkv-dft.org.tr/burs/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/turkiye-kalkinma-vakfi-hale-nail-oraman-yuksek-lisans-bursu-104164"
+  },
+  {
+   "id": "mf-104178",
+   "name": "Polis Eşleri Derneği Bursu",
+   "org": "Polis Eşleri Derneği",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Anne veya babasının emniyet mensubu olması",
+    "Ailesinin aylık gelirinin 125 bin Türk lirasını aşmaması",
+    "Türkiye’de faaliyet gösteren devlet üniversitelerinin ön lisans (2 yıllık) veya lisans (4 yıllık) programlarında ya da vakıf üniversitelerinin yalnızca %100 (tam) burslu ön lisans (2 yıllık) veya lisans (4 yıllık)…"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-26"
+    }
+   ],
+   "applyUrl": "https://www.polisesleridernegi.org.tr/DuyuruDetay.aspx?ID=1014",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/polis-esleri-dernegi-bursu-104178"
+  },
+  {
+   "id": "mf-104160",
+   "name": "KÜME Vakfı Bursu",
+   "org": "KÜME Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Belirlenen alanlarda örgün öğretim programlarına kayıtlı lisans, yüksek lisans ve doktora öğrencileri burs programına başvurabilir.",
+    "Lisans başvurularında genel ağırlıklı not ortalamasının en az 2,00/4,00 olması gerekir. Hazırlık sınıfı ile birinci sınıfın ilk döneminde öğrenim gören öğrenciler için not ortalaması şartı aranmaz.",
+    "Adayların disiplin cezası ve adli sicil kaydının bulunmaması beklenir. Sanat alanlarından yapılan başvurularda portfolyo sunulması zorunludur."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-25"
+    }
+   ],
+   "applyUrl": "https://kumevakfi.org/burs-ve-universiteler-koordinatorlugu",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/kume-vakfi-bursu-2026-2027-104160"
+  },
+  {
+   "id": "mf-104176",
+   "name": "Hayat Sende Derneği Bursu",
+   "org": "Hayat Sende Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Devlet koruması altında yetişmiş üniversite öğrencisi olmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-25"
+    }
+   ],
+   "applyUrl": "https://docs.google.com/forms/d/e/1FAIpQLSfs0_Ys9ChsoVQWdITyt42XyXIkqCR6Zs6FJ75L5dx1hPe_6A/viewform",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/hayat-sende-dernegi-bursu-104176"
+  },
+  {
+   "id": "mf-104189",
+   "name": "Köksal Eğitim Vakfı Hacettepe - İşletme Bölümü Bursu",
+   "org": "Köksal Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Demokratik, laik cumhuriyete, Atatürk ilke ve devrimlerine bağlı olmak",
+    "Lisans eğitimi için maddi desteğe ihtiyacı olmak",
+    "Tam zamanlı ve sigortalı herhangi bir işte çalışmamak",
+    "Başka bir resmi veya özel kurumdan burs almamak (KYK kredisi burs almanıza engel değildir)",
+    "Uzaktan öğretim öğrencisi olmamak"
+   ],
+   "amount": "6.500 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-20",
+     "to": "2026-10-24"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/koksal-egitim-vakfi-hacettepe-isletme-bolumu-burs-basvurusu-2026-2027-104189",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104161",
+   "name": "Tiga Vakfı Teknoloji Yıldızları Bursu",
+   "org": "Tiga Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ankara üniversitelerinin belirtilen bölümlerinde öğrenim görenler.",
+    "Ankara ilinde bulunan üniversitelerin bilgisayar mühendisliği, yazılım mühendisliği, elektrik – elektronik mühendisliği, yapay zekâ mühendisliği, bilişim sistemleri mühendisliği, endüstri mühendisliği, biyomedikal…",
+    "Mal varlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak",
+    "Ara sınıflar için: Genel not ortalaması 4,00 üzerinden en az 2,00 olmak ( 100 üzerinden not verilen üniversitelerde en az 55 olmak )",
+    "Hazırlık sınıfından 1. Sınıfa geçen öğrenciler için: Başarılı olarak geçmiş olmak."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-23"
+    }
+   ],
+   "applyUrl": "https://tigavakfi.org/burs-basvuru/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/tiga-vakfi-teknoloji-yildizlari-bursu-104161"
+  },
+  {
+   "id": "mf-104183",
+   "name": "Türk Loydu Vakfı Burs ve Eğitim Destekleri",
+   "org": "Türk Loydu Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olan",
+    "24 yaşını tamamlamamış",
+    "Yurt içinde veya yurt dışında, daha önce herhangi bir lisans derecesine sahip olmayan",
+    "Kayıtlı olduğu lisans programında öğrenimini aktif olarak sürdüren",
+    "Çift anadal programı hariç olmak üzere aynı anda başka bir lisans ya da ön lisans programında kayıtlı bulunmayan",
+    "2026 Yılı ÖSYM YKS Sınavında başarılı olarak, burs başvurusu kabul ettiğimiz lisans programlarından birinde öğrenim görmeye hak kazanan ve hazırlık sınıfı ya da birinci sınıfa kayıtlı olan"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-12",
+     "to": "2026-10-22"
+    }
+   ],
+   "applyUrl": "https://www.turkloydu.org/tlv/turk-loydu-akademi/turk-loydu-vakfi-burs-ve-egitim-destekleri/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/turk-loydu-vakfi-burs-ve-egitim-destekleri-104183"
+  },
+  {
+   "id": "mf-104109",
+   "name": "Borusan Kocabıyık Vakfı Üniversite Burs Programı",
+   "org": "Borusan Kocabıyık Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Burstan yararlanabilmek için yurtiçindeki eğitim kurumlarında tam zamanlı öğrenci statüsünde kayıtlı olmak gerekir.",
+    "Bursların kontenjan, kapsam ve koşulları, öğrencilerde aranacak nitelikler BKV Yönetimi tarafından belirlenir.",
+    "Burslar Türkiye’de öğrenim gören ve Türkiye Vatandaşı öğrencilere sağlanır.",
+    "Burstan yararlanmak için başvuranların 26 yaşını aşmamış olması gerekmektedir.",
+    "Üniversite bursundan yararlanmak için, öğrencinin başarılı ve maddi desteğe ihtiyaç duyduğunu resmi olarak belgelemesi gerekir.",
+    "Başarılı bir öğrenci olmak, 100 üzerinden en az 65 GNO (Genel Not Ortalaması); 4.00 üzerinden en az 2.50 AGNO'ya (Ağırlıklı Genel Not Ortalaması) sahip olmak demektir."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-09-21",
+     "to": "2026-10-21"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/borusan-kocabiyik-vakfi-20262027-universite-burs-programi-104109",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104181",
+   "name": "Çamlıca Kültür ve Yardım Vakfı Bursu",
+   "org": "Çamlıca Kültür ve Yardım Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti sınırları içindeki üniversitelerde örgün ön lisans ve lisans öğrencisi olmak",
+    "Çamlıca Kültür ve Yardım Vakfı bursları Türkiye içindeki üniversite öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-07",
+     "to": "2026-10-21"
+    }
+   ],
+   "applyUrl": "https://www.ckyv.org/tr/giris-yap",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/camlica-kultur-ve-yardim-vakfi-bursu-104181"
+  },
+  {
+   "id": "mf-104182",
+   "name": "İlk Sen Ol Gençlik Hareketi Derneği Bursu",
+   "org": "İlk Sen Ol Gençlik Hareketi Derneği",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Lisans öğrencileri",
+    "Yüksek lisans öğrencileri",
+    "Doktora öğrencileri",
+    "Başvuru koşullarını sağlayan öğrenciler, başvuru formunu doldurarak burs programımıza başvurabilirler."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-12",
+     "to": "2026-10-20"
+    }
+   ],
+   "applyUrl": "https://ilksenol.org.tr/burs-basvurusu/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/ilk-sen-ol-genclik-hareketi-dernegi-bursu-104182"
+  },
+  {
+   "id": "mf-104156",
+   "name": "Köksal Eğitim Vakfı Bursu",
+   "org": "Köksal Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Demokratik, laik cumhuriyete, Atatürk ilke ve devrimlerine bağlı olmak",
+    "Lisans eğitimi için maddi desteğe ihtiyacı olmak",
+    "Tam zamanlı ve sigortalı herhangi bir işte çalışmamak",
+    "Başka bir resmi veya özel kurumdan burs almamak (KYK kredisi burs almanıza engel değildir)",
+    "Uzaktan öğretim öğrencisi olmamak"
+   ],
+   "amount": "6.500 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-01",
+     "to": "2026-10-19"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/koksal-egitim-vakfi-burs-basvurusu-2026-2027-104156",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104169",
+   "name": "İstanbul Ticaret Odası Bursu",
+   "org": "İstanbul Ticaret Odası",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "İstanbul il sınırları içinde bulunan devlet üniversitelerinde öğrenim gören yükseköğrenim (lisans) öğrencileri (çift ana dal, yan dal programları ile açık öğretim ve uzaktan öğretim hariç) ile vakıf üniversitelerine…",
+    "Türkiye Cumhuriyeti vatandaşı olan",
+    "Yükseköğrenim hazırlık ve birinci sınıfında 22, ikinci sınıfında 24, üçüncü sınıfında 25, dördüncü sınıfında 26 yaşından büyük olmayan",
+    "En fazla bir resmî veya özel kurum ve kuruluştan burs alıyor olan (İstanbul Ticaret Odası bursu haricinde iki veya daha fazla kurumdan burs almakta olan öğrencilerin başvuruları değerlendirmeye alınmaz)",
+    "Herhangi bir firma veya kuruluşta tam zamanlı olarak çalışmayan",
+    "Öğrenim görülen programın normal öğrenim süresi içerisinde bulunan"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-19"
+    }
+   ],
+   "applyUrl": "https://burs.ito.org.tr/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/istanbul-ticaret-odasi-bursu-104169"
+  },
+  {
+   "id": "mf-104159",
+   "name": "Sen Oku Biz Yanındayız - Eğitim Bursu",
+   "org": "İstanbul Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Bu yıl üniversite eğitimi için başka bir şehirden İstanbul’a gelmiş, 24 yaşını aşmamış genç kadın olmak",
+    "İstanbul’da bulunan bir devlet üniversitesinde veya vakıf üniversitesinde %100 (tam) burslu olarak örgün öğretim kapsamında lisans öğrencisi olmak",
+    "En az 4 yıllık bir lisans programına kayıtlı olmak",
+    "Hazırlık veya 1. sınıf öğrencisi olmak",
+    "Daha önce herhangi bir lisans programından mezun olmamış olmak",
+    "Aynı aileden başka bir kardeşin aktif İstanbul Vakfı bursiyeri olmaması"
+   ],
+   "amount": "4.000 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-18"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/2026-2027-sen-oku-biz-yanindayiz-egitim-bursu-104159",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104154",
+   "name": "Sen Oku Biz Yanındayız - Barınma Bursu",
+   "org": "İstanbul Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Bu yıl üniversite eğitimi için başka bir şehirden İstanbul’a gelmiş, 24 yaşını aşmamış genç kadın olmak",
+    "İstanbul’da bulunan bir devlet üniversitesinde veya vakıf üniversitesinde %100 (tam) burslu olarak örgün öğretim kapsamında lisans öğrencisi olmak",
+    "En az 4 yıllık bir lisans programına kayıtlı olmak",
+    "Hazırlık veya 1. sınıf öğrencisi olmak",
+    "Daha önce herhangi bir lisans programından mezun olmamış olmak",
+    "Aynı aileden başka bir kardeşin aktif İstanbul Vakfı bursiyeri olmaması"
+   ],
+   "amount": "25.000 TL",
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-18"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/2026-2027-sen-oku-biz-yanindayiz-barinma-bursu-104154",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104184",
+   "name": "NİVAK Başarı Bursu ve Staj Programı",
+   "org": "NİVAK Başarı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Makine mühendisliği",
+    "İnşaat mühendisliği",
+    "Elektrik-Elektronik mühendisliği",
+    "İİBF bölümleri"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-12",
+     "to": "2026-10-18"
+    }
+   ],
+   "applyUrl": "https://ik.nivakgroup.com/basari-bursu/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/nivak-basari-bursu-ve-staj-programi-104184"
+  },
+  {
+   "id": "mf-104134",
+   "name": "Hacı Ömer Sabancı Vakfı Bursu",
+   "org": "Hacı Ömer Sabancı Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. uyruklu vatandaş olmak",
+    "Sabancı Vakfı üniversiteye giriş, kalkınmada öncelikli iller, Vista ve engelli öğrenci bursları vermektedir."
+   ],
+   "amount": "12.000 TL, 10 ay",
+   "periods": [
+    {
+     "from": "2026-09-08",
+     "to": "2026-10-16"
+    }
+   ],
+   "applyUrl": "https://sabancivakfi.org/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/sabanci-vakfi-bursu-marmara-universitesi-104134"
+  },
+  {
+   "id": "mf-104175",
+   "name": "Kocaeli Eğitim Vakfı Bursu",
+   "org": "Kocaeli Eğitim Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak.",
+    "Kendisi veya ailesi Kocaeli ili sınırları içinde ikamet eden ya da Kocaeli’deki üniversitelerde öğrenim gören öğrenciler başvurabilir.",
+    "YÖK’e bağlı devlet üniversitelerinde 2 yıllık (ön lisans) veya 4 yıl ve üzeri (lisans) örgün öğretim programlarına kayıtlı olmak. Vakıf üniversitelerinde sadece %100 ÖSYM burslu okuyan öğrenciler başvurabilir.",
+    "Ailesinin ve kendisinin gelir durumu maddi desteğe ihtiyaç duyacak düzeyde olmak.",
+    "Ara sınıflar için genel ağırlıklı not ortalamasının (GANO) 4.00 üzerinden en az 2.50 olması ve alttan/başarısız dersinin bulunmaması gerekir.",
+    "Herhangi bir disiplin cezası almamış olmak."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-16"
+    }
+   ],
+   "applyUrl": "https://bursiyer.kocaeliegitimvakfi.org/register",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/kocaeli-egitim-vakfi-bursu-104175"
+  },
+  {
+   "id": "mf-104142",
+   "name": "Türkiye'nin Mühendis Kızları Bursu",
+   "org": "Limak Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Belirlenen devlet üniversitelerinin ve vakıf üniversitelerinin (%100 burslu) mühendislik fakültelerinin bilgisayar mühendisliği, çevre mühendisliği, elektrik-elektronik mühendisliği, endüstri mühendisliği, inşaat…",
+    "Maddi imkândan mahrum olmak",
+    "Başka kaynaklardan burs almıyor olmak (Kredi ve Yurtlar Kurumu'ndan alınan burs ve krediler hariç)",
+    "Ara sınıflar için, genel başarı ortalaması 4 üzerinden en az 2,5 (100 üzerinden not verilen üniversitelerde en az 70) olup bir üst sınıfa geçiş hakkını kazanmış olmak (Not ortalaması uygun olduğu halde 3'ten fazla…",
+    "Toplumsal değerlere uygun davranış sahibi olmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-09-17",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://turkiye.globalengineergirls.com/tr/universiteliysen",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/turkiyenin-muhendis-kizlari-104142"
+  },
+  {
+   "id": "mf-104167",
+   "name": "Rönesans Eğitim Vakfı Bursu",
+   "org": "Rönesans Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak",
+    "Türkiye’de, devlete ait bir yükseköğretim kurumu’nda, lisans programına kayıt hakkı kazanmak veya ara sınıflarda öğrenimine devam ediyor olmak",
+    "Yeni kayıt yaptıran adaylar için: Bir lisans programına kayıt hakkı kazandığını gösterir belgeye sahip olmak.",
+    "Ara sınıflarda olan adaylar için: Genel başarı ortalaması 4,00 üzerinden, en az 2,00 olup; bir üst sınıfa geçiş hakkı kazanmış olmak.",
+    "Herhangi bir disiplin cezası almamış olmak",
+    "Maddi desteğe ihtiyaç duymak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://rev.org.tr/haberler/detay/rev-burs-programi-basvurulari-basladi-98",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/ronesans-egitim-vakfi-2026-2027-bursu-104167"
+  },
+  {
+   "id": "mf-104170",
+   "name": "ASKEV Bursu",
+   "org": "ASKEV",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Maddi olanakları yetersiz olmak. Bunun için her aday, ailesinin ve kendisinin mal varlığını ve gelir durumunu tam olarak belgelendirmelidir.",
+    "Adli sicil kaydı bulunmamak.",
+    "Başarılı olmak",
+    "Ortaöğretim (lise) için, bir önceki yıla ait yılsonu başarı puanı: 70.00 ve üzeri olmalıdır. (İlk yılında, ortaokul diploma notunun 70.00 ve üzeri olması aranır.)üniversite ve MYO’daki ara sınıf öğrencileri için bir…"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/askev-bursu-2026-2027-104170",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104172",
+   "name": "1884 Vakfı Bursu",
+   "org": "1884 Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak",
+    "Vakfımızın burs vermenin yanında uyguladığı danışmanlık hizmetinin daha etkin olması amacıyla İstanbul ili içerisinde yer alan devlet üniversitelerinde okumak",
+    "Lisans öğrencisi olmak",
+    "15 Eylül – 15 Ekim tarihleri arasında internet sayfamızdaki başvuru formunu doldurup, talepte bulunmuş olmak. (Bu tarihlerden önce veya sonra yapılan başvurular kabul edilmeyecektir.)",
+    "Başvuru formunu tam doldurmak. (Eksik doldurulan formlar değerlendirmeye alınmayacaktır.)",
+    "KYK dışında bir kurumdan burs almamak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/1884-vakfi-bursu-104172",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104177",
+   "name": "Tunceli Eğitim ve Sağlık Vakfı Bursları",
+   "org": "Tunceli Eğitim ve Sağlık Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Devlet üniversitesi lisans programı kayıtlı öğrencisi ya da vakıf üniversitesi lisans programı kayıtlı tam burslu öğrencisi olması",
+    "Lise bursuna başvuranlar için LGS’de % 1’lik dilimde olması",
+    "Maddi olanaklarının eğitimini karşılamaya yeterli olmaması",
+    "Başka bir kamu veya özel kurumdan burs almıyor olması (Kredi ve Yurtlar Kurumundan karşılıklı alınan öğrenim kredisi ve bursu bu kapsamın dışındadır.)",
+    "Ara sınıflarda olup ilk kez başvuracak öğrencilerin yukarıdaki maddelere ek olarak genel not ortalamasının 4.0 üzerinden en az 2.5 (100 üzerinden 65) olması, bir önceki dönemden üç ya da daha fazla başarısız olduğu…",
+    "Koşullarını sağlaması gerekmektedir."
+   ],
+   "amount": "3.000 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://www.tuncelivakfi.org.tr/burs-basvurusu",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/tunceli-egitim-ve-saglik-vakfi-burslari-104177"
+  },
+  {
+   "id": "mf-104179",
+   "name": "Çağırgan İlim Kültür ve Eğitim Derneği Bursu",
+   "org": "Çağırgan İlim Kültür ve Eğitim Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Yüksek öğrenim üniversite öğrencisi olmak (İstanbul ilindeki öğrencilere öncelik tanınacak)",
+    "Not ortalamasının 2,75 ve üzeri olması tercih nededir"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-15"
+    }
+   ],
+   "applyUrl": "https://www.cagirgan.org.tr/yeni-donem-bursiyer-basvuru-formu",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/cagirgan-ilim-kultur-ve-egitim-dernegi-bursu-104179"
+  },
+  {
+   "id": "mf-104162",
+   "name": "İTÜ Geliştirme Vakfı Öğrenim Bursları",
+   "org": "İTÜ Geliştirme Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Başvurular yalnızca İstanbul Teknik Üniversitesi lisans öğrencilerine açıktır.",
+    "Genel not ortalaması 2,50'nin altında olan öğrenciler başvuramaz.",
+    "Lisans öğreniminde sekiz akademik yarıyılı aşan öğrenciler başvuramaz. Hazırlık eğitimi alan öğrenciler için bu süre en fazla dokuz akademik yarıyıl olarak uygulanır.",
+    "Hazırlık sınıfı, yüksek lisans ve doktora öğrencileri başvuramaz.",
+    "İTÜ KKTC yerleşkelerinde öğrenim gören öğrencilerin başvuruları kabul edilmemektedir.",
+    "Başvuru sırasında güncel transkript ile başvuru formunda belirtilen diğer belgelerin yüklenmesi zorunludur."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-12"
+    }
+   ],
+   "applyUrl": "https://www.itugvakif.org.tr/h/sayfa/ogrenim-burslari",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/itu-gelistirme-vakfi-ogrenim-burslari-104162"
+  },
+  {
+   "id": "mf-104139",
+   "name": "Aydın Doğan Vakfı Üstün Başarı Bursu",
+   "org": "Aydın Doğan Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Devlet Üniversitelerinde lisans seviyesinde eğitim alan kız öğrenci olmak",
+    "Tıp, Mühendislik ve Hukuk Fakültelerinde öğrenci olmak",
+    "Üniversite yerleştirme sınav sonucuna göre yerleştirildiği alanda başarı sıralamasında, ilk 15.000 lik sıralamanın içinde olmak",
+    "Malvarlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak",
+    "Başka bir özel kurumdan burs almamak, (Kredi ve Yurtlar Kurumundan kredi ve burs alınmasının sakıncası bulunmamaktadır.)"
+   ],
+   "amount": "10.500 TL, 10 ay",
+   "periods": [
+    {
+     "from": "2026-09-11",
+     "to": "2026-10-12",
+     "toTime": "10:00"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/aydin-dogan-vakfi-ustun-basari-bursu-2026-104139",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104174",
+   "name": "Gama Enerji Artı Değer Burs Programı",
+   "org": "Gama Enerji Artı Değer",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak",
+    "Mühendislik fakültelerinin ilgili bölümleri ile İşletme, İktisat, Uluslararası İlişkiler ve Psikoloji bölümlerinin 2’nci, 3’üncü ve 4’üncü sınıflarında lisans eğitimi almak",
+    "1 Ocak 2003 ve sonrası doğumlu olmak",
+    "Not ortalaması 4 üzerinden en az 2,75 (100 üzerinden not verilen üniversitelerde en az 70.83) olan ve bir üst sınıfa geçiş hakkını kazanmış olmak (Not ortalaması uygun olduğu halde 3’ten fazla başarısız dersi olanlar…",
+    "Başka burs kaynaklarından yararlanmıyor olmak (Kredi ve Yurtlar Kurumu’ndan alınan burs ve krediler hariç)",
+    "Sosyal fayda sağlayacak ve gönüllülük esasına dayalı etkinliklere ilgi duymak ve katılmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-11"
+    }
+   ],
+   "applyUrl": "https://enerji.gama.com.tr/tr/arti-deger-burs-programi/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/gama-enerji-arti-deger-burs-programi-104174"
+  },
+  {
+   "id": "mf-104126",
+   "name": "Kale Seramik Vakfı Üstün Başarı Bursu",
+   "org": "Kale Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Yerleştiği bölümde, ilk 20.000 sıralamaya sahip olmak",
+    "Lisans öğrenimi gören ara sınıflar için; genel başarı ortalaması 4 üzerinden en az 3.00 olmak (100 üzerinden not verilen üniversitelerde en az 75)",
+    "Ara sınıf öğrencileri için bir üst sınıfa geçmeye hak kazanmış olmak ve alttan en fazla 2 dersi olmak",
+    "Devlet Üniversitesi veya Vakıf Üniversitesinde okumak",
+    "Vakıf Üniversitesinde okuyan öğrenciler için %100 burslu olmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-09-11",
+     "to": "2026-10-10"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/kale-seramik-vakfi-ustun-basari-bursu-2026-2027-104126",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104180",
+   "name": "Vitalen Vakfı Bursu",
+   "org": "Vitalen Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Yurt içinde eğitim görmek",
+    "İhtiyaç sahibi olduğunu kanıtlamak",
+    "Mal varlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak",
+    "Kazanç getiren herhangi bir işte çalışmamak",
+    "Başka bir kamu veya özel kurumdan maaş, ücret ve burs almamak (Kredi ve Yurtlar Kurumundan alınan katkı ve öğrenim kredileri hariç)"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-06",
+     "to": "2026-10-10"
+    }
+   ],
+   "applyUrl": "https://vitalenvakfi.org/gundem/V%C4%B0TALEN-VAKFI-2026-2027-E%C4%9E%C4%B0T%C4%B0M-%C4%9ERET%C4%B0M-YILI-BURS-BA%C5%9EVURULARI-BA%C5%9ELADI!",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/vitalen-vakfi-2026-2027-bursu-104180"
+  },
+  {
+   "id": "mf-104082",
+   "name": "BÜMED Değerler Bursu",
+   "org": "Boğaziçi Üniversitesi Mezunlar Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "BÜMED Değerler Bursu; hazırlık, 1., 2., 3. ve 4. sınıf öğrencilerine verilmektedir.",
+    "4,00 üzerinden en az 2,50 genel not ortalamasına sahip olmak",
+    "En fazla 3 alttan dersi bulunmak.",
+    "Hazırlık sınıfı, Hazırlık’tan gelen veya doğrudan 1. Sınıfa başlayan öğrencileri için not ortalaması ve alttan ders koşulları aranmaz.",
+    "BÜMED Başarı Bursu’ndan yararlanabilmek için Boğaziçi Üniversitesinde tam zamanlı öğrenci statüsünde kayıtlı olmak.",
+    "Malvarlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-09-21",
+     "to": "2026-10-09"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/2026-2027-bumed-degerler-bursu-104082",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104083",
+   "name": "BÜMED Başarı Bursu",
+   "org": "Boğaziçi Üniversitesi Mezunlar Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "BÜMED Başarı Bursu; hazırlık, 1., 2., 3. ve 4. sınıf öğrencilerine verilmektedir.",
+    "2026 yılında Yükseköğretim Kurumları Sınavı’nda (YKS) SAY, EA, SÖZ veya DİL puan türlerinden herhangi birinde ilk 500’e girmiş olmak",
+    "Boğaziçi Üniversitesi’ne kayıtlı hazırlık sınıfı (veya doğrudan 1. Sınıf) öğrencisi olmak.",
+    "2026 yılı öncesinde Yükseköğretim Kurumları Sınavı’nda (YKS) SAY, EA, SÖZ veya DİL puan türlerinden herhangi birinde ilk 1.000’e girmiş olmak",
+    "4,00 üzerinden en az 3,00 genel not ortalamasına sahip olmak. (Hazırlık’tan 1. Sınıfa geçen öğrencilerde not ortalaması ve alttan ders koşulları aranmaz.)",
+    "Birden fazla başarısız dersi bulunmamak."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-09-21",
+     "to": "2026-10-09"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/2026-2027-bumed-basari-bursu-104083",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104163",
+   "name": "Vehbi Koç Vakfı Bursu",
+   "org": "Vehbi Koç Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Örgün eğitim lisans öğrencisi olmak, (2.öğretim dahil değil)",
+    "Eğitimi için maddi yardıma ihtiyacı olmak",
+    "Disiplin cezası almamış olmak",
+    "Başarı notunun en az, 100 üzerinden 60, 4 üzerinden ise 2,50 olması (ara sınıflar için)",
+    "Başka bir kurumdan karşılıksız burs almıyor olmak"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-09"
+    }
+   ],
+   "applyUrl": "https://burs.vkv.org.tr/Auth/Login?ReturnUrl=%2F",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/vehbi-koc-vakfi-burs-basvurusu-2026-2027-104163"
+  },
+  {
+   "id": "mf-104166",
+   "name": "Ahmet Dinç Vakfı Bursu",
+   "org": "Ahmet Dinç Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ahmet Dinç Vakfı 2026–2027 Eğitim Yılı Burs Başvuruları, 20 Eylül 2026 tarihinde başlayacak ve 9 Ekim 2026 saat 17.00’de sona erecektir.",
+    "Devlet üniversitelerinde veya vakıf üniversitelerinde %100 burslu olarak lisans eğitimi gören öğrencilerin başvuruları değerlendirilecektir.",
+    "Açıköğretim ve uzaktan öğretim programlarında öğrenim gören öğrencilere burs verilmeyecektir.",
+    "Genel not ortalaması 4,00 üzerinden en az 2,50 olan veya ÖSYM yerleştirme başarı sıralamasında ilk 100.000 içerisinde yer alan adayların başvuruları değerlendirilecektir.",
+    "Aynı aileden birden fazla öğrenciye ve iki yıllık (ön lisans) programlarda öğrenim gören öğrencilere burs verilmeyecektir.",
+    "Yalnızca 2000–2009 yılları arasında doğan adayların başvuruları kabul edilecektir."
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-09"
+    }
+   ],
+   "applyUrl": "https://burs.ahmetdincvakfi.org.tr/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/ahmet-dinc-vakfi-2026-2027-bursu-104166"
+  },
+  {
+   "id": "mf-104171",
+   "name": "EGET Vakfı Lisans Bursları",
+   "org": "EGET Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak.",
+    "Türkiye Cumhuriyeti sınırları dahilinde lisans düzeyinde öğrenim görmek.",
+    "Olağan eğitim süresi içinde olmak, (Olağan eğitim süresi hesaplanırken üniversiteye ilk kayıt olduğu tarih ve ilk öğrenim gördüğü bölümün süresi baz alınır. Olağan eğitim süresi hesaplanırken dondurulan süre eğitim…",
+    "Önlisans eğitimi görmekteyken dikey geçiş sınavı ile bir lisans programına geçme hakkı kazanmış olmak; yatay geçiş ile başka bir üniversite ya da aynı üniversitenin bir başka lisans programına geçerken (hazırlık süresi…",
+    "Burstan yararlanabilmek için yurt içindeki eğitim kurumlarında ÖSYM’nin tanımları kapsamında olan örgün eğitim veya ikinci öğretim öğrencisi olmak.",
+    "Ara sınıflar için, 4 üzerinden en az 2.5 veya not sistemi yüzlük sisteme göre düzenlenmiş üniversiteler için en az 65/100 Genel Not Ortalamasına sahip olmak. (Yüzlük sistemde verilen not ortalamaları YÖK’ün yayınladığı…"
+   ],
+   "amount": "3.750 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-10-05",
+     "to": "2026-10-09"
+    }
+   ],
+   "applyUrl": "https://www.eget.org.tr/tr/burslar/eget-vakfi-lisans-burslari/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/eget-vakfi-lisans-burslari-104171"
+  },
+  {
+   "id": "mf-104165",
+   "name": "Tınaztepe Vakfı Bursu",
+   "org": "Tınaztepe Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Burs programı, öğrenimini sürdürmekte başarılı olan ve maddi desteğe ihtiyaç duyan öğrencilere yöneliktir.",
+    "İlkokul, ortaokul ve lise öğrencileri",
+    "Üniversite (ön lisans ve lisans) öğrencileri (tıp fakültesi 6. sınıf ve diş hekimliği 5. sınıf hariç)",
+    "Öğrenimine ara vermemiş, devam zorunluluğunu yerine getiren öğrenciler",
+    "Ailesinin gelir durumu itibarıyla desteğe ihtiyacı olduğunu belgeleyebilen öğrenciler"
+   ],
+   "amount": null,
+   "periods": [
+    {
+     "from": "2026-10-02",
+     "to": "2026-10-07"
+    }
+   ],
+   "applyUrl": "https://basvuru.tinaztepevakfi.org/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/tinaztepe-vakfi-bursu-104165"
+  },
+  {
+   "id": "mf-104120",
+   "name": "Atlas Vakfı Bursları",
+   "org": "Atlas Sağlık Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak.",
+    "Vakıf ilke, misyon ve hedeflerine bağlı olmak",
+    "Lisans düzeyinde üniversite bursu İçin 25 yaş ve altında olup, 2025-2026 Eğitim ve Öğretim yılında kayıt yaptırmış olmak.",
+    "İzmir ilinde eğitim veren Tıp, Hukuk ya da Eğitim Fakültelerinden birine, hazırlık sınıfı ya da 1. sınıfa kayıt yaptırmış olmak. 2. sınıf ve üstü sınıflara devam edenlerin başvuruları kabul edilmemektedir.",
+    "Kredi ve Yurtlar Kurumu (KYK) , Erasmus ve yurt dışı eğitim Programları hariç, herhangi bir kurum ya da kuruluştan burs almıyor olmak.",
+    "Aynı aileden başka bir kardeşe burs verilemez."
+   ],
+   "amount": "4.000 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-09-01",
+     "to": "2026-09-15"
+    }
+   ],
+   "applyUrl": "https://www.atlasvakfi.org/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/atlas-vakfi-2026-2027-yili-burslari-104120"
+  },
+  {
+   "id": "mf-104125",
+   "name": "Bir Adım Var Vakfı Burs Programı",
+   "org": "Bir Adım Var Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Bir Adım Var Burs Programı'na aşağıdaki koşulları sağlayan öğrenciler başvuru yapabilir.",
+    "Lisans eğitimine devam eden kadın öğrenciler",
+    "Bilim & Teknoloji, Görsel Sanatlar, Spor ya da Müzik alanlarından birinde başarıya sahip ve bu alanlarla örtüşen lisans düzeyinde eğitim alan ve yine kendi alanında kariyer hedefi olan, (Bilim & Teknoloji (mühendislik…",
+    "Sanat, spor, bilim veya teknoloji alanlarında son 3 yıl içerisinde alınmış ulusal ya da uluslararası düzeyde başarı belgesi, ödül veya referans sunabilen",
+    "Eğitimine maddi destek arayan genç kadınlar başvuru yapabilir."
+   ],
+   "amount": "10.000 TL, 12 ay",
+   "periods": [
+    {
+     "from": "2026-09-01",
+     "to": "2026-09-14"
+    }
+   ],
+   "applyUrl": "https://biradimvar.com/",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/bir-adim-var-vakfi-burs-programi-2026-2027-donemi-104125"
+  },
+  {
+   "id": "mf-104091",
+   "name": "Eğitimde Fırsat Eşitliği (EFE) Yükseköğrenim Bursu (Lisans)",
+   "org": "Darüşşafaka Cemiyeti",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye Cumhuriyeti vatandaşı olmak",
+    "Anne ve/veya baba kaybı olan",
+    "Ekonomik durumu itibarıyla eğitimine devam etmek için gereken maddi (barınma, ulaşım, yemek, harçlık) koşulları karşılayamayacak olmak",
+    "Üniversiteye yeni başlayacak olan öğrenciler için YKS sonucuna göre, yerleştirildiği puan türünde ilk 100.000’de yer almak, (Özel Yetenek Sınavı ile giren öğrenciler için bu şart geçerli değildir)",
+    "Türkiye Cumhuriyeti sınırları içerisinde en az 4 yıllık eğitim veren bir üniversiteye giriş hakkı kazanmak",
+    "Vakıf üniversitesinde eğitim görülüyorsa tam burslu (%100) yerleşmiş olmak ve YKS başarı sıralamasına göre yerleştiği puan türünde ilk 100.000' de olan"
+   ],
+   "amount": "5.200 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-09-02",
+     "to": "2026-09-14",
+     "toTime": "17:00"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/2026-2027-akademik-yili-egitimde-firsat-esitligi-efe-yuksekogrenim-bursu-lisans-104091",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104096",
+   "name": "Buldan Vakfı - Kızımız Okuyacak Bursu",
+   "org": "Buldan Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "T.C. vatandaşı olmak",
+    "Malvarlığı ve gelir durumuna göre maddi desteğe ihtiyacı olmak",
+    "ÖSYM'nin düzenlediği Yüksek Öğretim Kurumları Sınavında (YKS) SAY, SÖZ, EA, DİL puan türlerine göre bölüme yerleştiği puan türünde ilk 50.000’e girmiş olmak.",
+    "Ara sınıflar için: Genel başarı ortalaması 4.0 üzerinden en az 2.5 veya 100 üzerinden en az 65 not ortalamasına sahip olup bir üst sınıfa geçiş hakkını kazanmış olmak. (Genel not ortalaması uygun olduğu takdirde en…",
+    "Devlet üniversitelerinde öğrenim görmek, vakıf ve özel üniversitede öğrenim görüyorsa tam (%100) burslu olmak."
+   ],
+   "amount": "5.000 TL, 9 ay",
+   "periods": [
+    {
+     "from": "2026-08-24",
+     "to": "2026-08-28",
+     "toTime": "17:00"
+    }
+   ],
+   "applyUrl": "https://microfon.co/scholarship/buldan-vakfi-kizimiz-okuyacak-2026-2027-104096",
+   "source": "microfon"
+  },
+  {
+   "id": "mf-104061",
+   "name": "Marmara Belediyeler Birliği Lisansüstü Tez Desteği Programı",
+   "org": "Marmara Belediyeler Birliği",
+   "levels": [
+    "doktora"
+   ],
+   "who": [
+    "Tez çalışmasının Marmara Bölgesi, Marmara Denizi, iklim değişikliği, afet yönetimi ile konut ve barınma konuları öncelikli olmak üzere; yerel yönetim, şehircilik, akıllı şehirler, mimarlık, su ve çevre yönetimi, küresel…",
+    "Araştırmacıların tez konularının ilgili üniversitenin enstitüsü tarafından onaylanmış ve tezlerin yazım aşamasında olması gerekmektedir. (Tez önerisi üniversite enstitüsü tarafından henüz onaylanmamış veya resmi olarak…",
+    "Başvurular yalnızca bilimseldestek.marmara.gov.tr adresi üzerinden alınacaktır. Bu kapsamda, sistem üzerinden kişisel bir hesap oluşturulması ve tez araştırmasına ilişkin istenen bilgilerin eksiksiz olarak yüklenmesi…",
+    "Son başvuru tarihi 12 Haziran 2026 Cuma günü (saat 23.59’a kadar) olarak belirlenmiştir."
+   ],
+   "amount": "100.000 TL",
+   "periods": [
+    {
+     "from": "2026-05-21",
+     "to": "2026-06-12"
+    }
+   ],
+   "applyUrl": "https://www.marmara.gov.tr/tr/lisansustu-tez-destegi-programi-basvurulari-basladi",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/marmara-belediyeler-birligi-lisansustu-tez-destegi-programi-104061"
+  },
+  {
+   "id": "mf-103459",
+   "name": "AA Araştırma Bursları",
+   "org": "AA Araştırma",
+   "levels": [
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Anadolu Ajansı ile ilgili çalışma yapmak",
+    "Yüksek Lisans ya da Doktora için kabul almış olmak",
+    "Yüksek lisans için yurt içi öğrencisi; doktora için yurt içi veya yurt dışı öğrencisi olmak."
+   ],
+   "amount": "12.500 TL",
+   "periods": [
+    {
+     "from": "2025-01-23",
+     "to": "2026-06-01"
+    }
+   ],
+   "applyUrl": "https://kariyer.aa.com.tr/8rqlvqpsynx4yrn72f6kvkl4wz.job",
+   "source": "microfon",
+   "termsUrl": "https://microfon.co/scholarship/aa-arastirma-burslari-2025-2026-103459"
+  },
+  {
+   "id": "ge-turkiye-teknoloji-takimi-milli-teknoloji-bursu",
+   "name": "Türkiye Teknoloji Takımı T3 Vakfı Bursu",
+   "org": "Türkiye Teknoloji Takımı T3 Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Türkiye Teknoloji Takımı Yükselen Yıldız, Eğitmen Mentör, T3 AI lisans araştırmacı, Etik İletişim, eğitim desteği ve Sen Geleceksin burs programları ile 5 bin öğrenciye karşılıksız burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://t3kys.com/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turkiye-teknoloji-takimi-milli-teknoloji-bursu/"
+  },
+  {
+   "id": "ge-kologlu-holding-burs-basvurusu",
+   "name": "KOLEV Koloğlu Eğitim Vakfı Bursu",
+   "org": "KOLEV Koloğlu Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Koloğlu Holding bursları belirtilen üniversitelerin belirli bölümlerindeki öğrencilere verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.kolev.org.tr/basvuru-formu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/kologlu-holding-burs-basvurusu/"
+  },
+  {
+   "id": "ge-mustafa-hasanoglu-vakfi-ogrenci-burs-basvuru",
+   "name": "Mustafa Hasanoğlu Vakfı Bursu",
+   "org": "Mustafa Hasanoğlu Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/mustafa-hasanoglu-vakfi-ogrenci-burs-basvuru/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-turk-petrol-vakfi-burslari-burs-basvuru-tarihleri",
+   "name": "Türk Petrol Vakfı Bursu",
+   "org": "Türk Petrol Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Türk Petrol Vakfı bursları İstanbul ilindeki devlet üniversitelerinde öğrenim gören lisans ve lisansüstü öğrencilere yöneliktir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10,
+    11
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/turk-petrol-vakfi-burslari-burs-basvuru-tarihleri/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-tareksav-burs-basvurulari",
+   "name": "TAREKSAV Tarım Kredi Kooperatifleri Eğitim Kültür ve Sağlık Vakfı Bursu",
+   "org": "TAREKSAV Tarım Kredi Kooperatifleri Eğitim Kültür ve Sağlık Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf Türkiye sınırları içinde bulunan üniversitelerin her hangi birine kayıtlı öğrencilere karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.tareksav.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tareksav-burs-basvurulari/"
+  },
+  {
+   "id": "ge-istanbul-tabip-odasi-bursu",
+   "name": "İstanbul Tabip Odası Bursu",
+   "org": "İstanbul Tabip Odası",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "İstanbul Tabip Odası bursları İstanbul il sınırlarındaki devlet üniversitelerinde öğrenim gören tıp fakültesi öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://burs.istabip.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/istanbul-tabip-odasi-bursu/"
+  },
+  {
+   "id": "ge-cansagligi-vakfi-bursu-basvurulari",
+   "name": "Cansağlığı Vakfı Bursu",
+   "org": "Cansağlığı Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Cansağlığı Vakfı Canan Bayraktar Sağlığın Geleceği burs programı, Toplum Sağlığı bursu, Geleceğin sağlık elçileri burs programı ve Sağlıkta araştırma destek burs programından oluşuyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://cansagligivakfi.org/tr/projelerimiz/burs-programi",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cansagligi-vakfi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-turk-dili-kurumu-burs-basvurulari",
+   "name": "Atatürk Kültür Dil ve Tarih Yüksek Kurumu Bursu",
+   "org": "Atatürk Kültür Dil ve Tarih Yüksek Kurumu",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Türk Dil Kurumu sosyal bilimleri tercih eden başarılı üniversite lisans, yüksek lisans ve doktora öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://www.turkiye.gov.tr/ataturk-kultur-dil-ve-tarih-yuksek-kurumu-baskanligi",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turk-dili-kurumu-burs-basvurulari/"
+  },
+  {
+   "id": "ge-idea-uluslararasi-insani-yardim-dernegi-bursu",
+   "name": "İDEA Uluslararası İnsani Yardım ve Eğitim Derneği Bursu",
+   "org": "İDEA Uluslararası İnsani Yardım ve Eğitim Derneği",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Dernek Türkiye öğrenim gören Türk ve yabancı uyruklu yüksek öğrenim lisans ve lisansüstü öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/idea-uluslararasi-insani-yardim-dernegi-bursu/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-ditib-burs-basvurusu",
+   "name": "DİTİB Diyanet İşleri Türk İslam Birliği Bursları",
+   "org": "DİTİB Diyanet İşleri Türk İslam Birliği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "DİTİB Diyanet İşleri Türk İslam Birliği geri ödemesiz bursları yüksek öğrenim öğrencilerine verilmektedir. DİTİB bursu tek seferde ödenen bir burs programıdır. Eğitim desteği 400 Euro olarak tek seferde ödenir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://burs.e-ditib.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ditib-burs-basvurusu/"
+  },
+  {
+   "id": "ge-tekfen-holding-burs-basvurulari",
+   "name": "Tekfen Vakfı Bursu",
+   "org": "Tekfen Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Tekfen Holding Tekfen Vakfı kamuya açık burs fonu ile üniversite lisans öğrencilerine ve velisi Tekfen çalışanı olan öğrenci bursu ile lise, meslek yüksek okulu ve üniversite lisans öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.tekfenburs.org/burs-basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tekfen-holding-burs-basvurulari/"
+  },
+  {
+   "id": "ge-ensar-vakfi-burs-basvurusu",
+   "name": "Ensar Vakfı Bursu",
+   "org": "Ensar Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ensar Vakfı bursları yüksek öğrenim İstanbul ilinde öğrenim gören öğrencilere verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://burs.ensar.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ensar-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-ergun-vakfi-burs-basvurulari",
+   "name": "Ergün Holding Ergün Vakfı Bursu",
+   "org": "Ergün Holding Ergün Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf yurt içindeki üniversite lisans programlarında öğrenim gören öğrencilere karşılıksız burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://ergunvakfi.org/burs-basvuru.html",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ergun-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-nef-vakfi-burs-basvurulari",
+   "name": "Nef Vakfı Bursu",
+   "org": "Nef Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.nefvakfi.org/burs-basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/nef-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-mehmet-esra-cansiz-vakfi-burs-basvurusu",
+   "name": "Mehmet Esra Cansız Vakfı Bursu",
+   "org": "Mehmet Esra Cansız Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://basvuru.mehmetesracansizvakfi.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/mehmet-esra-cansiz-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-sutas-burs-basvurulari",
+   "name": "Sütaş Eğitime Destek Bursu",
+   "org": "Sütaş Eğitime Destek",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Sütaş eğitim bursu üniversite öğrencilere verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://bursbasvuru.sutas.com.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/sutas-burs-basvurulari/"
+  },
+  {
+   "id": "ge-bursa-belediyesi-burskoop-bursu",
+   "name": "Bursa Belediyesi Bursu",
+   "org": "Bursa Belediyesi",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Bursa Belediyesi kurduğu Eğitim Kooperatifi ile üniversite ve meslek lisesi öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10
+   ],
+   "applyUrl": "https://egitimdestek.bursa.bel.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/bursa-belediyesi-burskoop-bursu/"
+  },
+  {
+   "id": "ge-ozler-vakfi-burslari-burs-basvurulari",
+   "name": "Özler Vakfı Bursu",
+   "org": "Özler Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Özler Holding Özler Vakfı bursları yüksek öğrenim üniversite öğrencilerine karşılıksız olarak verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://ozlervakfi.com/vakif/lisans-burs-basvurulari/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ozler-vakfi-burslari-burs-basvurulari/"
+  },
+  {
+   "id": "ge-ankara-psikoonkoloji-dernegi-burs-basvurusu",
+   "name": "Ankara Psikoonkoloji Derneği Bursu",
+   "org": "Ankara Psikoonkoloji Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://psikoonkoloji.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ankara-psikoonkoloji-dernegi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-atosev-adana-ticaret-odasi-burs",
+   "name": "Adana Ticaret Odası Bursu",
+   "org": "Adana Ticaret Odası",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "ATOSEV Adana Ticaret Odası Ailesi Adana ilinde ikamet eden yüksek öğretim ön lisans ve lisans öğrencilerine karşılıksız burs verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://atosev.org.tr/burs",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/atosev-adana-ticaret-odasi-burs/"
+  },
+  {
+   "id": "ge-oekv-orhan-egitim-ve-kultur-vakfi-bursu",
+   "name": "Orhan Holding OEKV Orhan Eğitim ve Kültür Vakfı Bursu",
+   "org": "Orhan Holding OEKV Orhan Eğitim ve Kültür Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf lise ve üniversite öğrencilerine geri ödemesiz burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://oekv.org.tr/Burs/Basvuru",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/oekv-orhan-egitim-ve-kultur-vakfi-bursu/"
+  },
+  {
+   "id": "ge-evly-pharma-ve-cosmetics-bursu-basvurulari",
+   "name": "TPS Academy EVLY Pharma ve Cosmetics Bursu",
+   "org": "TPS Academy EVLY Pharma ve Cosmetics",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "EVLY Pharma & Cosmetics lise ve üniversite öğrencilerine burs verecek."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/evly-pharma-ve-cosmetics-bursu-basvurulari/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-belcika-diyanet-vakfi-burs-basvurusu",
+   "name": "Belçika Diyanet Vakfı Bursu",
+   "org": "Belçika Diyanet Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Belçika Diyanet Vakfı Türkiye’deki yüksek öğrenim üniversite öğrencilerine tek seferde ödenmek üzere eğitim desteği vermektedir. Burs 250 Euro karşılığı Türk lirası olarak ödenir. Başvurular Ekim ve Kasım aylarında online olarak alınmaktadır."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://www.diyanet.be/Burs",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/belcika-diyanet-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-liay-vakfi-burs-basvurusu",
+   "name": "Liay Vakfı Bursu",
+   "org": "Liay Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Liay Vakfı bursları İstanbul’daki üniversitelerde öğrenim gören öğrencilere verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://liay.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/liay-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-tch-group-burs-basvurulari",
+   "name": "TCH Group Bursu",
+   "org": "TCH Group",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.tchgroup.com.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tch-group-burs-basvurulari/"
+  },
+  {
+   "id": "ge-nevvar-salih-isgoren-vakfi-burs",
+   "name": "Nevvar Salih İşgören Vakfı Bursu",
+   "org": "Nevvar Salih İşgören Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf ilkokul, ortaokul, lise ve üniversite öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.nevvarsalihisgoren.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/nevvar-salih-isgoren-vakfi-burs/"
+  },
+  {
+   "id": "ge-kadin-arastirmalari-dernegi-burs-basvurusu",
+   "name": "Kadın Araştırmaları Derneği Bursu",
+   "org": "Kadın Araştırmaları Derneği",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Kadın Araştırmaları Derneği bursu lise ve üniversite ön lisans ve lisans öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://kadader.org/gelecegini-sekillendir-burs-basvurusunu-yap/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/kadin-arastirmalari-dernegi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-aft-vakfi-bursu-basvurulari",
+   "name": "AFT Vakfı Bursu",
+   "org": "AFT Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ali Fuat Terzioğlu Uluslararası Eğitim ve Yardımlaşma Vakfı (AFT Uluslararası Eğitim ve Yardımlaşma Vakfı) bursları yüksek öğrenim üniversite öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/aft-vakfi-bursu-basvurulari/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-turker-inanoglu-vakfi-turvak-bursu",
+   "name": "Türker İnanoğlu Vakfı Bursu",
+   "org": "Türker İnanoğlu Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "TÜRVAK bursu yüksek öğrenim üniversite öğrencilerine karşılıksız olarak vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10
+   ],
+   "applyUrl": "https://turvak.com/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turker-inanoglu-vakfi-turvak-bursu/"
+  },
+  {
+   "id": "ge-hasan-faydasicok-vakfi-burslari",
+   "name": "HAFEV Hasan Faydasıçok Vakfı Bursu",
+   "org": "HAFEV Hasan Faydasıçok Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "HAFEV Hasan Faydasıçok Eğitim Vakfı Sedefteki İnciler ve İz Bırakanlar bursları vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8
+   ],
+   "applyUrl": "https://faydasicokvakfi.org/burslar/burs-basvurulari/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/hasan-faydasicok-vakfi-burslari/"
+  },
+  {
+   "id": "ge-saglik-ve-sosyal-yardim-vakfi-burs",
+   "name": "Sağlık ve Sosyal Yardım Vakfı Bursu",
+   "org": "Sağlık ve Sosyal Yardım Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Sağlık ve Sosyal Yardım Vakfı bursları sağlık ve sosyal bilimler alanında öğrenim gören öğrencilere verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://ssyv.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/saglik-ve-sosyal-yardim-vakfi-burs/"
+  },
+  {
+   "id": "ge-meliha-ercan-vakfi-burs-basvurulari",
+   "name": "Meliha Ercan Vakfı Bursu",
+   "org": "Meliha Ercan Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "2025 yılında kurulan vakıf yüksek öğrenim üniversite lisans programlarındaki kız öğrencilere burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://melihaercanvakfi.org.tr/burs-basvuru-formu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/meliha-ercan-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-kizilay-burs-basvurulari",
+   "name": "Kızılay Bursu",
+   "org": "Kızılay",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Kızılay bursları yüksek öğrenim üniversite öğrencilerine karşılıksız olarak verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "when": "Bu dönem yeni başvuru alınmıyor",
+   "applyUrl": "https://kizilayburslari.kizilay.org.tr/yuksekogrenim-burslari",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/kizilay-burs-basvurulari/"
+  },
+  {
+   "id": "ge-anadolu-vakfi-ogrenci-burslari-burs-basvuru",
+   "name": "Anadolu Vakfı Bursu",
+   "org": "Anadolu Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf yüksek öğrenim üniversite lisans öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://basvuru.anadoluvakfi.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/anadolu-vakfi-ogrenci-burslari-burs-basvuru/"
+  },
+  {
+   "id": "ge-cerenler-vakfi-bursu",
+   "name": "Emine Ceren Özveri Eğitim ve Dayanışma Vakfı Bursu",
+   "org": "Emine Ceren Özveri Eğitim ve Dayanışma Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Cerenler Vakfı üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.cerenlervakfi.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cerenler-vakfi-bursu/"
+  },
+  {
+   "id": "ge-tugva-turkiye-genclik-vakfi-burs-basvuru",
+   "name": "TÜGVA Türkiye Gençlik Vakfı Bursu",
+   "org": "TÜGVA Türkiye Gençlik Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Vakıf üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://basvuru.tugva.org/egitime-destek-bursu/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tugva-turkiye-genclik-vakfi-burs-basvuru/"
+  },
+  {
+   "id": "ge-umuda-kosanlar-dernegi-bursu",
+   "name": "Umuda Koşanlar Derneği Bursu",
+   "org": "Umuda Koşanlar Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Dernek yurt içindeki üniversite öğrencilerine burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://umudakosanlar.org.tr/burs-basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/umuda-kosanlar-dernegi-bursu/"
+  },
+  {
+   "id": "ge-mustafa-necip-alayeli-cagdas-egitim-vakfi-burs",
+   "name": "Mustafa Necib Alayeli Çağdaş Eğitim Vakfı öğrenim kredisi",
+   "org": "Mustafa Necib Alayeli Çağdaş Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf yüksek öğrenim üniversite öğrencilerine geri ödemeli öğrenim kredisi vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/mustafa-necip-alayeli-cagdas-egitim-vakfi-burs/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-cagdas-egitim-vakfi-burs-basvurulari",
+   "name": "Çağdaş Eğitim Vakfı Bursu",
+   "org": "Çağdaş Eğitim Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Çağdaş Eğitim Vakfı bursları İstanbul il sınırlarında öğrenim gören yüksek öğretim ve orta öğretim öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.cev.org.tr/burs-basvurusu/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cagdas-egitim-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-guler-ve-atila-erkut-egitim-vakfi-bursu",
+   "name": "GAEV Güler ve Atila Erkut Eğitim Vakfı Bursu",
+   "org": "GAEV Güler ve Atila Erkut Eğitim Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://gaev.org/instructions",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/guler-ve-atila-erkut-egitim-vakfi-bursu/"
+  },
+  {
+   "id": "ge-bilim-agaci-vakfi-burs-basvurulari",
+   "name": "Bilim Ağacı Vakfı Bursu",
+   "org": "Bilim Ağacı Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf Ankara ilindeki üniversitelerdeki lisans seviyesindeki öğrencilere karşılıksız burs vermektedir. Vakıf Ayrıcı Ahmet Ayık sporcu bursu ile Burhan Alkar sanat bursu vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://bilimagacivakfi.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/bilim-agaci-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-sahinler-vakfi-sahinler-holding-burs-basvurusu",
+   "name": "Şahinler Vakfı Bursu",
+   "org": "Şahinler Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Şahinler Holding Şahinler Vakfı bursları Türkiye sınırları içerisindeki lise ve lisans öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.sahinlervakfi.com.tr/burs-basvuru-formu/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/sahinler-vakfi-sahinler-holding-burs-basvurusu/"
+  },
+  {
+   "id": "ge-tog-bursu-basvurulari",
+   "name": "TOG Toplum Gönüllüleri Vakfı Bursu",
+   "org": "TOG Toplum Gönüllüleri Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "TOG Toplum Gönüllüleri Vakfı başarılı ve maddi durumu iyi olmayan üniversite öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.tog.org.tr/yeni-sinif-burs-basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tog-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-cagdas-yasami-destekleme-dernegi-bursu",
+   "name": "Çağdaş Yaşamı Destekleme Derneği Bursu",
+   "org": "Çağdaş Yaşamı Destekleme Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Dernek lise ve üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://portal.cydd.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cagdas-yasami-destekleme-dernegi-bursu/"
+  },
+  {
+   "id": "ge-fusun-sayek-dernegi-burs-basvurulari",
+   "name": "Füsun Sayek Derneği Bursu",
+   "org": "Füsun Sayek Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Füsun Sayek Sağlık ve Eğitim Geliştirme Derneği bursları örgün eğitimde öğrenim gören lisans öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.fusunsayek.org/tr/burs-fonu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/fusun-sayek-dernegi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-eti-burs-basvurulari-yuksek-ogrenim-burslari",
+   "name": "Eti Holding Bursu",
+   "org": "Eti Holding",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.etietieti.com/burs-imkanlarimiz",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/eti-burs-basvurulari-yuksek-ogrenim-burslari/"
+  },
+  {
+   "id": "ge-mev-milli-egitim-vakfi-burs-basvurusu",
+   "name": "MEV Milli Eğitim Vakfı Bursları",
+   "org": "MEV Milli Eğitim Vakfı",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.mev.org.tr/sayfa/burs-basvuru-formu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/mev-milli-egitim-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-yekuv-vakfi-ilkogretim-lise-universite-burslari",
+   "name": "YEKÜV Yüzyıl Eğitim ve Kültür Vakfı Bursu",
+   "org": "YEKÜV Yüzyıl Eğitim ve Kültür Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "YEKÜV Yüzyıl Eğitim ve Kültür Vakfı İstanbul ilindeki ilköğretim, ortaöğretim ve yüksek öğrenim öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://yekuv.org/burslarimiz/universite-bursu-basvurusu/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/yekuv-vakfi-ilkogretim-lise-universite-burslari/"
+  },
+  {
+   "id": "ge-sureyya-agaoglu-dernegi-burs-basvurusu",
+   "name": "Süreyya Ağaoğlu Derneği Bursları",
+   "org": "Süreyya Ağaoğlu Derneği",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans"
+   ],
+   "who": [
+    "Süreyya Ağaoğlu Çocuk Dostları Derneği lise, üniversite lisans, üstün başarı, üstün başarı sanat ve tezli yüksek lisans öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://burs.sacdd.org.tr/Yeni-Burs-Basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/sureyya-agaoglu-dernegi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-lokman-hekim-saglik-vakfi-burs-basvurusu",
+   "name": "Lokman Hekim Sağlık Vakfı Bursu",
+   "org": "Lokman Hekim Sağlık Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf Yetiş Doktor Projesi ile tıp fakültesi öğrencilerine karşılıksız burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.lokmanhekimsv.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/lokman-hekim-saglik-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-azaklioglu-necati-bay-vakfi-burs",
+   "name": "Azaklıoğlu Necati Bay Vakfı Bursu",
+   "org": "Azaklıoğlu Necati Bay Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/azaklioglu-necati-bay-vakfi-burs/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-kizcev-kiz-cocuklari-egitim-dernegi-bursu",
+   "name": "Kız Çocukları Eğitim Derneği KIZÇEV Bursu",
+   "org": "Kız Çocukları Eğitim Derneği KIZÇEV",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Dernek İstanbul ilindeki üniversitelerde öğrenim gören kız öğrencilere karşılıksız burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://kizcev.com/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/kizcev-kiz-cocuklari-egitim-dernegi-bursu/"
+  },
+  {
+   "id": "ge-ataturkcu-dusunce-dernegi-burs-basvurusu",
+   "name": "Atatürkçü Düşünce Derneği Bursu",
+   "org": "Atatürkçü Düşünce Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Atatürkçü Düşünce Derneği lise ve üniversite öğrencilerine burs vermektedir. Başvuralar genel merkez ya da şubeleri aracılığıyla Ağustos ve Ekim aylarında alınmaktadır."
+   ],
+   "amount": null,
+   "periods": [],
+   "applyUrl": "https://www.guncel-egitim.org/ataturkcu-dusunce-dernegi-burs-basvurusu/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-erol-tuna-vakfi-burs-basvurulari",
+   "name": "Erol Tuna Vakfı Bursu",
+   "org": "Erol Tuna Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Vakıf Türkiye sınırları içinde öğrenim gören lise, üniversite ve YKS sınavında üstün başarı gösteren öğrencilere üstün başarı bursu veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.eroltunavakfi.org.tr/basvurular/burs-basvuru",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/erol-tuna-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-tamev-burs-basvurulari",
+   "name": "Toplumsal Açlıkla Mücadele ve Eğitim Derneği Bursu",
+   "org": "Toplumsal Açlıkla Mücadele ve Eğitim Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "TAMEV bursları ortaöğretim ve yüksek öğrenim öğrencilerine karşılıksız olarak verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/tamev-burs-basvurulari/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-bereket-vakfi-burs-basvurusu",
+   "name": "Bereket Vakfı Bursu",
+   "org": "Bereket Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.bereketvakfi.org.tr/yeni-basvurular/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/bereket-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-sema-yazar-vakfi-burs-basvurusu",
+   "name": "Sema Yazar Vakfı Bursu",
+   "org": "Sema Yazar Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Sema Yazar Gençlik Vakfı bursları Ankara ilinde bulunan üniversite öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://sema-yazar-burs-basvuru.web.app/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/sema-yazar-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-ecev-burs-basvurusu",
+   "name": "Ege Çağdaş Eğitim Vakfı Bursu",
+   "org": "Ege Çağdaş Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "EÇEV İzmir ilindeki üniversitelere kayıtlı öğrencilere burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://ecevakademi.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ecev-burs-basvurusu/"
+  },
+  {
+   "id": "ge-serafettin-kazcioglu-vakfi-bursu-basvurulari",
+   "name": "Kazcıoğlu Otomotiv Şerafettin Kazcıoğlu Vakfı Bursu",
+   "org": "Kazcıoğlu Otomotiv Şerafettin Kazcıoğlu Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.serafettinkazciogluvakfi.org/burs-basvuru/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/serafettin-kazcioglu-vakfi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-ahmet-ve-nezahat-kelesoglu-vakfi-burs-basvuru",
+   "name": "Keleşoğlu Vakfı Bursu",
+   "org": "Keleşoğlu Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ahmet ve Nezahat Keleşoğlu Vakfı bursları lise ve üniversite öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://ankvakfi.org.tr/bursbasvuru/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ahmet-ve-nezahat-kelesoglu-vakfi-burs-basvuru/"
+  },
+  {
+   "id": "ge-guney-egitim-vakfi-burs-basvurusu",
+   "name": "Güney Eğitim Vakfı Bursu",
+   "org": "Güney Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://guneyegitimvakfi.org.tr/basvuru-rehberi/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/guney-egitim-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-gedep-bursu-basvurulari",
+   "name": "Gençlik ve Proje Derneği GEDEP Bursu",
+   "org": "Gençlik ve Proje Derneği GEDEP",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://genclikprojedernegi.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/gedep-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-bursa-ticaret-ve-sanayi-odasi-burs-basvurulari",
+   "name": "BTSO Bursa Ticaret ve Sanayi Odası Bursu",
+   "org": "BTSO Bursa Ticaret ve Sanayi Odası",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Kurum Bursa ilinde doğan ya da lise eğitimini Bursa ilinde tamamlayan üniversite öğrencilerine burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.btso.org.tr/guncel/haberler-ve-duyurular/haber-duyuru-detay/60771",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/bursa-ticaret-ve-sanayi-odasi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-ulkem-okuyor-dernegi-bursu-basvurulari",
+   "name": "Ülkem Okuyor Derneği Bursu",
+   "org": "Ülkem Okuyor Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Ülkem Okuyor Derneği ilkokul, ortaokul, lise ve üniversite öğrencilerine burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.ulkemokuyordernegi.com/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ulkem-okuyor-dernegi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-ilim-yayma-vakfi-burs-basvurulari",
+   "name": "İlim Yayma Vakfı Bursu",
+   "org": "İlim Yayma Vakfı",
+   "levels": [
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "İlim Yayma Vakfı bursları yüksek öğretim lisansüstü (yüksek lisans ve doktora) öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9,
+    10
+   ],
+   "applyUrl": "https://www.iyv.org.tr/tr/burs",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ilim-yayma-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-tukd-dernegi-burslari-burs-basvurulari",
+   "name": "TUKD Türkiye Üniversiteli Kadınlar Derneği Bursu",
+   "org": "TUKD Türkiye Üniversiteli Kadınlar Derneği",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Dernek başarılı ve maddi desteğe ihtiyacı olan üniversiteli kız öğrencilere burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://tukd.org.tr/sayfa/burs-yonergesi",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/tukd-dernegi-burslari-burs-basvurulari/"
+  },
+  {
+   "id": "ge-ihsan-arslan-vakfi-burs-basvurusu",
+   "name": "M. İhsan Arslan Vakfı Bursu",
+   "org": "M. İhsan Arslan Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/ihsan-arslan-vakfi-burs-basvurusu/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-turk-dis-hekimleri-birligi-burs-basvurusu",
+   "name": "Türk Diş Hekimleri Birliği Bursları",
+   "org": "Türk Diş Hekimleri Birliği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Kurum diş hekimliği fakültesi birinci sınıfta okuyan öğrencilere burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9,
+    10
+   ],
+   "applyUrl": "https://tdb.org.tr/basin-odasi/haber-arsivi/dishekimligi-fakultesi-ogrencilerine-egitim-bursu-19/detay",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turk-dis-hekimleri-birligi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-erciyes-organ-nakli-vakfi-burs-basvurusu",
+   "name": "Erciyes Organ Nakli Vakfı Bursu",
+   "org": "Erciyes Organ Nakli Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf devlet üniversitelerinde tıp, sağlık bilimleri alanlarında eğitim gören öğrencilere burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://erciyesorgannaklivakfi.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/erciyes-organ-nakli-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-dorce-prefabrik-bursu",
+   "name": "DORÇE Prefabrik Yapı ve İnşaat Sanayi Bursu",
+   "org": "DORÇE Prefabrik Yapı ve İnşaat Sanayi",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Şirket yüksek öğrenim üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://kariyer.dorce.com.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/dorce-prefabrik-bursu/"
+  },
+  {
+   "id": "ge-istanbul-eczacilar-kooperatifi-bursu-basvurulari",
+   "name": "İSKOOP İstanbul Eczacılar Kooperatifi Bursu",
+   "org": "İSKOOP İstanbul Eczacılar Kooperatifi",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "İstanbul Eczacılar Kooperatifi İskoop birlikte geleceğe eğitim bursu eczacılık fakültesi öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://www.iskoop.org/birlikte_gelecege_egitim_bursu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/istanbul-eczacilar-kooperatifi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-enver-erdogdu-vakfi-bursu-basvurulari",
+   "name": "Enver Erdoğdu Vakfı Bursları",
+   "org": "Enver Erdoğdu Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Enver Erdoğdu Eğitim ve Yardımlaşma Vakfı belirtilen üniversitelerde tıp, mühendislik ve hukuk fakültelerinde öğrenim gören maddi desteğe ihtiyaç duyan, başarılı öğrencilere burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    9
+   ],
+   "applyUrl": "https://eev.org.tr/universite-burslari",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/enver-erdogdu-vakfi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-mehmet-gur-bir-iyilik-dernegi-burs-basvurusu",
+   "name": "Mehmet Gür Bir İyilik Derneği Bursu",
+   "org": "Mehmet Gür Bir İyilik Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.mehmetgur.org/basvuru-formu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/mehmet-gur-bir-iyilik-dernegi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-kopru-genclik-gelecegimiz-egitim-ve-yardimlasma-dernegi-bursu",
+   "name": "Köprü Gençlik Geleceğimiz Eğitim ve Yardımlaşma Derneği Bursu",
+   "org": "Köprü Gençlik Geleceğimiz Eğitim ve Yardımlaşma Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8
+   ],
+   "applyUrl": "https://www.dernekkopru.com/blank-2",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/kopru-genclik-gelecegimiz-egitim-ve-yardimlasma-dernegi-bursu/"
+  },
+  {
+   "id": "ge-eskihoran-egitim-vakfi-burs-basvurulari",
+   "name": "Eskihoran Eğitim Vakfı Bursu",
+   "org": "Eskihoran Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    9
+   ],
+   "applyUrl": "https://www.eskihoranvakif.com/burs-ba%C5%9Fvurusu-yap",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/eskihoran-egitim-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-tekinder-teknoloji-ve-insan-dernegi-bursu",
+   "name": "Tekinder Eğitime Destek Bursu",
+   "org": "Tekinder Eğitime Destek",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Tekinder Teknoloji ve İnsan Derneği yüksek öğrenim üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    8
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/tekinder-teknoloji-ve-insan-dernegi-bursu/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-sayra-ve-cinar-vakfi-burs-basvurulari",
+   "name": "Sayra & Çınar Vakfı Eğitim Bursu",
+   "org": "Sayra & Çınar Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf Türkiye sınırları içinde eğitim gören lise ve üniversite öğrencilerine geri ödemesiz burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    8
+   ],
+   "applyUrl": "https://sayracinarvakfi.org.tr/egitim-destegi",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/sayra-ve-cinar-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-turkiye-turing-ve-otomobil-kurumu-burs-basvurusu",
+   "name": "Türkiye TURİNG ve Otomobil Kurumu Bursları",
+   "org": "Türkiye TURİNG ve Otomobil Kurumu",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Türkiye TURİNG ve Otomobil Kurumu bursu İstanbul’daki üniversite ön lisans, lisans, yüksek lisans ve doktora öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    8,
+    9
+   ],
+   "applyUrl": "https://bys.turing.org.tr/hesap/giris/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turkiye-turing-ve-otomobil-kurumu-burs-basvurusu/"
+  },
+  {
+   "id": "ge-zeray-vakfi-burs-basvurulari",
+   "name": "Zeray Vakfı Bursu",
+   "org": "Zeray Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Türkiye geneli her eğitim kademesindeki öğrencilere burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    9
+   ],
+   "applyUrl": "https://zerayvakfi.org.tr/basvuru-formu/egitim-yardimi",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/zeray-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-turkmen-bilim-ve-sanat-vakfi-bursu-basvurusu",
+   "name": "Türkmen Bilim ve Sanat Vakfı Bursu",
+   "org": "Türkmen Bilim ve Sanat Vakfı",
+   "levels": [
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "Türkmen Bilim ve Sanat Vakfı bursu üniversite lisans, yüksek lisans ve doktora öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    7,
+    8
+   ],
+   "applyUrl": "https://turkmenbilimvesanat.com/bursbasvuru26/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turkmen-bilim-ve-sanat-vakfi-bursu-basvurusu/"
+  },
+  {
+   "id": "ge-iyilik-haritasi-dernegi-bursu-basvurulari",
+   "name": "İyilik Haritası Derneği Bursu",
+   "org": "İyilik Haritası Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Dernek üniversite lisans öğrencilerine burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.iyilikharitasi.com.tr/burs-basvurusu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/iyilik-haritasi-dernegi-bursu-basvurulari/"
+  },
+  {
+   "id": "ge-ayse-ali-dogan-egitim-ve-kultur-vakfi-bursu",
+   "name": "Ayşe Ali Doğan Eğitim ve Kültür Vakfı Bursu",
+   "org": "Ayşe Ali Doğan Eğitim ve Kültür Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Vakıf her eğitim kademesinden öğrencilere karşılıksız burs veriyor."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://advak.org/bursluluk-formu",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/ayse-ali-dogan-egitim-ve-kultur-vakfi-bursu/"
+  },
+  {
+   "id": "ge-aydinlik-nesiller-dernegi-burs-basvurusu",
+   "name": "Aydınlık Nesiller Derneği Bursu",
+   "org": "Aydınlık Nesiller Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://www.burs.aydinliknesiller.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/aydinlik-nesiller-dernegi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-abalioglu-balik-ve-gida-burs-basvurulari",
+   "name": "Abalıoğlu Balık ve Gıda ABL FOODS Bursu",
+   "org": "Abalıoğlu Balık ve Gıda ABL FOODS",
+   "levels": [
+    "onlisans",
+    "lisans",
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [
+    "ABL FOODS bursları meslek lisesi, yüksek öğrenim üniversite ön lisans (meslek yüksek okulu), lisans yüksek lisans ve doktora öğrencileri ile YKS sıralamasında ilk 5.000 giren başarılı lisans öğrencilerine verilecek."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://ablfoods.com.tr/burs/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/abalioglu-balik-ve-gida-burs-basvurulari/"
+  },
+  {
+   "id": "ge-turgev-vakfi-burs-basvurulari",
+   "name": "TÜRGEV Türkiye Gençlik ve Eğitime Hizmet Vakfı Bursu",
+   "org": "TÜRGEV Türkiye Gençlik ve Eğitime Hizmet Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "TÜRGEV Türkiye Gençlik ve Eğitime Hizmet Vakfı bursları ihtiyaç sahibi ortaöğretim ve yüksek öğrenim öğrencilerine yöneliktir. Burs başvuruları çoğunlukla her ayın 1 ile 7’si arasında farklı burs programları olarak açılabilmektedir. Başvurular online olarak…"
+   ],
+   "amount": null,
+   "periods": [],
+   "applyUrl": "https://www.turgev.org/burslar/1e51ff69-3b1a-462f-9b29-8dd7bad5b6dc",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/turgev-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-alarko-egitim-kultur-vakfi-ogrenci-burslari",
+   "name": "Alarko Eğitim ve Kültür Vakfı Bursu",
+   "org": "Alarko Eğitim ve Kültür Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Alarko Holding Alarko Eğitim ve Kültür Vakfı bursları ortaöğretim ve lisans öğrencilerine yöneliktir. Başvuru tarihleri çoğunlukla Ekim ayında ilan edilmektedir. Üniversite burs başvuruları üniversitelerin burs ofislerine, lise bursları başvurusu ise okullara…"
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10
+   ],
+   "applyUrl": "https://www.alarko.com.tr/surdurulebilirlik/sosyal-sorumluluk/alarko-egitim-kultur-vakfi-ve-burslar/burslarimiz/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/alarko-egitim-kultur-vakfi-ogrenci-burslari/"
+  },
+  {
+   "id": "ge-isvicre-turk-diyanet-vakfi-burs-basvurulari",
+   "name": "İTDV İsviçre Türk Diyanet Vakfı Bursu",
+   "org": "İTDV İsviçre Türk Diyanet Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "İTDV İsviçre Türk Diyanet Vakfı bursları Türkiye’deki yüksek öğrenim üniversite öğrencilere yönelik olarak tek seferde verilmektedir. Başvurular Ekim ve Kasım aylarında online olarak alınmaktadır."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10,
+    11
+   ],
+   "applyUrl": "https://itdv.ch/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/isvicre-turk-diyanet-vakfi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-genc-girisim-ve-yonetisim-dernegi-burs-basvurulari",
+   "name": "Genç Girişim ve Yönetişim Derneği Bursu",
+   "org": "Genç Girişim ve Yönetişim Derneği",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8
+   ],
+   "applyUrl": "https://www.ggyd.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/genc-girisim-ve-yonetisim-dernegi-burs-basvurulari/"
+  },
+  {
+   "id": "ge-hayat-saglik-vakfi-burs-basvurusu",
+   "name": "Hayat Sağlık Vakfı İstanbul Şubesi Bursu",
+   "org": "Hayat Sağlık Vakfı İstanbul Şubesi",
+   "levels": [
+    "onlisans",
+    "lisans"
+   ],
+   "who": [
+    "Hayat Sağlık Vakfı bursu İstanbul ilindeki sağlık bilimleri fakültelerindeki öğrencilere yöneliktir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    10
+   ],
+   "applyUrl": "https://portal.hayatvakfi.org.tr/giris",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/hayat-saglik-vakfi-burs-basvurusu/"
+  },
+  {
+   "id": "ge-yazilim-test-ve-kalite-dernegi-bursu",
+   "name": "Yazılım Test ve Kalite Derneği Bursu",
+   "org": "Yazılım Test ve Kalite Derneği",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Dernek Turkish Testing Board başarı bursu ile üniversitelerin belirtilen bölümlerde öğrenim gören öğrencilerine verilmektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    6,
+    8
+   ],
+   "applyUrl": "https://www.turkishtestingboard.org/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/yazilim-test-ve-kalite-dernegi-bursu/"
+  },
+  {
+   "id": "ge-yamanturk-vakfi-guris-insaat-bursu",
+   "name": "Güriş İnşaat Yamantürk Vakfı Bursu",
+   "org": "Güriş İnşaat Yamantürk Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8,
+    9
+   ],
+   "applyUrl": "https://bursbasvuru.yamanturkvakfi.org.tr/",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/yamanturk-vakfi-guris-insaat-bursu/"
+  },
+  {
+   "id": "ge-aktas-egitim-vakfi-burs-basvurusu",
+   "name": "Aktaş Eğitim Vakfı Bursu",
+   "org": "Aktaş Eğitim Vakfı",
+   "levels": [
+    "lisans"
+   ],
+   "who": [
+    "Aktaş Holding Aktaş Eğitim Vakfı üniversite öğrencilerine karşılıksız burs vermektedir."
+   ],
+   "amount": null,
+   "periods": [],
+   "months": [
+    8
+   ],
+   "applyUrl": "https://www.guncel-egitim.org/aktas-egitim-vakfi-burs-basvurusu/",
+   "source": "guncelegitim"
+  },
+  {
+   "id": "ge-cydd-teke-tek-bilim-burs-fonu-basvurusu",
+   "name": "ÇYDD Teke Tek Bilim Burs Fonu",
+   "org": "ÇYDD Teke Tek Bilim Burs Fonu",
+   "levels": [
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "applyUrl": "https://www.tcydv.org/projeler/proje-detay/13",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cydd-teke-tek-bilim-burs-fonu-basvurusu/"
+  },
+  {
+   "id": "ge-cydd-cagdas-yasam-insider-bursu",
+   "name": "ÇYDD Çağdaş Yaşam İNSİDER Bursu",
+   "org": "ÇYDD Çağdaş Yaşam İNSİDER",
+   "levels": [
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    4,
+    5,
+    6
+   ],
+   "applyUrl": "https://www.tcydv.org/projeler/proje-detay/14",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/cydd-cagdas-yasam-insider-bursu/"
+  },
+  {
+   "id": "ge-istanbul-arastirmalari-enstitusu-burs-basvurulari",
+   "name": "İstanbul Araştırmaları Enstitüsü Bursu",
+   "org": "İstanbul Araştırmaları Enstitüsü",
+   "levels": [
+    "yukseklisans",
+    "doktora"
+   ],
+   "who": [],
+   "amount": null,
+   "periods": [],
+   "months": [
+    5,
+    7
+   ],
+   "applyUrl": "https://www.iae.org.tr/Burslar/16",
+   "source": "guncelegitim",
+   "termsUrl": "https://www.guncel-egitim.org/istanbul-arastirmalari-enstitusu-burs-basvurulari/"
+  }
+ ]
+}

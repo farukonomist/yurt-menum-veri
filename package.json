@@ -11,7 +11,10 @@
     "test": "node --test",
     "topla": "node index.mjs",
     "kapsam": "node scripts/kapsam.mjs",
-    "gonderim": "node scripts/gonderim.mjs"
+    "gonderim": "node scripts/gonderim.mjs",
+    "burslar": "node scripts/burslar.mjs",
+    "burslar:topla": "node scripts/burslar.mjs --topla",
+    "burslar:birlestir": "node scripts/burslar.mjs --birlestir"
   },
   "dependencies": {
     "cheerio": "^1.2.0"

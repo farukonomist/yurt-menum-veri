@@ -1,0 +1,88 @@
+# Burs sitelerini günde bir kez okuyup burslar/ klasörünü güncelleyen otomatik çalışma (menü toplamasından ayrı: biri
+# bozulursa öteki durmaz). GitHub zamanlanmış çalışmaların bir kısmını başlatmadığı için 3 saatte bir uyanır; o gün
+# siteler okunduysa hiç istek atmadan biter. Elle: Actions → "Bursları topla" → "Run workflow".
+# Sorunlu liste yayımlanmaz, eskisi kalır; bir site 3 günden uzun okunamazsa çalışma kırmızı biter ve GitHub e-posta atar.
+name: Bursları topla
+
+on:
+  schedule:
+    - cron: '41 */3 * * *'
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/burslar.yml'
+      - 'burslar/elle.json'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: burslar
+  cancel-in-progress: false
+
+jobs:
+  burslar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Depoyu indir
+        uses: actions/checkout@v5
+        with:
+          ref: main
+
+      # Bugün (Türkiye saatiyle) okunduysa siteler atlanır; elle yazılan liste değiştiyse sadece birleştirilir.
+      - name: Bugün okundu mu?
+        id: gate
+        run: |
+          TODAY=$(TZ=Europe/Istanbul date +%F)
+          LAST=$(node -p "JSON.parse(fs.readFileSync('burslar/siteler.json', 'utf8')).triedAt")
+          if [ "$LAST" != "$TODAY" ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; then MODE=topla
+          elif [ "$GITHUB_EVENT_NAME" = push ]; then MODE=birlestir
+          else MODE=yok; fi
+          echo "Son okuma: $LAST, bugün: $TODAY → $MODE"
+          echo "mode=$MODE" >> "$GITHUB_OUTPUT"
+
+      - name: Node.js kur
+        if: steps.gate.outputs.mode != 'yok'
+        uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Paketleri kur
+        if: steps.gate.outputs.mode != 'yok'
+        run: npm ci
+
+      - name: Bursları topla
+        id: topla
+        if: steps.gate.outputs.mode != 'yok'
+        continue-on-error: true
+        run: npm run burslar:${{ steps.gate.outputs.mode }}
+
+      - name: Değişenleri kaydet
+        if: ${{ !cancelled() && steps.topla.outcome != 'skipped' }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add burslar
+          if git diff --cached --quiet; then
+            echo "Değişen veri yok."
+            exit 0
+          fi
+          git commit --quiet -m "Burslar güncellendi: $(TZ=Europe/Istanbul date '+%F %H:%M')"
+          for attempt in 1 2 3; do
+            if git pull --rebase --quiet && git push --quiet; then
+              echo "Veriler kaydedildi."
+              exit 0
+            fi
+            echo "Gönderilemedi, tekrar deneniyor ($attempt/3)…"
+            sleep 15
+          done
+          exit 1
+
+      - name: Sorun varsa uyar
+        if: ${{ steps.topla.outcome == 'failure' }}
+        run: |
+          echo "::error::Burs listesi yenilenemedi. Ayrıntı için 'Bursları topla' adımına bakın."
+          exit 1

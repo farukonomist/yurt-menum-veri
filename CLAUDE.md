@@ -122,6 +122,8 @@ Menüsü hiçbir sitede olmayan 20 il için tek yol bu: Adıyaman, Ağrı, Aksar
 | Kapsam raporu (bugün−3 → bugün+10) | `npm run kapsam` |
 | Belirli aralık / kaynak | `npm run kapsam -- --from 2026-11-01 --to 2026-12-31 --only kepce,tokat` |
 | Sayfa sınırı olmadan (siteleri yorar) | `npm run kapsam -- --tam` |
+| Elle yazılan bursların durumu (bütün liste: `-- --hepsi`) | `npm run burslar` |
+| Burs sitelerini oku / sadece birleştir | `npm run burslar:topla` / `npm run burslar:birlestir` |
 | Öğrenci gönderimini kontrol et (argümansız: hepsi) | `npm run gonderim -- gonderimler/2026-12/van.json` |
 
 Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
@@ -152,6 +154,19 @@ Kullanıcının PowerShell'inde `npm` yerine `npm.cmd` gerekebilir.
   - [x] Adım 5: GitHub depoları ana okuyucu olarak (5 Aralık 2026): `manisa`, `manisaKula`, `isparta`, `kykgunlukyemek` (yukarıda kaynak tablosu). Isparta'da gün adıyla doğrulanamayan kayıt alınmaz; otomatik depo keşfi taşınmadı. Ek sistemdeki eski Manisa ayrıştırıcısının ArdaaaU'da `s`/`y` alanlarını (ikinci ana yemek, pilav) kaçırdığı görüldü; yenisi bütün alanları okur. Kuru denemede ana toplayıcı tek başına Manisa'yı 31 gün iki kaynakla veriyor, uyuşmazlık 0.
   - [x] Adım 6: ek sistem kaldırıldı (5 Aralık 2026). Önce ana toplayıcı arşivden, internete çıkmadan, tek başına yayın dosyasını üretti: yayındakiyle birebir aynı (2749 öğün, eksik ya da farklı öğün 0, bugün 61 il); yani ek sistem artık hiçbir şey eklemiyordu. İş akışı, `package.json` ve uyarı koşulu ek sistemden önceki hâline döndü; `kyk-ek-sistem/` ve `CLAUDE_BIRLESTIRME.md` silindi. **Ders:** o karşılaştırma hatalıydı (kopyadaki deneme yeni dosya yazmamıştı, yayındaki dosya kendisiyle karşılaştırıldı). Kaldırınca 23 ilde 15–30 Aralık (720 öğün, hepsi kykyemek.net) yayından düştü: site ayın ikinci yarısını sonradan eklemiş, ana okuyucu il sayfasını 12 saatte bir okuduğu için henüz görmemişti; ek sistem bu kuralı atladığı için almıştı. Düzeltme: ayı eksik ilin sayfası 3 saatte bir okunur. Bundan sonra karşılaştırmada üretilen dosyanın gerçekten yeni olduğunu (`generatedAt`) kontrol et.
   - [ ] Adım 7: yeni site araştırması (kullanıcı onayıyla).
+
+## Burs listesi (`burslar/`)
+Uygulamanın Yurdum › Burslar ekranı `burslar/burslar.json`'u indirir. Bu dosya iki şeyin birleşimidir, **elle düzenlenmez**:
+- `burslar/elle.json` — elle yazılan, kurumun kendi sayfasından doğrulanan burslar (KYK, VGM, TEV ×2, TÜBİTAK 2205, İBB). Hep esastır: `covers`'taki sözler (kurum adları) sitelerdeki bir kayıtta geçerse o kayıt alınmaz. `skip`: alınmayacak site kayıtları, kimlik → neden (öğrenci bursu olmayanlar).
+- `burslar/siteler.json` — iki siteden okunanlar (otomatik). **İzin: kullanıcının beyanı, 22 Aralık 2026** (guncel-egitim.org, microfon.co ve benzeri burs siteleri; düzenli çekilecek).
+  - **Microfon** (`lib/burs/microfon.mjs`): `/scholarship?level=University&locationId=223&pageSize=200` sayfasına gömülü veri; ad, kurum, tutar, kesin tarihler. İlan sayfasından şartlar, düzey, kurumun başvuru adresi. Yabancı para birimli, İngilizce adlı ve yurt dışı ilanlar alınmaz. "Graduate" sitede yanlışlıkla "Mezun" yazıyor, yüksek lisans demek. "TL/ay" sadece ilan metni aylık olduğunu söylüyorsa.
+  - **Güncel Eğitim** (`lib/burs/guncelEgitim.mjs`): kurum listesi; düzey, başvuru **ayları** (`months`; gün yok, tarih gibi gösterilmez), kısa açıklama. Yazısından kurumun kendi adresi ve "yeni başvuru alınmayacak" bilgisi. Yazılar Her Kelimesi Büyük; `metin.mjs` → `sentenceCase` sadece bilinen sıradan kelimeleri küçültür, tanımadığına dokunmaz (özel ad olabilir).
+- **Birleştirme** (`lib/burs/birlestir.mjs`): aynı kurumun aynı tutar ve son günlü ilanları tek satır (Sabancı'nın üniversite üniversite ilanları); kurum iki sitede de varsa Microfon'un tarihi, Güncel Eğitim'in kurum adresi. 330 günden eski kapanmış ilan düşer. Bilinmeyen tutar `null`, tarih uydurulmaz.
+- **Toplama** (`lib/burs/topla.mjs`): her gün iki liste sayfası; ayrıntı sayfası ilk kez ve 30 günde bir (günde en çok 8 + yeniler). Site okunamazsa ya da listesi yarıya inerse eski kayıt kalır.
+- **İş akışı** `.github/workflows/burslar.yml`, "Bursları topla": 3 saatte bir uyanır, günde bir okur; `elle.json` değişince siteye gitmeden birleştirir. Menü toplamasından ayrı: biri bozulursa öteki durmaz. Bu yüzden `npm test` siteden gelen veriyi denetlemez (o testler menü toplamasının kapısı); denetimi `scripts/burslar.mjs` yazmadan önce yapar, sorunlu listeyi yayımlamaz. Bir site 3 günden uzun okunamazsa çalışma kırmızı biter.
+- Komutlar: `npm run burslar` (elle yazılanların durumu, 45 günü geçen "ESKİ"), `-- --hepsi` (bütün liste), `npm run burslar:topla`, `npm run burslar:birlestir`.
+- Alanlar (`lib/burslar.mjs` denetler): `id` (kalıcı), `name` (kurumun adı içinde olsun, satırda ayrıca yazmaz), `org`, `levels`, `who`, `amount` (yazı ya da `null`), `periods` (`{ from, to, toTime? }`), `when?`, `months?`, `applyUrl`, `termsUrl?`, `checkedAt` ya da `source`.
+- **Elle yazılanların aylık kontrolü:** `npm run burslar` → kurumun sayfasına bak → yeni dönemi `periods`'a ekle, `checkedAt` ve `updatedAt`'i güncelle → `npm run burslar:birlestir` → `npm test` → commit → kullanıcı Pull/Push origin. Bilgi sadece kurumun kendi sayfasından. Bakılacak zamanlar: TÜBİTAK 2205 Mart ve Ekim; TEV Eylül; VGM Ekim; KYK öğretim yılı başı.
 
 ## Açık veri (`acik-veri/`)
 - `acik-veri/urunler-tr/`: uygulamanın paketli ürün veritabanının (`kykyemek/assets/db/products_tr_v1.db`) ODbL paylaşım kopyası (`products_tr.jsonl` + lisans notu `README.md`). Open Food Facts'ten türetildiği için (ODbL 1.0, "aynı lisansla paylaş") uygulama yayındayken herkese açık durmalı: **silme, elle düzenleme.**
