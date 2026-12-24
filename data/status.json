@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-24T07:24:34.791Z",
+ "generatedAt": "2026-12-24T15:40:52.676Z",
  "today": "2026-12-24",
  "window": {
   "from": "2026-12-01",
@@ -11,9 +11,9 @@
   "citiesWithMenuInWindow": 61,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 43,
+   "added": 24,
    "changed": 16,
-   "unchanged": 2439,
+   "unchanged": 1934,
    "removed": 0
   }
  },
@@ -27,7 +27,7 @@
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.998,
-   "seconds": 253
+   "seconds": 252
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -40,14 +40,12 @@
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
-   "status": "ok",
-   "records": 469,
-   "cities": 26,
-   "notes": ["95 hafta yakın zamanda okunduğu için tekrar istenmedi."],
-   "rejected": 23,
-   "problems": ["aydin 2026-12-26 dinner: sayfa yazısı sızmış","bursa 2026-12-26 dinner: sayfa yazısı sızmış","cankiri 2026-12-26 dinner: sayfa yazısı sızmış","corum 2026-12-26 dinner: sayfa yazısı sızmış","denizli 2026-12-26 dinner: sayfa yazısı sızmış"],
+   "status": "empty",
+   "records": 0,
+   "cities": 0,
+   "notes": ["161 hafta yakın zamanda okunduğu için tekrar istenmedi."],
    "trust": 0.949,
-   "seconds": 243
+   "seconds": 96
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
@@ -56,14 +54,14 @@
    "cities": 0,
    "notes": ["İl listesi okunamadı; sayfa yapısı değişmiş olabilir."],
    "trust": 0.926,
-   "seconds": 9
+   "seconds": 8
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
    "records": 977,
    "cities": 24,
-   "notes": ["Kaynağın son güncellemesi: 2026-12-24T04:22:19.661009+03:00"],
+   "notes": ["Kaynağın son güncellemesi: 2026-12-24T13:07:33.243853+03:00"],
    "trust": 0.998,
    "seconds": 8
   },
@@ -88,27 +86,27 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 123,
-   "cities": 4,
-   "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
+   "records": 93,
+   "cities": 3,
+   "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda.","https://kykyemekliste.com/sanliurfa/kahvalti: site \"çok fazla istek\" dedi (HTTP 429)"],
    "trust": 0.988,
-   "seconds": 82
+   "seconds": 111
   },
   "kykyemek": {
    "name": "kykyemek.com",
    "status": "ok",
-   "records": 465,
-   "cities": 9,
+   "records": 496,
+   "cities": 8,
    "notes": ["15 sayfa yakın zamanda okunduğu için tekrar istenmedi.","Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda."],
    "trust": 0.998,
-   "seconds": 58
+   "seconds": 54
   },
   "yurtmenu": {
    "name": "yurtmenu.net",
-   "status": "empty",
-   "records": 0,
-   "cities": 0,
-   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 68 sayfa sonraki çalışmalarda."],
+   "status": "ok",
+   "records": 6,
+   "cities": 3,
+   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 57 sayfa sonraki çalışmalarda."],
    "trust": null,
    "seconds": 40
   },
@@ -119,7 +117,7 @@
    "cities": 1,
    "notes": [],
    "trust": 0.965,
-   "seconds": 11
+   "seconds": 10
   },
   "manisaKula": {
    "name": "GSB Manisa Kula KYK Menü (GitHub)",
@@ -141,12 +139,12 @@
   },
   "kykgunlukyemek": {
    "name": "kykgunlukyemek (GitHub)",
-   "status": "ok",
-   "records": 62,
-   "cities": 1,
-   "notes": [],
+   "status": "stale",
+   "records": 0,
+   "cities": 0,
+   "notes": ["İlk 3 il dosyasında istenen günlerden menü yok; depo güncellenmiyor olabilir, bu çalışmada bırakıldı."],
    "trust": null,
-   "seconds": 28
+   "seconds": 14
   },
   "ogrenci": {
    "name": "Öğrenci gönderimi",
@@ -236,8 +234,8 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 111,
-   "ok": 110,
+   "requests": 45,
+   "ok": 44,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -252,8 +250,8 @@
    "blocked": null
   },
   "raw.githubusercontent.com": {
-   "requests": 25,
-   "ok": 22,
+   "requests": 13,
+   "ok": 10,
    "notFound": 2,
    "failed": 0,
    "disallowed": 0,
@@ -268,12 +266,12 @@
    "blocked": null
   },
   "kykyemekliste.com": {
-   "requests": 9,
-   "ok": 8,
+   "requests": 11,
+   "ok": 7,
    "notFound": 0,
-   "failed": 0,
+   "failed": 1,
    "disallowed": 0,
-   "blocked": null
+   "blocked": "site \"çok fazla istek\" dedi (HTTP 429)"
   },
   "kykyemek.com": {
    "requests": 17,
@@ -427,14 +425,6 @@
    "meal": "dinner",
    "chosen": ["kykyurtmenu","kykyemekliste"],
    "outvoted": ["kykmenu","kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-18",
-   "city": "ankara",
-   "meal": "breakfast",
-   "chosen": ["kepce","kykyemek","kykmenu","kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
    "tie": false
   },
   {
@@ -1886,5 +1876,5 @@
    "tie": true
   }
  ],
- "conflictCount": 199
+ "conflictCount": 198
 }
