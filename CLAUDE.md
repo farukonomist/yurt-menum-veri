@@ -169,7 +169,7 @@ Uygulamanın Yurdum › Burslar ekranı `burslar/burslar.json`'u indirir. Bu dos
 - **Elle yazılanların aylık kontrolü:** `npm run burslar` → kurumun sayfasına bak → yeni dönemi `periods`'a ekle, `checkedAt` ve `updatedAt`'i güncelle → `npm run burslar:birlestir` → `npm test` → commit → kullanıcı Pull/Push origin. Bilgi sadece kurumun kendi sayfasından. Bakılacak zamanlar: TÜBİTAK 2205 Mart ve Ekim; TEV Eylül; VGM Ekim; KYK öğretim yılı başı.
 
 ## Açık veri (`acik-veri/`)
-- `acik-veri/urunler-tr/`: uygulamanın paketli ürün veritabanının (`kykyemek/assets/db/products_tr_v1.db`) ODbL paylaşım kopyası (`products_tr.jsonl` + lisans notu `README.md`). Open Food Facts'ten türetildiği için (ODbL 1.0, "aynı lisansla paylaş") uygulama yayındayken herkese açık durmalı: **silme, elle düzenleme.**
+- `acik-veri/urunler-tr/`: uygulamanın paketli ürün veritabanının (`kykyemek/assets/db/products_tr_v<N>.db`) ODbL paylaşım kopyası (`products_tr.jsonl` + lisans notu `README.md`). Open Food Facts'ten türetildiği için (ODbL 1.0, "aynı lisansla paylaş") uygulama yayındayken herkese açık durmalı: **silme, elle düzenleme.**
 - Toplayıcıyla ilgisi yok. Uygulama deposunda `npm run build:products` (~12 dk, OFF dökümünden) → `npm run publish:products` (veritabanıyla birebir aynı olduğunu denetleyip buraya kopyalar) → bu depoda commit (kullanıcının "tamam"ından sonra) → kullanıcı GitHub Desktop'ta Pull/Push origin. Kurallar ve ayrıntılar uygulama deposunun `scripts/etl/` klasöründe.
 - İş akışı bu klasöre dokunmaz: bot sadece `data/`'yı kaydeder, `push` tetikleyicisinde `acik-veri/` yok.
 - İlk yayın: 7 Aralık 2026 (kullanıcı kararı: "hepsini ele al hallet").

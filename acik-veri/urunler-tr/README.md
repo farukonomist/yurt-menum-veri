@@ -1,6 +1,6 @@
 # Yurt Menüm: Türkiye paketli ürünleri (Open Food Facts türevi)
 
-Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `products_tr_v3.db`,
+Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `products_tr_v4.db`,
 **Open Food Facts** veritabanından türetilmiştir.
 
 - Kaynak: Open Food Facts katkıcıları, https://world.openfoodfacts.org
@@ -11,9 +11,10 @@ Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `pro
 
 ## Yapılan işlemler
 - OFF'un resmî toplu JSONL dökümünden (tarih: 2026-12-06T05:31:53Z) ülke etiketi "Türkiye" olan ya da barkodu
-  868/869 ile başlayan ürünler alındı. Bunlardan sadece adı Türkçe (Türkçe ad alanı ya da ana dili
-  Türkçe olan ürün) ve markası yazılı olanlar bırakıldı. Küçük harfle başlayan ad ve markaların ilk
-  harfi büyütüldü; başka yazım değişikliği yapılmadı.
+  868/869 ile başlayan ürünler alındı. Türkiye etiketi olmayanlardan sadece adı Türkçe (Türkçe ad alanı
+  ya da ana dili Türkçe olan ürün) ve markası yazılı olanlar bırakıldı. Adı Türkçe olmayan ürünlerde adın
+  dili `extra_json` içindeki `name_lang`'de yazar. Küçük harfle başlayan ad ve markaların ilk harfi
+  büyütüldü; başka yazım değişikliği yapılmadı.
 - Barkodlar doğrulandı (EAN-13/EAN-8 kontrol hanesi; UPC-A ve UPC-E EAN-13'e çevrildi); mağaza içi ve
   kupon numaraları alınmadı.
 - Kalite süzgeci: ad, kalori, protein, karbonhidrat ve yağ zorunlu; eksi değer, 100 g'da 900 kcal'den
@@ -27,7 +28,7 @@ Bu klasördeki `products_tr.jsonl` dosyası ve Yurt Menüm uygulamasındaki `pro
 
 ## Dosya
 `products_tr.jsonl`: her satır bir ürün (uygulamadaki veritabanının `foods` tablosunun aynısı).
-Ürün sayısı: 5065. Oluşturma: 2026-12-08T18:53:53Z.
+Ürün sayısı: 6770. Oluşturma: 2026-12-25T14:04:12Z.
 
 ---
 
