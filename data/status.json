@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-26T09:51:57.460Z",
+ "generatedAt": "2026-12-26T16:20:12.568Z",
  "today": "2026-12-26",
  "window": {
   "from": "2026-12-01",
@@ -11,9 +11,9 @@
   "citiesWithMenuInWindow": 61,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 238,
+   "added": 203,
    "changed": 16,
-   "unchanged": 1796,
+   "unchanged": 1991,
    "removed": 0
   }
  },
@@ -21,13 +21,13 @@
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 247,
-   "cities": 4,
-   "notes": ["https://kepce.org/api/v1/menus/range?city=canakkale&start_date=2026-12-01&end_date=2026-12-31&dietary_type=normal: site \"çok fazla istek\" dedi (HTTP 429)"],
+   "records": 309,
+   "cities": 5,
+   "notes": ["https://kepce.org/api/v1/menus/range?city=erzincan&start_date=2026-12-01&end_date=2026-12-31&dietary_type=normal: site \"çok fazla istek\" dedi (HTTP 429)"],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.998,
-   "seconds": 250
+   "seconds": 251
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -36,16 +36,18 @@
    "cities": 0,
    "notes": ["https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403)"],
    "trust": 0.997,
-   "seconds": 11
+   "seconds": 12
   },
   "kykmenu": {
    "name": "kykmenu.com.tr",
-   "status": "empty",
-   "records": 0,
-   "cities": 0,
-   "notes": ["164 hafta yakın zamanda okunduğu için tekrar istenmedi."],
-   "trust": 0.951,
-   "seconds": 94
+   "status": "ok",
+   "records": 630,
+   "cities": 31,
+   "notes": ["95 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "rejected": 23,
+   "problems": ["aydin 2026-12-26 dinner: sayfa yazısı sızmış","bursa 2026-12-26 dinner: sayfa yazısı sızmış","cankiri 2026-12-26 dinner: sayfa yazısı sızmış","corum 2026-12-26 dinner: sayfa yazısı sızmış","denizli 2026-12-26 dinner: sayfa yazısı sızmış"],
+   "trust": 0.949,
+   "seconds": 276
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
@@ -53,8 +55,8 @@
    "records": 0,
    "cities": 0,
    "notes": ["İl listesi okunamadı; sayfa yapısı değişmiş olabilir."],
-   "trust": 0.935,
-   "seconds": 5
+   "trust": 0.919,
+   "seconds": 7
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
@@ -86,27 +88,29 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 244,
+   "records": 240,
    "cities": 5,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
-   "trust": 0.849,
+   "rejected": 8,
+   "problems": ["tunceli 2026-12-06 breakfast: yemek listesi boş","tunceli 2026-12-07 breakfast: yemek listesi boş","tunceli 2026-12-08 breakfast: yemek listesi boş","tunceli 2026-12-09 breakfast: yemek listesi boş","tunceli 2026-12-06 dinner: yemek listesi boş"],
+   "trust": 0.858,
    "seconds": 81
   },
   "kykyemek": {
    "name": "kykyemek.com",
    "status": "ok",
-   "records": 465,
-   "cities": 8,
+   "records": 496,
+   "cities": 9,
    "notes": ["15 sayfa yakın zamanda okunduğu için tekrar istenmedi.","Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda."],
    "trust": 0.998,
-   "seconds": 53
+   "seconds": 55
   },
   "yurtmenu": {
    "name": "yurtmenu.net",
    "status": "ok",
-   "records": 14,
-   "cities": 4,
-   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 60 sayfa sonraki çalışmalarda."],
+   "records": 13,
+   "cities": 7,
+   "notes": ["Siteyi yormamak için bu çalışmada 12 sayfa okundu; 55 sayfa sonraki çalışmalarda."],
    "trust": null,
    "seconds": 39
   },
@@ -126,7 +130,7 @@
    "cities": 1,
    "notes": [],
    "trust": 0.965,
-   "seconds": 4
+   "seconds": 5
   },
   "isparta": {
    "name": "Isparta KYK Menü (GitHub)",
@@ -139,12 +143,12 @@
   },
   "kykgunlukyemek": {
    "name": "kykgunlukyemek (GitHub)",
-   "status": "ok",
-   "records": 558,
-   "cities": 9,
-   "notes": ["Bu çalışmada 38 il dosyasının 9 tanesi okundu; kalanlar sonraki çalışmalarda."],
+   "status": "empty",
+   "records": 0,
+   "cities": 0,
+   "notes": ["Bu çalışmada 29 il dosyasının 0 tanesi okundu; kalanlar sonraki çalışmalarda."],
    "trust": null,
-   "seconds": 19
+   "seconds": 7
   },
   "ogrenci": {
    "name": "Öğrenci gönderimi",
@@ -163,14 +167,14 @@
    "total": 869
   },
   "kykyemekliste": {
-   "score": 0.849,
-   "agree": 1606,
-   "total": 1891
+   "score": 0.858,
+   "agree": 1690,
+   "total": 1970
   },
   "kykmenu": {
-   "score": 0.951,
-   "agree": 2519,
-   "total": 2646
+   "score": 0.949,
+   "agree": 2629,
+   "total": 2770
   },
   "kykyemek": {
    "score": 0.998,
@@ -188,9 +192,9 @@
    "total": 122
   },
   "kykyemekNet": {
-   "score": 0.935,
-   "agree": 2207,
-   "total": 2358
+   "score": 0.919,
+   "agree": 2260,
+   "total": 2457
   },
   "isparta": {
    "score": 0.939,
@@ -210,8 +214,8 @@
  },
  "hosts": {
   "kepce.org": {
-   "requests": 10,
-   "ok": 6,
+   "requests": 11,
+   "ok": 7,
    "notFound": 0,
    "failed": 1,
    "disallowed": 0,
@@ -234,8 +238,8 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 45,
-   "ok": 44,
+   "requests": 129,
+   "ok": 128,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -250,8 +254,8 @@
    "blocked": null
   },
   "raw.githubusercontent.com": {
-   "requests": 19,
-   "ok": 16,
+   "requests": 10,
+   "ok": 7,
    "notFound": 2,
    "failed": 0,
    "disallowed": 0,
@@ -306,6 +310,22 @@
    "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
+  },
+  {
+   "date": "2026-12-17",
+   "city": "afyonkarahisar",
+   "meal": "breakfast",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-17",
+   "city": "afyonkarahisar",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
   },
   {
    "date": "2026-12-17",
@@ -431,9 +451,9 @@
    "date": "2026-12-17",
    "city": "kutahya",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-17",
@@ -441,6 +461,14 @@
    "meal": "dinner",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-17",
+   "city": "malatya",
+   "meal": "breakfast",
+   "chosen": ["kykmenu"],
+   "outvoted": ["kykyemekNet"],
    "tie": true
   },
   {
@@ -455,7 +483,7 @@
    "date": "2026-12-17",
    "city": "mugla",
    "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
+   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
   },
@@ -471,17 +499,17 @@
    "date": "2026-12-17",
    "city": "nevsehir",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-17",
    "city": "nigde",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-17",
@@ -565,11 +593,19 @@
   },
   {
    "date": "2026-12-18",
-   "city": "ankara",
+   "city": "afyonkarahisar",
    "meal": "breakfast",
-   "chosen": ["kepce","kykyemek","kykmenu","kykyemekNet"],
+   "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
-   "tie": false
+   "tie": true
+  },
+  {
+   "date": "2026-12-18",
+   "city": "afyonkarahisar",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
   },
   {
    "date": "2026-12-18",
@@ -735,9 +771,9 @@
    "date": "2026-12-18",
    "city": "kutahya",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-18",
@@ -745,6 +781,14 @@
    "meal": "dinner",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-18",
+   "city": "malatya",
+   "meal": "breakfast",
+   "chosen": ["kykmenu"],
+   "outvoted": ["kykyemekNet"],
    "tie": true
   },
   {
@@ -759,7 +803,7 @@
    "date": "2026-12-18",
    "city": "mugla",
    "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
+   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
   },
@@ -775,17 +819,17 @@
    "date": "2026-12-18",
    "city": "nevsehir",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-18",
    "city": "nigde",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-18",
@@ -860,6 +904,14 @@
    "tie": true
   },
   {
+   "date": "2026-12-18",
+   "city": "yozgat",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
    "date": "2026-12-19",
    "city": "adana",
    "meal": "breakfast",
@@ -874,6 +926,22 @@
    "chosen": ["kykyurtmenu","kykyemekliste"],
    "outvoted": ["kykmenu","kykyemekNet"],
    "tie": false
+  },
+  {
+   "date": "2026-12-19",
+   "city": "afyonkarahisar",
+   "meal": "breakfast",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-19",
+   "city": "afyonkarahisar",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
   },
   {
    "date": "2026-12-19",
@@ -1039,9 +1107,9 @@
    "date": "2026-12-19",
    "city": "kutahya",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-19",
@@ -1049,6 +1117,14 @@
    "meal": "dinner",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-19",
+   "city": "malatya",
+   "meal": "breakfast",
+   "chosen": ["kykmenu"],
+   "outvoted": ["kykyemekNet"],
    "tie": true
   },
   {
@@ -1063,7 +1139,7 @@
    "date": "2026-12-19",
    "city": "mugla",
    "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
+   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
   },
@@ -1079,17 +1155,17 @@
    "date": "2026-12-19",
    "city": "nevsehir",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-19",
    "city": "nigde",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-19",
@@ -1164,6 +1240,14 @@
    "tie": true
   },
   {
+   "date": "2026-12-19",
+   "city": "yozgat",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
    "date": "2026-12-20",
    "city": "adana",
    "meal": "breakfast",
@@ -1178,6 +1262,22 @@
    "chosen": ["kykyurtmenu","kykyemekliste"],
    "outvoted": ["kykmenu","kykyemekNet"],
    "tie": false
+  },
+  {
+   "date": "2026-12-20",
+   "city": "afyonkarahisar",
+   "meal": "breakfast",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-20",
+   "city": "afyonkarahisar",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
   },
   {
    "date": "2026-12-20",
@@ -1343,9 +1443,9 @@
    "date": "2026-12-20",
    "city": "kutahya",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-20",
@@ -1353,6 +1453,14 @@
    "meal": "dinner",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-20",
+   "city": "malatya",
+   "meal": "breakfast",
+   "chosen": ["kykmenu"],
+   "outvoted": ["kykyemekNet"],
    "tie": true
   },
   {
@@ -1367,7 +1475,7 @@
    "date": "2026-12-20",
    "city": "mugla",
    "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
+   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
   },
@@ -1383,17 +1491,17 @@
    "date": "2026-12-20",
    "city": "nevsehir",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-20",
    "city": "nigde",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-20",
@@ -1468,6 +1576,14 @@
    "tie": true
   },
   {
+   "date": "2026-12-20",
+   "city": "yozgat",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
    "date": "2026-12-21",
    "city": "adana",
    "meal": "breakfast",
@@ -1482,6 +1598,22 @@
    "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
+  },
+  {
+   "date": "2026-12-21",
+   "city": "afyonkarahisar",
+   "meal": "breakfast",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-21",
+   "city": "afyonkarahisar",
+   "meal": "dinner",
+   "chosen": ["kykyemekNet"],
+   "outvoted": ["kykyemekliste"],
+   "tie": true
   },
   {
    "date": "2026-12-21",
@@ -1631,9 +1763,9 @@
    "date": "2026-12-21",
    "city": "kutahya",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-21",
@@ -1641,6 +1773,14 @@
    "meal": "dinner",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
+   "tie": true
+  },
+  {
+   "date": "2026-12-21",
+   "city": "malatya",
+   "meal": "breakfast",
+   "chosen": ["kykmenu"],
+   "outvoted": ["kykyemekNet"],
    "tie": true
   },
   {
@@ -1671,7 +1811,7 @@
    "date": "2026-12-21",
    "city": "mugla",
    "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
+   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
    "outvoted": ["kykyemekNet"],
    "tie": false
   },
@@ -1687,17 +1827,17 @@
    "date": "2026-12-21",
    "city": "nevsehir",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-21",
    "city": "nigde",
    "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
+   "chosen": ["kykmenu","kykyemekliste"],
+   "outvoted": ["kykyemekNet"],
+   "tie": false
   },
   {
    "date": "2026-12-21",
@@ -1750,147 +1890,11 @@
   {
    "date": "2026-12-21",
    "city": "usak",
-   "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-21",
-   "city": "usak",
-   "meal": "dinner",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-21",
-   "city": "yozgat",
-   "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "adana",
-   "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "adana",
-   "meal": "dinner",
-   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "aydin",
-   "meal": "dinner",
-   "chosen": ["kykmenu"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "balikesir",
-   "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykmenu"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "balikesir",
-   "meal": "dinner",
-   "chosen": ["kykyurtmenu","kykmenu"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "bursa",
-   "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykmenu","kykyemekliste"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "bursa",
-   "meal": "dinner",
-   "chosen": ["kykyurtmenu","kykyemekliste"],
-   "outvoted": ["kykmenu","kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "corum",
-   "meal": "dinner",
-   "chosen": ["kykmenu"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "denizli",
-   "meal": "breakfast",
-   "chosen": ["kykyurtmenu","kykmenu"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "denizli",
-   "meal": "dinner",
-   "chosen": ["kykyurtmenu","kykmenu"],
-   "outvoted": ["kykyemekNet"],
-   "tie": false
-  },
-  {
-   "date": "2026-12-22",
-   "city": "diyarbakir",
-   "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "diyarbakir",
-   "meal": "dinner",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "duzce",
-   "meal": "breakfast",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "duzce",
-   "meal": "dinner",
-   "chosen": ["kykyemekNet"],
-   "outvoted": ["kykyemekliste"],
-   "tie": true
-  },
-  {
-   "date": "2026-12-22",
-   "city": "edirne",
    "meal": "breakfast",
    "chosen": ["kykyemekNet"],
    "outvoted": ["kykyemekliste"],
    "tie": true
   }
  ],
- "conflictCount": 494
+ "conflictCount": 548
 }
