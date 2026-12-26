@@ -1,16 +1,16 @@
 {
  "version": 1,
- "updatedAt": "2026-12-25",
+ "updatedAt": "2026-12-26",
  "sources": {
   "microfon": {
    "name": "Microfon",
    "url": "https://microfon.co/scholarship",
-   "readAt": "2026-12-25"
+   "readAt": "2026-12-26"
   },
   "guncelegitim": {
    "name": "Güncel Eğitim",
    "url": "https://www.guncel-egitim.org/ogrencilere-burs-veren-kurumlar/",
-   "readAt": "2026-12-25"
+   "readAt": "2026-12-26"
   }
  },
  "scholarships": [
