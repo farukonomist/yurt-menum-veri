@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-27T14:30:32.484Z",
+ "generatedAt": "2026-12-27T19:43:07.575Z",
  "today": "2026-12-27",
  "window": {
   "from": "2026-12-01",
@@ -11,9 +11,9 @@
   "citiesWithMenuInWindow": 61,
   "citiesWithoutMenu": ["Adıyaman","Ağrı","Aksaray","Ardahan","Artvin","Batman","Bayburt","Bitlis","Çankırı","Gümüşhane","Hakkâri","Iğdır","Kars","Kırşehir","Mardin","Muş","Ordu","Şırnak","Van","Yalova"],
   "merged": {
-   "added": 6,
-   "changed": 16,
-   "unchanged": 1494,
+   "added": 69,
+   "changed": 3,
+   "unchanged": 2108,
    "removed": 0
   }
  },
@@ -21,13 +21,13 @@
   "kepce": {
    "name": "kepce.org",
    "status": "ok",
-   "records": 247,
-   "cities": 4,
-   "notes": ["https://kepce.org/api/v1/menus/range?city=canakkale&start_date=2026-12-01&end_date=2026-12-31&dietary_type=normal: site \"çok fazla istek\" dedi (HTTP 429)"],
+   "records": 309,
+   "cities": 5,
+   "notes": ["https://kepce.org/api/v1/menus/range?city=erzincan&start_date=2026-12-01&end_date=2026-12-31&dietary_type=normal: site \"çok fazla istek\" dedi (HTTP 429)"],
    "rejected": 1,
    "problems": ["antalya 2026-12-13 breakfast: çok uzun yemek adı"],
    "trust": 0.998,
-   "seconds": 252
+   "seconds": 253
   },
   "kykyurtmenu": {
    "name": "kykyurtmenu.com",
@@ -41,11 +41,13 @@
   "kykmenu": {
    "name": "kykmenu.com.tr",
    "status": "ok",
-   "records": 12,
-   "cities": 3,
-   "notes": ["185 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "records": 590,
+   "cities": 34,
+   "notes": ["114 hafta yakın zamanda okunduğu için tekrar istenmedi."],
+   "rejected": 22,
+   "problems": ["bursa 2026-12-26 dinner: sayfa yazısı sızmış","cankiri 2026-12-26 dinner: sayfa yazısı sızmış","corum 2026-12-26 dinner: sayfa yazısı sızmış","denizli 2026-12-26 dinner: sayfa yazısı sızmış","duzce 2026-12-26 dinner: sayfa yazısı sızmış"],
    "trust": 0.953,
-   "seconds": 105
+   "seconds": 259
   },
   "kykyemekNet": {
    "name": "kykyemek.net",
@@ -54,14 +56,14 @@
    "cities": 0,
    "notes": ["İl listesi okunamadı; sayfa yapısı değişmiş olabilir."],
    "trust": 0.908,
-   "seconds": 7
+   "seconds": 9
   },
   "kykYemekApi": {
    "name": "kyk-yemek-api (GitHub)",
    "status": "ok",
    "records": 321,
    "cities": 28,
-   "notes": ["Kaynağın son güncellemesi: 2026-12-27T13:04:26.081719+03:00"],
+   "notes": ["Kaynağın son güncellemesi: 2026-12-27T22:38:33.361789+03:00"],
    "trust": 0.998,
    "seconds": 8
   },
@@ -86,16 +88,18 @@
   "kykyemekliste": {
    "name": "kykyemekliste.com",
    "status": "ok",
-   "records": 248,
-   "cities": 5,
+   "records": 240,
+   "cities": 6,
    "notes": ["Siteyi yormamak için bu çalışmada 123 sayfanın 7 tanesi okundu; kalanlar sonraki çalışmalarda."],
+   "rejected": 8,
+   "problems": ["tunceli 2026-12-06 breakfast: yemek listesi boş","tunceli 2026-12-07 breakfast: yemek listesi boş","tunceli 2026-12-08 breakfast: yemek listesi boş","tunceli 2026-12-09 breakfast: yemek listesi boş","tunceli 2026-12-06 dinner: yemek listesi boş"],
    "trust": 0.871,
    "seconds": 81
   },
   "kykyemek": {
    "name": "kykyemek.com",
    "status": "ok",
-   "records": 465,
+   "records": 496,
    "cities": 9,
    "notes": ["15 sayfa yakın zamanda okunduğu için tekrar istenmedi.","Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda."],
    "trust": 0.998,
@@ -104,11 +108,11 @@
   "yurtmenu": {
    "name": "yurtmenu.net",
    "status": "ok",
-   "records": 6,
-   "cities": 3,
-   "notes": ["Siteyi yormamak için bu çalışmada 3 sayfa okundu; 84 sayfa sonraki çalışmalarda."],
+   "records": 7,
+   "cities": 4,
+   "notes": ["Siteyi yormamak için bu çalışmada 4 sayfa okundu; 80 sayfa sonraki çalışmalarda."],
    "trust": null,
-   "seconds": 12
+   "seconds": 14
   },
   "manisa": {
    "name": "Manisa KYK Menü (GitHub)",
@@ -144,7 +148,7 @@
    "cities": 0,
    "notes": ["İlk 3 il dosyasında istenen günlerden menü yok; depo güncellenmiyor olabilir, bu çalışmada bırakıldı."],
    "trust": null,
-   "seconds": 13
+   "seconds": 14
   },
   "ogrenci": {
    "name": "Öğrenci gönderimi",
@@ -210,8 +214,8 @@
  },
  "hosts": {
   "kepce.org": {
-   "requests": 10,
-   "ok": 6,
+   "requests": 11,
+   "ok": 7,
    "notFound": 0,
    "failed": 1,
    "disallowed": 0,
@@ -234,8 +238,8 @@
    "blocked": null
   },
   "kykmenu.com.tr": {
-   "requests": 48,
-   "ok": 47,
+   "requests": 119,
+   "ok": 118,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
@@ -282,8 +286,8 @@
    "blocked": null
   },
   "yurtmenu.net": {
-   "requests": 4,
-   "ok": 3,
+   "requests": 5,
+   "ok": 4,
    "notFound": 0,
    "failed": 0,
    "disallowed": 0,
