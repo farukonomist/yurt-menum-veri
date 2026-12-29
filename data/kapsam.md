@@ -1,13 +1,13 @@
 # Menü kapsamı
 
-Son kontrol: 2026-12-28 17:44 (UTC) · Bugün: 2026-12-28 · Aralık: 2026-12-01 → 2027-01-07
+Son kontrol: 2026-12-29 01:50 (UTC) · Bugün: 2026-12-29 · Aralık: 2026-12-01 → 2027-01-08
 
 - Bugün menüsü olan il: **61/81**
 - Aralıkta en az bir günü olan il: **61/81**
 
 Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menüyü veriyor.
 
-| İl | Bugün kahvaltı | Bugün akşam | Gün (38 günde) | Kaynaklar |
+| İl | Bugün kahvaltı | Bugün akşam | Gün (39 günde) | Kaynaklar |
 |---|---|---|---|---|
 | Adana | kykyemekNet +3 | kykyemekNet +3 | 31 | kykmenu, kykyemekNet, kykyemekliste, kykyurtmenu |
 | Adıyaman | - | - | — | menü yok |
@@ -97,14 +97,14 @@ Tabloda "kepce +2": menü kepce.org'dan gösteriliyor, 2 kaynak daha aynı menü
 |---|---|---|---|---|
 | kepce.org | ok | 247 | 0.998 | https://kepce.org/api/v1/menus/range?city=canakkale&start_date=2026-12-01&end_date=2026-12-31&dietary_type=normal: site "çok fazla istek" dedi (HTTP 429) |
 | kykyurtmenu.com | blocked | 0 | 0.997 | https://www.kykyurtmenu.com/sehirler: site isteklerimizi kabul etmiyor (HTTP 403) |
-| kykmenu.com.tr | ok | 617 | 0.968 | 114 hafta yakın zamanda okunduğu için tekrar istenmedi. |
-| kykyemek.net | ok | 2538 | 0.958 |  |
-| kyk-yemek-api (GitHub) | ok | 337 | 0.998 | Kaynağın son güncellemesi: 2026-12-28T14:12:20.777379+03:00 |
+| kykmenu.com.tr | ok | 12 | 0.968 | 185 hafta yakın zamanda okunduğu için tekrar istenmedi. |
+| kykyemek.net | ok | 81 | 0.958 | 41 il sayfası yakın zamanda okunduğu için tekrar istenmedi. |
+| kyk-yemek-api (GitHub) | ok | 353 | 0.998 | Kaynağın son güncellemesi: 2026-12-29T03:09:10.679541+03:00 |
 | Tokat KYK Menü (GitHub) | ok | 62 | 0.989 |  |
 | kykyemekmenu.com | stale | 0 | — | Sitedeki menüler eski (2026-09-14); diğer sayfalar istenmedi. |
-| kykyemekliste.com | ok | 31 | 0.948 | Siteyi yormamak için bu çalışmada 123 sayfanın 4 tanesi okundu; kalanlar sonraki çalışmalarda. |
-| kykyemek.com | ok | 496 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda. |
-| yurtmenu.net | ok | 14 | — | Siteyi yormamak için bu çalışmada 7 sayfa okundu; 65 sayfa sonraki çalışmalarda. |
+| kykyemekliste.com | ok | 186 | 0.948 | Siteyi yormamak için bu çalışmada 123 sayfanın 5 tanesi okundu; kalanlar sonraki çalışmalarda. |
+| kykyemek.com | ok | 465 | 0.998 | 15 sayfa yakın zamanda okunduğu için tekrar istenmedi. Siteyi yormamak için bu çalışmada 16 sayfa okundu; 9 sayfa sonraki çalışmalarda. |
+| yurtmenu.net | ok | 15 | — | Siteyi yormamak için bu çalışmada 8 sayfa okundu; 72 sayfa sonraki çalışmalarda. |
 | Manisa KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | GSB Manisa Kula KYK Menü (GitHub) | ok | 62 | 0.965 |  |
 | Isparta KYK Menü (GitHub) | ok | 31 | 0.939 |  |
