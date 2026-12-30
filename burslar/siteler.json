@@ -1,8 +1,8 @@
 {
- "triedAt": "2026-12-30",
+ "triedAt": "2026-12-31",
  "sites": {
   "microfon": {
-   "readAt": "2026-12-30",
+   "readAt": "2026-12-31",
    "items": [
     {
      "id": "mf-104202",
@@ -1545,7 +1545,7 @@
    ]
   },
   "guncelegitim": {
-   "readAt": "2026-12-30",
+   "readAt": "2026-12-31",
    "items": [
     {
      "id": "ge-turk-egitim-vakfi-tev-bursu",
