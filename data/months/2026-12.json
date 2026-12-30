@@ -90,8 +90,8 @@
    "ankara": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -172,8 +172,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Kapya Biberli Omlet","Salçalı Sosis","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Kapya Biberli Omlet","Salçalı Sosis","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -361,8 +361,8 @@
    "bolu": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "seen": "2026-12-03"
      },
      "kykYemekApi": {
@@ -524,8 +524,8 @@
    "canakkale": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Kaşarlı Omlet","Sosis Kızartması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 960,
       "seen": "2026-12-01"
      },
@@ -13182,8 +13182,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Sebzeli Omlet(maydanoz + Dereotu + Taze Soğan)","Patates Salatası","Zeytinli Açma","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Sebzeli Omlet(Maydanoz + Dereotu + Taze Soğan)","Patates Salatası","Zeytinli Açma","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-01"
      },
@@ -20152,8 +20152,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Tarhana Çorba / Ayran Aşı Çorba","Tavuk Tantuni + Söğüş(soğansız) / Karnabahar Kızartma + Yoğurt","Fırın Makarna","Coleslaw Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-31",
+      "items": ["Tarhana Çorba / Ayran Aşı Çorba","Tavuk Tantuni + Söğüş(Soğansız) / Karnabahar Kızartma + Yoğurt","Fırın Makarna","Coleslaw Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -20516,8 +20516,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Çeşmi Nigar Çorba / Sebze Çorbası","Beşamel Soslu Tavuk / Karışık Dolma + Yoğurt / Sebze Musakka","Salçalı Makarna","Kaşık Salata","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-31",
+      "items": ["Çeşmi Nigar Çorba / Sebze Çorbası","Beşamel Soslu tavuk / Karışık Dolma + Yoğurt / Sebze Musakka","Salçalı Makarna","Kaşık Salata","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -22387,8 +22387,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Şehriye Çorbası / Tutmaç Çorba","Hamburger (80-100 gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu ile) / Halep Dolma + Yoğurt","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-31",
+      "items": ["Şehriye Çorbası / Tutmaç Çorba","Hamburger (80-100 Gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu İle) / Halep Dolma + Yoğurt","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-01"
      },
@@ -38388,8 +38388,8 @@
    "ankara": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -38483,8 +38483,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Dereotlu Poğaça","Bal + Tereyağ","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Dere Otlu Poğaça","Bal + Tereyağ","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -38703,8 +38703,8 @@
    "bolu": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -38885,8 +38885,8 @@
    "canakkale": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Karışık Kızartma","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -41028,8 +41028,8 @@
    "bolu": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Sucuklu Omlet","Menemen(yumurtasız)","Peynirli Börek / Ispanaklı Börek","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Sucuklu Omlet","Menemen(Yumurtasız)","Peynirli Börek / Ispanaklı Börek","Kaşar Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -45496,8 +45496,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Şehriye Çorbası / Toyga Çorba","Çıtır Tavuk Burger (80-100 gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu ile) / Lahana Sarma","Patates Kızartması","Ayran","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-31",
+      "items": ["Şehriye Çorbası / Toyga Çorba","Çıtır Tavuk Burger (80-100 Gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu İle) / Lahana Sarma","Patates Kızartması","Ayran","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-04"
      },
@@ -62325,8 +62325,8 @@
     },
     "dinner": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Domates Çorba / Havuç Çorba","Hamburger (80-100 gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu ile) / Kaşarlı Karnabahar Graten","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
+      "changed": "2026-12-31",
+      "items": ["Domates Çorba / Havuç Çorba","Hamburger (80-100 Gr Hamburger Ekmeği İçerisinde Domates, Marul, Kornişon Turşu İle) / Kaşarlı Karnabahar Graten","Patates Kızartması","Ayran / Meyve Suyu","500 ml Su","Çeyrek Ekmek"],
       "kcal": 1500,
       "seen": "2026-12-04"
      },
@@ -62372,8 +62372,8 @@
    "antalya": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Yumurtasız Menemen","Dereotlu Poğaça","Labne Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Yumurtasız Menemen","Dere Otlu Poğaça","Labne Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -62584,8 +62584,8 @@
    "bolu": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dereotlu Poğaça","Yöresel Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dere Otlu Poğaça","Yöresel Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "seen": "2026-12-04"
      },
      "kykYemekApi": {
@@ -62653,8 +62653,8 @@
    "burdur": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dereotlu Poğaça","Ezine Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dere Otlu Poğaça","Ezine Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-09"
      },
@@ -62773,8 +62773,8 @@
    "canakkale": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dereotlu Poğaça","Çeçil Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Haşlanmış Yumurta","Sosis Kızartması","Dere Otlu Poğaça","Çeçil Peyniri","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 850,
       "seen": "2026-12-04"
      },
@@ -64719,8 +64719,8 @@
    "ankara": {
     "breakfast": {
      "kepce": {
-      "changed": "2026-12-30",
-      "items": ["Sucuklu Omlet","Patates Kavurması","Dereotlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
+      "changed": "2026-12-31",
+      "items": ["Sucuklu Omlet","Patates Kavurması","Dere Otlu Poğaça","Beyaz Peynir","Siyah Zeytin / Yeşil Zeytin","500 ml Su","Çeyrek Ekmek","Çay / Bitki Çayı"],
       "kcal": 781,
       "seen": "2026-12-04"
      },
