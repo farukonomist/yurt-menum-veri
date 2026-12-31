@@ -1,0 +1,115 @@
+{
+ "days": {
+  "2027-01-01": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorbası / Mısır Çorbası","Tavuk Izgara / Bezelye Yemeği","Bulgur Pilavı","Mercimek Köftesi + Marul + Limon","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-02": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası / Tutmaç Çorbası","Sulu Köfte / Mücver + Yoğurt","Makarna","Karışık Salata","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-03": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Çeşminigar Çorbası / Gendime Çorbası","Tavuk Baget / Etsiz Sebze Güveç","Bulgur Pilavı","Yoğurt","Portakal","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-04": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorbası / Yayla Çorbası","Etsiz Kuru Fasulye Yemeği / Karnabahar Graten","Pirinç Pilavı","Turşu","Revani","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-05": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası / Yoğurtlu Dört Kaşık Çorbası","Çıtır Tavuk / Karışık Dolma + Yoğurt / İzmir Köfte","Makarna","Kaşık Salata","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-06": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Şehriye Çorbası / Erzincan Çorbası","Orman Kebap / Tavuk Güveç / Pırasa Yemeği","Pirinç Pilavı","Pembe Sultan","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-07": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Çeşminigar Çorbası / Mısır Çorbası","Tavuk Pirzola / Bamya Yemeği","Domatesli Bulgur Pilavı","Tahinli Kabak Tatlısı","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-08": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Ezogelin Çorbası / Sebze Çorbası","Et Hamburger (Turşu + Domates + Marul) / Patlıcan Yemeği","Patates Kızartması / Makarna / Ketçap + Mayonez","Ayran veya Meyve Suyu","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-09": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Mercimek Çorbası / Gendime Çorbası","Tavuk Çökertme / Karışık Sebze Graten","Pirinç Pilavı","Lahana Salatası","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  },
+  "2027-01-10": {
+   "erzincan": {
+    "dinner": {
+     "kykYemekApi": {
+      "items": ["Tarhana Çorbası / Mısır Çorbası","Bahçevan Kebap / Taze Fasulye Yemeği / Tavuk Şiş","Bulgur Pilavı","Barbunya Pilaki","Ekmek","Su"],
+      "origin": "kepce",
+      "seen": "2026-12-31"
+     }
+    }
+   }
+  }
+ },
+ "month": "2027-01"
+}
