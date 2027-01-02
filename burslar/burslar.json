@@ -1,11 +1,11 @@
 {
  "version": 1,
- "updatedAt": "2027-01-01",
+ "updatedAt": "2027-01-02",
  "sources": {
   "microfon": {
    "name": "Microfon",
    "url": "https://microfon.co/scholarship",
-   "readAt": "2027-01-01"
+   "readAt": "2027-01-02"
   },
   "guncelegitim": {
    "name": "Güncel Eğitim",
